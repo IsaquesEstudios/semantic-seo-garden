@@ -105,6 +105,69 @@ function ServicePage() {
         </figure>
       </section>
 
+      <section aria-labelledby="sobre-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
+        <h2 id="sobre-title" className="text-3xl font-serif text-zinc-900 mb-10">Sobre o serviço</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl">
+          {service.intro.map((p: string, i: number) => (
+            <p key={i} className="text-zinc-700 text-pretty leading-relaxed">{p}</p>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="logistica-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
+        <h2 id="logistica-title" className="text-3xl font-serif text-zinc-900 mb-10">Como atendemos</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <article>
+            <h3 className="text-lg font-medium text-zinc-900 mb-3">{service.logistics.title}</h3>
+            <p className="text-zinc-600 text-pretty leading-relaxed">{service.logistics.description}</p>
+          </article>
+          <article>
+            <h3 className="text-lg font-medium text-zinc-900 mb-3">{service.retouching.title}</h3>
+            <p className="text-zinc-600 text-pretty leading-relaxed">{service.retouching.description}</p>
+          </article>
+          {service.returnPolicy ? (
+            <article>
+              <h3 className="text-lg font-medium text-zinc-900 mb-3">{service.returnPolicy.title}</h3>
+              <p className="text-zinc-600 text-pretty leading-relaxed">{service.returnPolicy.description}</p>
+            </article>
+          ) : (
+            <article>
+              <h3 className="text-lg font-medium text-zinc-900 mb-3">Prazo e formatos</h3>
+              <p className="text-zinc-600 text-pretty leading-relaxed">{service.turnaround}</p>
+            </article>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="ideal-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div>
+            <h2 id="ideal-title" className="text-3xl font-serif text-zinc-900 mb-8">Ideal para</h2>
+            <ul className="space-y-3 list-none">
+              {service.idealFor.map((item: string) => (
+                <li key={item} className="flex gap-3 text-zinc-700">
+                  <span aria-hidden className="text-zinc-400 mt-1">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-3xl font-serif text-zinc-900 mb-8">Condições comerciais</h2>
+            <dl className="space-y-6">
+              <div>
+                <dt className="text-sm uppercase tracking-[0.15em] text-zinc-500 mb-2">Prazo de entrega</dt>
+                <dd className="text-zinc-700 text-pretty">{service.turnaround}</dd>
+              </div>
+              <div>
+                <dt className="text-sm uppercase tracking-[0.15em] text-zinc-500 mb-2">Direitos de uso</dt>
+                <dd className="text-zinc-700 text-pretty">{service.usageRights}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="entregaveis-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="entregaveis-title" className="text-3xl font-serif text-zinc-900 mb-10">O que entregamos</h2>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
