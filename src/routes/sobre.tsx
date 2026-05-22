@@ -4,7 +4,7 @@ import { STUDIO } from "@/data/studio";
 export const Route = createFileRoute("/sobre")({
   head: () => ({
     meta: [
-      { title: `Sobre o ${STUDIO.name} — Estúdio de fotografia de produtos em São Paulo` },
+      { title: "Sobre | Isaques Estudios — Fotografia de produtos" },
       {
         name: "description",
         content:
