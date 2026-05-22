@@ -53,7 +53,7 @@ export const areas: Area[] = [
   {
     slug: "moema",
     name: "Moema",
-    metaTitle: "Fotógrafo de Produtos em Moema, São Paulo | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos em Moema, SP",
     metaDescription:
       "Fotografia profissional de produtos para marcas, restaurantes e e-commerces em Moema. Estúdio em São Paulo com atendimento na região.",
     description:
