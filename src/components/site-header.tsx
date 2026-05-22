@@ -6,9 +6,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full bg-zinc-50/80 backdrop-blur-md border-b border-zinc-950/5">
       <nav aria-label="Navegação principal" className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 text-zinc-900" aria-label={`${STUDIO.name} — página inicial`}>
+        <Link to="/" className="flex items-center text-zinc-900" aria-label={`${STUDIO.name} — página inicial`}>
           <img src={logo} alt={`${STUDIO.name} logo`} className="h-8 w-auto" width={40} height={32} />
-          <span className="font-serif text-xl italic tracking-tight">{STUDIO.name}</span>
         </Link>
         <ul className="hidden md:flex items-center gap-8 list-none">
           <li>
