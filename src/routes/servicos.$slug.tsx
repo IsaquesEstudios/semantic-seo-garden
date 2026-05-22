@@ -93,6 +93,18 @@ function ServicePage() {
         <p className="text-lg text-zinc-600 max-w-[55ch] text-pretty">{service.hero}</p>
       </section>
 
+      <section aria-label="Imagem de referência" className="max-w-7xl mx-auto pb-8">
+        <figure className="overflow-hidden rounded-2xl ring-1 ring-zinc-950/5">
+          <img
+            src={service.image}
+            alt={service.imageAlt}
+            loading="lazy"
+            className="w-full h-[60vh] object-cover"
+          />
+          <figcaption className="sr-only">{service.imageAlt}</figcaption>
+        </figure>
+      </section>
+
       <section aria-labelledby="entregaveis-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="entregaveis-title" className="text-3xl font-serif text-zinc-900 mb-10">O que entregamos</h2>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
