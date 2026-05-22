@@ -22,7 +22,7 @@ const specialtyImages: Record<string, string> = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${STUDIO.name} | Fotografia profissional de produtos em São Paulo` },
+      { title: "Isaques Estudios | Fotografia de produtos em SP" },
       {
         name: "description",
         content:

@@ -54,7 +54,7 @@ export const services: Service[] = [
     shortName: "Motocicletas",
     number: "01",
     h1: "Fotógrafo de motos para marcas, revendas e campanhas",
-    metaTitle: "Fotógrafo de Motos em São Paulo | Atendimento no Local | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Motos em SP | Isaques Estudios",
     metaDescription:
       "Fotógrafo profissional de motos em São Paulo. Vamos até a sua revenda, concessionária ou garagem. Imagens para campanhas, e-commerce e catálogos.",
     hero: "Captura de volumes e reflexos metálicos com precisão industrial — para campanhas, revendas e catálogos.",
@@ -127,7 +127,7 @@ export const services: Service[] = [
     shortName: "Gastronomia",
     number: "02",
     h1: "Fotógrafo de comida e gastronomia para restaurantes e marcas",
-    metaTitle: "Fotógrafo de Comida em São Paulo | Restaurantes e Delivery | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Comida em SP | Isaques Estudios",
     metaDescription:
       "Fotografia gastronômica profissional em São Paulo. Atendimento no seu restaurante ou em estúdio. Imagens para cardápio, delivery, embalagem e campanhas.",
     hero: "Texturas e cores naturais sob iluminação suave e direcional — para restaurantes, marcas e publicações.",
@@ -200,7 +200,7 @@ export const services: Service[] = [
     shortName: "E-commerce",
     number: "03",
     h1: "Fotógrafo de produtos para site e e-commerce",
-    metaTitle: "Fotógrafo de Produtos para Site e E-commerce | Envie por Correio | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos para E-commerce em SP",
     metaDescription:
       "Fotografia padronizada para e-commerce, marketplaces e catálogos. Envie os produtos por correio ou transportadora — reenviamos após a sessão.",
     hero: "Produção em escala com padronização rigorosa para e-commerces, marketplaces e catálogos digitais.",
@@ -284,7 +284,7 @@ export const services: Service[] = [
     shortName: "Produtos",
     number: "04",
     h1: "Fotógrafo de produtos para marcas e campanhas publicitárias",
-    metaTitle: "Fotógrafo de Produtos em São Paulo | Campanhas e Embalagens | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos em SP | Isaques Estudios",
     metaDescription:
       "Fotografia publicitária de produtos com direção de arte e iluminação editorial. Envio por correio aceito. Para campanhas, embalagens e mídia paga.",
     hero: "Direção de arte e iluminação editorial para colocar o produto como protagonista da comunicação.",
@@ -367,7 +367,7 @@ export const services: Service[] = [
     shortName: "Joalheria",
     number: "05",
     h1: "Fotógrafo de joias e relógios com macro de alta precisão",
-    metaTitle: "Fotógrafo de Joias e Relógios em São Paulo | Estúdio Móvel | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Joias e Relógios em SP | Isaques",
     metaDescription:
       "Macro fotografia de joias, relógios e acessórios de luxo. Atendimento na sua empresa para peças de alto valor. Foco empilhado e fidelidade de cor.",
     hero: "Macro fotografia com foco empilhado para máxima nitidez em metais, gemas e detalhes preciosos.",
@@ -445,7 +445,7 @@ export const services: Service[] = [
     shortName: "Still Life",
     number: "06",
     h1: "Fotógrafo still para campanhas editoriais e publicidade",
-    metaTitle: "Fotógrafo Still em São Paulo | Editorial e Publicidade | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo Still em SP | Editorial e Publicidade",
     metaDescription:
       "Still life conceitual com direção de arte e iluminação cinematográfica. Envio de produtos aceito. Para campanhas, editoriais, embalagens e branding.",
     hero: "Still life conceitual com direção de arte cinematográfica — para campanhas, editoriais e branding.",
