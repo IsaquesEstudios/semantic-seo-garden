@@ -1,9 +1,15 @@
 import motosImg from "@/assets/specialty-motos.webp";
+import motosDetailImg from "@/assets/specialty-motos-detail.webp";
 import foodImg from "@/assets/specialty-food.webp";
+import foodDetailImg from "@/assets/specialty-food-detail.webp";
 import ecommerceImg from "@/assets/specialty-ecommerce.webp";
+import ecommerceDetailImg from "@/assets/specialty-ecommerce-detail.webp";
 import productsImg from "@/assets/specialty-products.webp";
+import productsDetailImg from "@/assets/specialty-products-detail.webp";
 import jewelryImg from "@/assets/specialty-jewelry.webp";
+import jewelryDetailImg from "@/assets/specialty-jewelry-detail.webp";
 import stillImg from "@/assets/specialty-still.webp";
+import stillDetailImg from "@/assets/specialty-still-detail.webp";
 
 export interface Service {
   slug: string;
@@ -16,6 +22,8 @@ export interface Service {
   number: string;
   image: string;
   imageAlt: string;
+  detailImage: string;
+  detailImageAlt: string;
   /** Parágrafos descritivos exibidos após o hero (SEO + venda) */
   intro: string[];
   /** Logística de atendimento: deslocamento, envio por correio/transportadora etc. */
