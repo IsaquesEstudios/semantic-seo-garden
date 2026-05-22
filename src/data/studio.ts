@@ -1,6 +1,6 @@
 export const STUDIO = {
   name: "Isaques Estudios LTDA",
-  cnpj: "53.653.216/0001-26",
+  cnpj: "54.497.080/0001-61",
   email: "contato@isaquesestudios.com",
   phone: "+55 11 98340-4368",
   phoneHref: "tel:+5511983404368",
