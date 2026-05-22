@@ -78,7 +78,7 @@ export function SiteFooter() {
 
         <div className="mt-12 pt-8 border-t border-zinc-950/5 flex flex-col md:flex-row justify-between gap-4">
           <p className="text-xs text-zinc-500">
-            © {new Date().getFullYear()} {STUDIO.name}. Todos os direitos reservados.
+            © {new Date().getFullYear()} {STUDIO.name}. CNPJ {STUDIO.cnpj}. Todos os direitos reservados.
           </p>
           <nav aria-label="Páginas institucionais" className="text-xs text-zinc-500 flex gap-6">
             <Link to="/sobre" className="hover:text-zinc-900 transition-colors">Sobre o estúdio</Link>
