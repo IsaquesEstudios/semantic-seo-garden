@@ -96,7 +96,7 @@ function ServicePage() {
       <section aria-labelledby="entregaveis-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
         <h2 id="entregaveis-title" className="text-3xl font-serif text-zinc-900 mb-10">O que entregamos</h2>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
-          {service.deliverables.map((d) => (
+          {service.deliverables.map((d: string) => (
             <li key={d} className="flex gap-3 text-zinc-700">
               <span aria-hidden className="text-zinc-400 mt-1">—</span>
               <span>{d}</span>
