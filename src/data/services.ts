@@ -54,7 +54,7 @@ export const services: Service[] = [
     shortName: "Motocicletas",
     number: "01",
     h1: "Fotógrafo de motos para marcas, revendas e campanhas",
-    metaTitle: "Fotógrafo de Motos em São Paulo | Atendimento no Local | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Motos em SP | Isaques Estudios",
     metaDescription:
       "Fotógrafo profissional de motos em São Paulo. Vamos até a sua revenda, concessionária ou garagem. Imagens para campanhas, e-commerce e catálogos.",
     hero: "Captura de volumes e reflexos metálicos com precisão industrial — para campanhas, revendas e catálogos.",
