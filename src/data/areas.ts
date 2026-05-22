@@ -25,7 +25,7 @@ export const areas: Area[] = [
   {
     slug: "vila-madalena",
     name: "Vila Madalena",
-    metaTitle: "Fotógrafo de Produtos em Vila Madalena, São Paulo | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos em Vila Madalena, SP",
     metaDescription:
       "Estúdio fotográfico em Vila Madalena especializado em fotografia de produtos, comida, joias e e-commerce. Atendimento na região.",
     description:
