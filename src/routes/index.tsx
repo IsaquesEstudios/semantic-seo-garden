@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
-import heroWatch from "@/assets/hero-watch.jpg";
-import portfolioSkincare from "@/assets/portfolio-skincare.jpg";
+import heroWatch from "@/assets/hero-watch.webp";
+import portfolioSkincare from "@/assets/portfolio-skincare.webp";
 import specMotos from "@/assets/specialty-motos.webp";
 import specFood from "@/assets/specialty-food.webp";
 import specEcom from "@/assets/specialty-ecommerce.webp";
