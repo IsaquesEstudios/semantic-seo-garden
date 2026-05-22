@@ -284,7 +284,7 @@ export const services: Service[] = [
     shortName: "Produtos",
     number: "04",
     h1: "Fotógrafo de produtos para marcas e campanhas publicitárias",
-    metaTitle: "Fotógrafo de Produtos em São Paulo | Campanhas e Embalagens | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos em SP | Isaques Estudios",
     metaDescription:
       "Fotografia publicitária de produtos com direção de arte e iluminação editorial. Envio por correio aceito. Para campanhas, embalagens e mídia paga.",
     hero: "Direção de arte e iluminação editorial para colocar o produto como protagonista da comunicação.",
