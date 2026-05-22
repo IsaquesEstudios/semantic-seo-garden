@@ -127,7 +127,7 @@ export const services: Service[] = [
     shortName: "Gastronomia",
     number: "02",
     h1: "Fotógrafo de comida e gastronomia para restaurantes e marcas",
-    metaTitle: "Fotógrafo de Comida em São Paulo | Restaurantes e Delivery | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Comida em SP | Isaques Estudios",
     metaDescription:
       "Fotografia gastronômica profissional em São Paulo. Atendimento no seu restaurante ou em estúdio. Imagens para cardápio, delivery, embalagem e campanhas.",
     hero: "Texturas e cores naturais sob iluminação suave e direcional — para restaurantes, marcas e publicações.",
