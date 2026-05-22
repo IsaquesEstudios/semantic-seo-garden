@@ -158,7 +158,7 @@ function ServicePage() {
                     className="w-full aspect-[4/3] object-cover hover:scale-[1.02] transition-transform"
                   />
                 </Link>
-                <h3 className="font-serif italic text-xl text-zinc-900">{s.name}</h3>
+                <span className="block font-serif italic text-xl text-zinc-900">{s.name}</span>
                 <Link
                   to="/servicos/$slug"
                   params={{ slug: s.slug }}
