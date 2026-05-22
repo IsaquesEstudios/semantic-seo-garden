@@ -11,7 +11,7 @@ export const areas: Area[] = [
   {
     slug: "pinheiros",
     name: "Pinheiros",
-    metaTitle: "Fotógrafo de Produtos em Pinheiros, São Paulo | Stúdio Lume",
+    metaTitle: "Fotógrafo de Produtos em Pinheiros, São Paulo | Estúdio de Fotografia",
     metaDescription:
       "Fotografia profissional de produtos para marcas e e-commerces em Pinheiros. Estúdio próprio em São Paulo com atendimento na região.",
     description:
@@ -25,7 +25,7 @@ export const areas: Area[] = [
   {
     slug: "vila-madalena",
     name: "Vila Madalena",
-    metaTitle: "Fotógrafo de Produtos em Vila Madalena, São Paulo | Stúdio Lume",
+    metaTitle: "Fotógrafo de Produtos em Vila Madalena, São Paulo | Estúdio de Fotografia",
     metaDescription:
       "Estúdio fotográfico em Vila Madalena especializado em fotografia de produtos, comida, joias e e-commerce. Atendimento na região.",
     description:
@@ -39,7 +39,7 @@ export const areas: Area[] = [
   {
     slug: "itaim-bibi",
     name: "Itaim Bibi",
-    metaTitle: "Fotógrafo de Produtos no Itaim Bibi, São Paulo | Stúdio Lume",
+    metaTitle: "Fotógrafo de Produtos no Itaim Bibi, São Paulo | Estúdio de Fotografia",
     metaDescription:
       "Fotografia profissional de produtos, joias e still para marcas premium do Itaim Bibi. Estúdio em São Paulo com cobertura na região.",
     description:
@@ -53,7 +53,7 @@ export const areas: Area[] = [
   {
     slug: "moema",
     name: "Moema",
-    metaTitle: "Fotógrafo de Produtos em Moema, São Paulo | Stúdio Lume",
+    metaTitle: "Fotógrafo de Produtos em Moema, São Paulo | Estúdio de Fotografia",
     metaDescription:
       "Fotografia profissional de produtos para marcas, restaurantes e e-commerces em Moema. Estúdio em São Paulo com atendimento na região.",
     description:

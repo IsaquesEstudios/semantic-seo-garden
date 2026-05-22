@@ -9,7 +9,7 @@ export const Route = createFileRoute("/servicos/")({
       {
         name: "description",
         content:
-          "Especialidades do Stúdio Lume: fotógrafo de motos, comida, joias, produtos para site, still e direção de arte. Estúdio próprio em São Paulo.",
+          "Especialidades do nosso estúdio: fotógrafo de motos, comida, joias, produtos para site, still e direção de arte. Estúdio próprio em São Paulo.",
       },
       { property: "og:title", content: `Serviços de fotografia profissional | ${STUDIO.name}` },
       {

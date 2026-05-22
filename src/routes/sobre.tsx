@@ -8,7 +8,7 @@ export const Route = createFileRoute("/sobre")({
       {
         name: "description",
         content:
-          "Conheça o estúdio Stúdio Lume: mais de uma década de fotografia profissional de produtos em São Paulo, com equipamento Phase One e Hasselblad.",
+          "Conheça o estúdio nosso estúdio: mais de uma década de fotografia profissional de produtos em São Paulo, com equipamento Phase One e Hasselblad.",
       },
       { property: "og:title", content: `Sobre o ${STUDIO.name}` },
       {
