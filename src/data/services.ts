@@ -200,7 +200,7 @@ export const services: Service[] = [
     shortName: "E-commerce",
     number: "03",
     h1: "Fotógrafo de produtos para site e e-commerce",
-    metaTitle: "Fotógrafo de Produtos para Site e E-commerce | Envie por Correio | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos para E-commerce em SP",
     metaDescription:
       "Fotografia padronizada para e-commerce, marketplaces e catálogos. Envie os produtos por correio ou transportadora — reenviamos após a sessão.",
     hero: "Produção em escala com padronização rigorosa para e-commerces, marketplaces e catálogos digitais.",
