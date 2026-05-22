@@ -445,7 +445,7 @@ export const services: Service[] = [
     shortName: "Still Life",
     number: "06",
     h1: "Fotógrafo still para campanhas editoriais e publicidade",
-    metaTitle: "Fotógrafo Still em São Paulo | Editorial e Publicidade | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo Still em SP | Editorial e Publicidade",
     metaDescription:
       "Still life conceitual com direção de arte e iluminação cinematográfica. Envio de produtos aceito. Para campanhas, editoriais, embalagens e branding.",
     hero: "Still life conceitual com direção de arte cinematográfica — para campanhas, editoriais e branding.",
