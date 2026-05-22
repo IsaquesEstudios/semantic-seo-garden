@@ -83,7 +83,7 @@ function AreaPage() {
           Cobertura em {area.name}
         </h2>
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
-          {area.highlights.map((h) => (
+          {area.highlights.map((h: string) => (
             <li key={h}>
               <article className="p-6 bg-zinc-100/50 rounded-xl ring-1 ring-black/5 h-full">
                 <p className="text-zinc-700">{h}</p>
