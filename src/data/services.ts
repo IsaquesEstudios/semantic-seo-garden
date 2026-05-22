@@ -367,7 +367,7 @@ export const services: Service[] = [
     shortName: "Joalheria",
     number: "05",
     h1: "Fotógrafo de joias e relógios com macro de alta precisão",
-    metaTitle: "Fotógrafo de Joias e Relógios em São Paulo | Estúdio Móvel | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Joias e Relógios em SP | Isaques",
     metaDescription:
       "Macro fotografia de joias, relógios e acessórios de luxo. Atendimento na sua empresa para peças de alto valor. Foco empilhado e fidelidade de cor.",
     hero: "Macro fotografia com foco empilhado para máxima nitidez em metais, gemas e detalhes preciosos.",
