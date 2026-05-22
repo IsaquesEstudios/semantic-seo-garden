@@ -149,8 +149,16 @@ function ServicePage() {
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
           {others.map((s) => (
             <li key={s.slug}>
-              <article>
-                <h3 className="font-serif italic text-xl text-zinc-900 mb-2">{s.name}</h3>
+              <article className="flex flex-col gap-4">
+                <Link to="/servicos/$slug" params={{ slug: s.slug }} className="block overflow-hidden rounded-xl ring-1 ring-zinc-950/5">
+                  <img
+                    src={s.image}
+                    alt={s.imageAlt}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover hover:scale-[1.02] transition-transform"
+                  />
+                </Link>
+                <h3 className="font-serif italic text-xl text-zinc-900">{s.name}</h3>
                 <Link
                   to="/servicos/$slug"
                   params={{ slug: s.slug }}
