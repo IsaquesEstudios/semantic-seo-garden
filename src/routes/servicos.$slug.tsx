@@ -93,6 +93,18 @@ function ServicePage() {
         <p className="text-lg text-zinc-600 max-w-[55ch] text-pretty">{service.hero}</p>
       </section>
 
+      <section aria-label="Imagem de referência" className="max-w-7xl mx-auto pb-8">
+        <figure className="overflow-hidden rounded-2xl ring-1 ring-zinc-950/5">
+          <img
+            src={service.image}
+            alt={service.imageAlt}
+            loading="lazy"
+            className="w-full h-[60vh] object-cover"
+          />
+          <figcaption className="sr-only">{service.imageAlt}</figcaption>
+        </figure>
+      </section>
+
       <section aria-labelledby="entregaveis-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="entregaveis-title" className="text-3xl font-serif text-zinc-900 mb-10">O que entregamos</h2>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
@@ -137,8 +149,16 @@ function ServicePage() {
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
           {others.map((s) => (
             <li key={s.slug}>
-              <article>
-                <h3 className="font-serif italic text-xl text-zinc-900 mb-2">{s.name}</h3>
+              <article className="flex flex-col gap-4">
+                <Link to="/servicos/$slug" params={{ slug: s.slug }} className="block overflow-hidden rounded-xl ring-1 ring-zinc-950/5">
+                  <img
+                    src={s.image}
+                    alt={s.imageAlt}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover hover:scale-[1.02] transition-transform"
+                  />
+                </Link>
+                <h3 className="font-serif italic text-xl text-zinc-900">{s.name}</h3>
                 <Link
                   to="/servicos/$slug"
                   params={{ slug: s.slug }}

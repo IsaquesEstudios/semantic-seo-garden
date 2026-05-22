@@ -1,3 +1,10 @@
+import motosImg from "@/assets/specialty-motos.jpg";
+import foodImg from "@/assets/specialty-food.jpg";
+import ecommerceImg from "@/assets/specialty-ecommerce.jpg";
+import productsImg from "@/assets/specialty-products.jpg";
+import jewelryImg from "@/assets/specialty-jewelry.jpg";
+import stillImg from "@/assets/specialty-still.jpg";
+
 export interface Service {
   slug: string;
   name: string;
@@ -7,6 +14,8 @@ export interface Service {
   metaDescription: string;
   hero: string;
   number: string;
+  image: string;
+  imageAlt: string;
   deliverables: string[];
   process: { title: string; description: string }[];
   faq: { question: string; answer: string }[];
@@ -15,6 +24,8 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "fotografo-de-motos",
+    image: motosImg,
+    imageAlt: "Motocicleta fotografada em estúdio com iluminação controlada",
     name: "Fotógrafo de Motos",
     shortName: "Motocicletas",
     number: "01",
@@ -50,6 +61,8 @@ export const services: Service[] = [
   },
   {
     slug: "fotografo-de-comida",
+    image: foodImg,
+    imageAlt: "Prato gourmet fotografado em estúdio para campanha",
     name: "Fotógrafo de Comida",
     shortName: "Gastronomia",
     number: "02",
@@ -85,6 +98,8 @@ export const services: Service[] = [
   },
   {
     slug: "fotografo-de-produtos-para-site",
+    image: ecommerceImg,
+    imageAlt: "Produto fotografado em fundo branco para e-commerce",
     name: "Fotógrafo de Produtos para Site",
     shortName: "E-commerce",
     number: "03",
@@ -119,6 +134,8 @@ export const services: Service[] = [
   },
   {
     slug: "fotografo-de-produtos",
+    image: productsImg,
+    imageAlt: "Produto fotografado em estúdio com luz dirigida",
     name: "Fotógrafo de Produtos",
     shortName: "Produtos",
     number: "04",
@@ -152,6 +169,8 @@ export const services: Service[] = [
   },
   {
     slug: "fotografo-de-joias",
+    image: jewelryImg,
+    imageAlt: "Joia fotografada em macro com brilho controlado",
     name: "Fotógrafo de Joias",
     shortName: "Joalheria",
     number: "05",
@@ -187,6 +206,8 @@ export const services: Service[] = [
   },
   {
     slug: "fotografo-still",
+    image: stillImg,
+    imageAlt: "Still de produto em estúdio com composição editorial",
     name: "Fotógrafo Still",
     shortName: "Still Life",
     number: "06",
