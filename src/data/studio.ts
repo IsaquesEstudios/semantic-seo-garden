@@ -1,6 +1,6 @@
 export const STUDIO = {
-  name: "Stúdio Lume",
-  email: "contato@studiolume.com.br",
+  name: "Estúdio de Fotografia",
+  email: "contato@estudio.com.br",
   phone: "+55 11 99999-0000",
   phoneHref: "tel:+5511999990000",
   whatsapp: "+55 11 99999-0000",
