@@ -1,9 +1,15 @@
-import motosImg from "@/assets/specialty-motos.jpg";
-import foodImg from "@/assets/specialty-food.jpg";
-import ecommerceImg from "@/assets/specialty-ecommerce.jpg";
-import productsImg from "@/assets/specialty-products.jpg";
-import jewelryImg from "@/assets/specialty-jewelry.jpg";
-import stillImg from "@/assets/specialty-still.jpg";
+import motosImg from "@/assets/specialty-motos.webp";
+import motosDetailImg from "@/assets/specialty-motos-detail.webp";
+import foodImg from "@/assets/specialty-food.webp";
+import foodDetailImg from "@/assets/specialty-food-detail.webp";
+import ecommerceImg from "@/assets/specialty-ecommerce.webp";
+import ecommerceDetailImg from "@/assets/specialty-ecommerce-detail.webp";
+import productsImg from "@/assets/specialty-products.webp";
+import productsDetailImg from "@/assets/specialty-products-detail.webp";
+import jewelryImg from "@/assets/specialty-jewelry.webp";
+import jewelryDetailImg from "@/assets/specialty-jewelry-detail.webp";
+import stillImg from "@/assets/specialty-still.webp";
+import stillDetailImg from "@/assets/specialty-still-detail.webp";
 
 export interface Service {
   slug: string;
@@ -16,6 +22,8 @@ export interface Service {
   number: string;
   image: string;
   imageAlt: string;
+  detailImage: string;
+  detailImageAlt: string;
   /** Parágrafos descritivos exibidos após o hero (SEO + venda) */
   intro: string[];
   /** Logística de atendimento: deslocamento, envio por correio/transportadora etc. */
@@ -40,6 +48,8 @@ export const services: Service[] = [
     slug: "fotografo-de-motos",
     image: motosImg,
     imageAlt: "Motocicleta fotografada em estúdio com iluminação controlada",
+    detailImage: motosDetailImg,
+    detailImageAlt: "Detalhe macro do motor e escapamento da motocicleta sob iluminação dirigida",
     name: "Fotógrafo de Motos",
     shortName: "Motocicletas",
     number: "01",
@@ -111,6 +121,8 @@ export const services: Service[] = [
     slug: "fotografo-de-comida",
     image: foodImg,
     imageAlt: "Prato gourmet fotografado em estúdio para campanha",
+    detailImage: foodDetailImg,
+    detailImageAlt: "Composição de ingredientes frescos ao redor de prato finalizado em vista superior",
     name: "Fotógrafo de Comida",
     shortName: "Gastronomia",
     number: "02",
@@ -182,6 +194,8 @@ export const services: Service[] = [
     slug: "fotografo-de-produtos-para-site",
     image: ecommerceImg,
     imageAlt: "Produto fotografado em fundo branco para e-commerce",
+    detailImage: ecommerceDetailImg,
+    detailImageAlt: "Grade de embalagens de produtos fotografadas em fundo branco padronizado",
     name: "Fotógrafo de Produtos para Site",
     shortName: "E-commerce",
     number: "03",
@@ -264,6 +278,8 @@ export const services: Service[] = [
     slug: "fotografo-de-produtos",
     image: productsImg,
     imageAlt: "Produto fotografado em estúdio com luz dirigida",
+    detailImage: productsDetailImg,
+    detailImageAlt: "Frasco de cosmético sobre pedestal escultural com iluminação publicitária",
     name: "Fotógrafo de Produtos",
     shortName: "Produtos",
     number: "04",
@@ -345,6 +361,8 @@ export const services: Service[] = [
     slug: "fotografo-de-joias",
     image: jewelryImg,
     imageAlt: "Joia fotografada em macro com brilho controlado",
+    detailImage: jewelryDetailImg,
+    detailImageAlt: "Macro de anel de diamante com cravação em destaque sobre veludo escuro",
     name: "Fotógrafo de Joias",
     shortName: "Joalheria",
     number: "05",
@@ -421,6 +439,8 @@ export const services: Service[] = [
     slug: "fotografo-still",
     image: stillImg,
     imageAlt: "Still de produto em estúdio com composição editorial",
+    detailImage: stillDetailImg,
+    detailImageAlt: "Still life com frasco de perfume, mármore e linho sob luz natural",
     name: "Fotógrafo Still",
     shortName: "Still Life",
     number: "06",

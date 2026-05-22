@@ -98,7 +98,11 @@ function ServicePage() {
           <img
             src={service.image}
             alt={service.imageAlt}
-            loading="lazy"
+            width={1280}
+            height={960}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-[60vh] object-cover"
           />
           <figcaption className="sr-only">{service.imageAlt}</figcaption>
@@ -107,12 +111,27 @@ function ServicePage() {
 
       <section aria-labelledby="sobre-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="sobre-title" className="text-3xl font-serif text-zinc-900 mb-10">Sobre o serviço</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl">
-          {service.intro.map((p: string, i: number) => (
-            <p key={i} className="text-zinc-700 text-pretty leading-relaxed">{p}</p>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+          <div className="space-y-6">
+            {service.intro.map((p: string, i: number) => (
+              <p key={i} className="text-zinc-700 text-pretty leading-relaxed">{p}</p>
+            ))}
+          </div>
+          <figure className="overflow-hidden rounded-2xl ring-1 ring-zinc-950/5">
+            <img
+              src={service.detailImage}
+              alt={service.detailImageAlt}
+              width={1280}
+              height={960}
+              loading="lazy"
+              decoding="async"
+              className="w-full aspect-[4/3] object-cover"
+            />
+            <figcaption className="sr-only">{service.detailImageAlt}</figcaption>
+          </figure>
         </div>
       </section>
+
 
       <section aria-labelledby="logistica-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="logistica-title" className="text-3xl font-serif text-zinc-900 mb-10">Como atendemos</h2>
