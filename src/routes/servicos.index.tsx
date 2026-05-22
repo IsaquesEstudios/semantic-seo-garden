@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
 
-export const Route = createFileRoute("/servicos")({
+export const Route = createFileRoute("/servicos/")({
   head: () => ({
     meta: [
       { title: `Serviços de fotografia profissional | ${STUDIO.name}` },
