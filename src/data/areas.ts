@@ -11,7 +11,7 @@ export const areas: Area[] = [
   {
     slug: "pinheiros",
     name: "Pinheiros",
-    metaTitle: "Fotógrafo de Produtos em Pinheiros, São Paulo | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos em Pinheiros, SP",
     metaDescription:
       "Fotografia profissional de produtos para marcas e e-commerces em Pinheiros. Estúdio próprio em São Paulo com atendimento na região.",
     description:
