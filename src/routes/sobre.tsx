@@ -25,7 +25,7 @@ export const Route = createFileRoute("/sobre")({
 function AboutPage() {
   return (
     <main className="px-6">
-      <section aria-labelledby="sobre-title" className="py-24 md:py-32 max-w-4xl mx-auto">
+      <section aria-labelledby="sobre-title" className="py-24 md:py-32 max-w-7xl mx-auto">
         <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-6">Sobre o estúdio</p>
         <h1 id="sobre-title" className="text-5xl md:text-6xl font-serif italic text-zinc-900 leading-none text-balance mb-10">
           Fotografia de produtos como ofício técnico
@@ -43,7 +43,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="experiencia-title" className="py-16 max-w-4xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="experiencia-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="experiencia-title" className="text-3xl font-serif text-zinc-900 mb-10">Experiência</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <article>
@@ -63,7 +63,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="especialidade-title" className="py-16 max-w-4xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="especialidade-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="especialidade-title" className="text-3xl font-serif text-zinc-900 mb-10">Especialidade técnica</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <article>
@@ -82,7 +82,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="autoridade-title" className="py-16 max-w-4xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="autoridade-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="autoridade-title" className="text-3xl font-serif text-zinc-900 mb-10">Autoridade e confiança</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <article>
@@ -102,7 +102,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 max-w-4xl mx-auto text-center border-t border-zinc-950/5">
+      <section className="py-24 max-w-7xl mx-auto text-center border-t border-zinc-950/5">
         <h2 className="text-3xl md:text-4xl font-serif italic text-zinc-900 mb-8">Vamos conversar sobre seu projeto?</h2>
         <Link
           to="/contato"

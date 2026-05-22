@@ -76,7 +76,7 @@ function ServicePage() {
 
   return (
     <main className="px-6">
-      <section aria-labelledby="service-title" className="py-24 md:py-32 max-w-5xl mx-auto">
+      <section aria-labelledby="service-title" className="py-24 md:py-32 max-w-7xl mx-auto">
         <nav aria-label="Trilha de navegação" className="text-xs text-zinc-500 mb-8">
           <Link to="/" className="hover:text-zinc-900">Início</Link>
           <span aria-hidden> / </span>
@@ -93,7 +93,7 @@ function ServicePage() {
         <p className="text-lg text-zinc-600 max-w-[55ch] text-pretty">{service.hero}</p>
       </section>
 
-      <section aria-labelledby="entregaveis-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="entregaveis-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="entregaveis-title" className="text-3xl font-serif text-zinc-900 mb-10">O que entregamos</h2>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
           {service.deliverables.map((d: string) => (
@@ -105,7 +105,7 @@ function ServicePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="processo-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="processo-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="processo-title" className="text-3xl font-serif text-zinc-900 mb-10">Processo</h2>
         <ol className="grid grid-cols-1 md:grid-cols-2 gap-8 list-none">
           {service.process.map((step: { title: string; description: string }, i: number) => (
@@ -120,7 +120,7 @@ function ServicePage() {
         </ol>
       </section>
 
-      <section aria-labelledby="faq-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="faq-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="faq-title" className="text-3xl font-serif text-zinc-900 mb-10">Perguntas frequentes</h2>
         <dl className="space-y-8">
           {service.faq.map((q: { question: string; answer: string }) => (
@@ -132,7 +132,7 @@ function ServicePage() {
         </dl>
       </section>
 
-      <section aria-labelledby="outros-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="outros-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="outros-title" className="text-2xl font-serif text-zinc-900 mb-8">Outras especialidades</h2>
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
           {others.map((s) => (
@@ -152,7 +152,7 @@ function ServicePage() {
         </ul>
       </section>
 
-      <section className="py-24 max-w-5xl mx-auto text-center border-t border-zinc-950/5">
+      <section className="py-24 max-w-7xl mx-auto text-center border-t border-zinc-950/5">
         <h2 className="text-3xl md:text-4xl font-serif italic text-zinc-900 mb-8">
           Vamos discutir seu projeto de {service.shortName.toLowerCase()}?
         </h2>

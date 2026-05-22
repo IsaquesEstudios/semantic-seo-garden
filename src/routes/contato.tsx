@@ -45,7 +45,7 @@ export const Route = createFileRoute("/contato")({
 function ContatoPage() {
   return (
     <main className="px-6">
-      <section aria-labelledby="contato-title" className="py-24 md:py-32 max-w-5xl mx-auto">
+      <section aria-labelledby="contato-title" className="py-24 md:py-32 max-w-7xl mx-auto">
         <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-6">Contato</p>
         <h1 id="contato-title" className="text-5xl md:text-6xl font-serif italic text-zinc-900 leading-none text-balance mb-8 max-w-[20ch]">
           Fale com o estúdio
@@ -55,7 +55,7 @@ function ContatoPage() {
         </p>
       </section>
 
-      <section aria-labelledby="formas-title" className="pb-16 max-w-5xl mx-auto">
+      <section aria-labelledby="formas-title" className="pb-16 max-w-7xl mx-auto">
         <h2 id="formas-title" className="sr-only">Formas de contato</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-950/5 ring-1 ring-zinc-950/5">
           <article className="bg-zinc-50 p-8">
@@ -77,7 +77,7 @@ function ContatoPage() {
         </div>
       </section>
 
-      <section aria-labelledby="endereco-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <section aria-labelledby="endereco-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5 grid grid-cols-1 md:grid-cols-2 gap-12">
         <div>
           <h2 id="endereco-title" className="text-3xl font-serif text-zinc-900 mb-6">Localização do estúdio</h2>
           <address className="not-italic text-zinc-700 space-y-2">
