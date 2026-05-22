@@ -1,0 +1,168 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { getService, services } from "@/data/services";
+import { STUDIO } from "@/data/studio";
+
+export const Route = createFileRoute("/servicos/$slug")({
+  loader: ({ params }) => {
+    const service = getService(params.slug);
+    if (!service) throw notFound();
+    return { service };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [] };
+    const { service } = loaderData;
+    return {
+      meta: [
+        { title: service.metaTitle },
+        { name: "description", content: service.metaDescription },
+        { property: "og:title", content: service.metaTitle },
+        { property: "og:description", content: service.metaDescription },
+        { property: "og:url", content: `/servicos/${service.slug}` },
+        { property: "og:type", content: "article" },
+      ],
+      links: [{ rel: "canonical", href: `/servicos/${service.slug}` }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.name,
+            description: service.metaDescription,
+            provider: {
+              "@type": "ProfessionalService",
+              name: STUDIO.name,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: STUDIO.address.city,
+                addressRegion: STUDIO.address.state,
+                addressCountry: STUDIO.address.country,
+              },
+            },
+            areaServed: STUDIO.address.city,
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: service.faq.map((q) => ({
+              "@type": "Question",
+              name: q.question,
+              acceptedAnswer: { "@type": "Answer", text: q.answer },
+            })),
+          }),
+        },
+      ],
+    };
+  },
+  component: ServicePage,
+  notFoundComponent: () => (
+    <main className="flex min-h-[60vh] items-center justify-center px-6">
+      <div className="text-center">
+        <h1 className="font-serif text-4xl italic text-zinc-900">Serviço não encontrado</h1>
+        <p className="mt-4 text-zinc-600">
+          <Link to="/servicos" className="underline">Ver todos os serviços</Link>
+        </p>
+      </div>
+    </main>
+  ),
+});
+
+function ServicePage() {
+  const { service } = Route.useLoaderData();
+  const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+
+  return (
+    <main className="px-6">
+      <section aria-labelledby="service-title" className="py-24 md:py-32 max-w-5xl mx-auto">
+        <nav aria-label="Trilha de navegação" className="text-xs text-zinc-500 mb-8">
+          <Link to="/" className="hover:text-zinc-900">Início</Link>
+          <span aria-hidden> / </span>
+          <Link to="/servicos" className="hover:text-zinc-900">Serviços</Link>
+          <span aria-hidden> / </span>
+          <span className="text-zinc-700">{service.shortName}</span>
+        </nav>
+        <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-6">
+          {service.number} / {service.shortName}
+        </p>
+        <h1 id="service-title" className="text-5xl md:text-6xl font-serif italic text-zinc-900 leading-none text-balance mb-8">
+          {service.h1}
+        </h1>
+        <p className="text-lg text-zinc-600 max-w-[55ch] text-pretty">{service.hero}</p>
+      </section>
+
+      <section aria-labelledby="entregaveis-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+        <h2 id="entregaveis-title" className="text-3xl font-serif text-zinc-900 mb-10">O que entregamos</h2>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
+          {service.deliverables.map((d) => (
+            <li key={d} className="flex gap-3 text-zinc-700">
+              <span aria-hidden className="text-zinc-400 mt-1">—</span>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="processo-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+        <h2 id="processo-title" className="text-3xl font-serif text-zinc-900 mb-10">Processo</h2>
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-8 list-none">
+          {service.process.map((step, i) => (
+            <li key={step.title}>
+              <article>
+                <span className="text-xs font-mono text-zinc-400">0{i + 1}</span>
+                <h3 className="text-lg font-medium text-zinc-900 mt-2 mb-2">{step.title}</h3>
+                <p className="text-zinc-600 text-pretty">{step.description}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="faq-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+        <h2 id="faq-title" className="text-3xl font-serif text-zinc-900 mb-10">Perguntas frequentes</h2>
+        <dl className="space-y-8">
+          {service.faq.map((q) => (
+            <div key={q.question}>
+              <dt className="text-lg font-medium text-zinc-900 mb-2">{q.question}</dt>
+              <dd className="text-zinc-600 text-pretty">{q.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="outros-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+        <h2 id="outros-title" className="text-2xl font-serif text-zinc-900 mb-8">Outras especialidades</h2>
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+          {others.map((s) => (
+            <li key={s.slug}>
+              <article>
+                <h3 className="font-serif italic text-xl text-zinc-900 mb-2">{s.name}</h3>
+                <Link
+                  to="/servicos/$slug"
+                  params={{ slug: s.slug }}
+                  className="text-sm font-medium text-zinc-700 hover:text-zinc-900"
+                >
+                  Conhecer {s.shortName.toLowerCase()} →
+                </Link>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="py-24 max-w-5xl mx-auto text-center border-t border-zinc-950/5">
+        <h2 className="text-3xl md:text-4xl font-serif italic text-zinc-900 mb-8">
+          Vamos discutir seu projeto de {service.shortName.toLowerCase()}?
+        </h2>
+        <Link
+          to="/contato"
+          className="inline-flex items-center text-sm font-medium py-3 px-5 bg-zinc-900 text-zinc-50 rounded-full hover:bg-zinc-800 transition-colors"
+        >
+          Solicitar orçamento para {service.shortName.toLowerCase()}
+        </Link>
+      </section>
+    </main>
+  );
+}
