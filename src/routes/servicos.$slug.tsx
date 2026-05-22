@@ -123,7 +123,7 @@ function ServicePage() {
       <section aria-labelledby="faq-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
         <h2 id="faq-title" className="text-3xl font-serif text-zinc-900 mb-10">Perguntas frequentes</h2>
         <dl className="space-y-8">
-          {service.faq.map((q) => (
+          {service.faq.map((q: { question: string; answer: string }) => (
             <div key={q.question}>
               <dt className="text-lg font-medium text-zinc-900 mb-2">{q.question}</dt>
               <dd className="text-zinc-600 text-pretty">{q.answer}</dd>
