@@ -10,9 +10,8 @@ export function SiteFooter() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               <img src={logo} alt={`${STUDIO.name} logo`} className="h-9 w-auto" width={45} height={36} />
-              <span className="font-serif text-lg italic text-zinc-900">{STUDIO.name}</span>
             </div>
             <p className="mt-4 text-sm text-zinc-600 max-w-[28ch]">
               Estúdio de fotografia profissional de produtos em {STUDIO.address.city}.
