@@ -63,7 +63,7 @@ function AreaPage() {
 
   return (
     <main className="px-6">
-      <section aria-labelledby="area-title" className="py-24 md:py-32 max-w-5xl mx-auto">
+      <section aria-labelledby="area-title" className="py-24 md:py-32 max-w-7xl mx-auto">
         <nav aria-label="Trilha de navegação" className="text-xs text-zinc-500 mb-8">
           <Link to="/" className="hover:text-zinc-900">Início</Link>
           <span aria-hidden> / </span>
@@ -78,7 +78,7 @@ function AreaPage() {
         <p className="text-lg text-zinc-600 max-w-[60ch] text-pretty">{area.description}</p>
       </section>
 
-      <section aria-labelledby="cobertura-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="cobertura-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="cobertura-title" className="text-3xl font-serif text-zinc-900 mb-10">
           Cobertura em {area.name}
         </h2>
@@ -93,7 +93,7 @@ function AreaPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="servicos-area-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="servicos-area-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="servicos-area-title" className="text-3xl font-serif text-zinc-900 mb-10">
           Serviços disponíveis em {area.name}
         </h2>
@@ -115,7 +115,7 @@ function AreaPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="contato-area-title" className="py-16 max-w-5xl mx-auto border-t border-zinc-950/5">
+      <section aria-labelledby="contato-area-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
         <h2 id="contato-area-title" className="text-3xl font-serif text-zinc-900 mb-8">Como nos encontrar</h2>
         <address className="not-italic text-zinc-700 space-y-2">
           <p><strong className="font-medium text-zinc-900">{STUDIO.name}</strong></p>
@@ -131,7 +131,7 @@ function AreaPage() {
         </address>
       </section>
 
-      <section className="py-24 max-w-5xl mx-auto text-center border-t border-zinc-950/5">
+      <section className="py-24 max-w-7xl mx-auto text-center border-t border-zinc-950/5">
         <h2 className="text-3xl md:text-4xl font-serif italic text-zinc-900 mb-8">
           Atendemos sua marca em {area.name}
         </h2>
