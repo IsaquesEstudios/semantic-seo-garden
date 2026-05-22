@@ -1,3 +1,10 @@
+import motosImg from "@/assets/specialty-motos.jpg";
+import foodImg from "@/assets/specialty-food.jpg";
+import ecommerceImg from "@/assets/specialty-ecommerce.jpg";
+import productsImg from "@/assets/specialty-products.jpg";
+import jewelryImg from "@/assets/specialty-jewelry.jpg";
+import stillImg from "@/assets/specialty-still.jpg";
+
 export interface Service {
   slug: string;
   name: string;
@@ -7,6 +14,8 @@ export interface Service {
   metaDescription: string;
   hero: string;
   number: string;
+  image: string;
+  imageAlt: string;
   deliverables: string[];
   process: { title: string; description: string }[];
   faq: { question: string; answer: string }[];
