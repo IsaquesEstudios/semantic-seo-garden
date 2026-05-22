@@ -1,9 +1,10 @@
 export const STUDIO = {
-  name: "Estúdio de Fotografia",
-  email: "contato@estudio.com.br",
-  phone: "+55 11 99999-0000",
-  phoneHref: "tel:+5511999990000",
-  whatsapp: "+55 11 99999-0000",
+  name: "Isaques Estudios LTDA",
+  cnpj: "53.653.216/0001-26",
+  email: "contato@isaquesestudios.com",
+  phone: "+55 11 98340-4368",
+  phoneHref: "tel:+5511983404368",
+  whatsapp: "+55 11 98340-4368",
   address: {
     street: "Rua da Harmonia, 450",
     neighborhood: "Vila Madalena",
