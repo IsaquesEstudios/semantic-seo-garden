@@ -3,12 +3,12 @@ import { services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
 import heroWatch from "@/assets/hero-watch.jpg";
 import portfolioSkincare from "@/assets/portfolio-skincare.jpg";
-import specMotos from "@/assets/specialty-motos.jpg";
-import specFood from "@/assets/specialty-food.jpg";
-import specEcom from "@/assets/specialty-ecommerce.jpg";
-import specProducts from "@/assets/specialty-products.jpg";
-import specJewelry from "@/assets/specialty-jewelry.jpg";
-import specStill from "@/assets/specialty-still.jpg";
+import specMotos from "@/assets/specialty-motos.webp";
+import specFood from "@/assets/specialty-food.webp";
+import specEcom from "@/assets/specialty-ecommerce.webp";
+import specProducts from "@/assets/specialty-products.webp";
+import specJewelry from "@/assets/specialty-jewelry.webp";
+import specStill from "@/assets/specialty-still.webp";
 
 const specialtyImages: Record<string, string> = {
   "fotografo-de-motos": specMotos,

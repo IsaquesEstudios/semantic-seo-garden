@@ -1,9 +1,9 @@
-import motosImg from "@/assets/specialty-motos.jpg";
-import foodImg from "@/assets/specialty-food.jpg";
-import ecommerceImg from "@/assets/specialty-ecommerce.jpg";
-import productsImg from "@/assets/specialty-products.jpg";
-import jewelryImg from "@/assets/specialty-jewelry.jpg";
-import stillImg from "@/assets/specialty-still.jpg";
+import motosImg from "@/assets/specialty-motos.webp";
+import foodImg from "@/assets/specialty-food.webp";
+import ecommerceImg from "@/assets/specialty-ecommerce.webp";
+import productsImg from "@/assets/specialty-products.webp";
+import jewelryImg from "@/assets/specialty-jewelry.webp";
+import stillImg from "@/assets/specialty-still.webp";
 
 export interface Service {
   slug: string;
