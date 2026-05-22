@@ -39,7 +39,7 @@ export const areas: Area[] = [
   {
     slug: "itaim-bibi",
     name: "Itaim Bibi",
-    metaTitle: "Fotógrafo de Produtos no Itaim Bibi, São Paulo | Estúdio de Fotografia",
+    metaTitle: "Fotógrafo de Produtos no Itaim Bibi, SP",
     metaDescription:
       "Fotografia profissional de produtos, joias e still para marcas premium do Itaim Bibi. Estúdio em São Paulo com cobertura na região.",
     description:
