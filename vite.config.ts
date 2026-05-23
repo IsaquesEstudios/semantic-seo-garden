@@ -4,6 +4,11 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // that can run on Node/Bun (e.g. inside a Docker container on Coolify).
 export default defineConfig({
   cloudflare: false,
+  server: {
+    watch: {
+      ignored: ["**/routeTree.gen.ts"],
+    },
+  },
   tanstackStart: {
     server: { entry: "server" },
   },
