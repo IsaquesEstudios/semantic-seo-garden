@@ -1,7 +1,7 @@
 // Production HTTP server for Coolify / Docker.
 // Serves built client assets from dist/client and forwards everything else
 // to the TanStack Start SSR fetch handler in dist/server/server.js.
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
@@ -12,9 +12,11 @@ const CLIENT_DIR = join(__dirname, "dist", "client");
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
 
-const { default: ssr } = await import(
-  join(__dirname, "dist", "server", "server.js").replace(/\\/g, "/")
-);
+const serverModulePath = existsSync(join(__dirname, "dist", "server", "server.js"))
+  ? join(__dirname, "dist", "server", "server.js")
+  : join(__dirname, "dist", "server", "index.js");
+
+const { default: ssr } = await import(serverModulePath.replace(/\\/g, "/"));
 
 const MIME = {
   ".js": "application/javascript; charset=utf-8",
