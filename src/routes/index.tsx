@@ -132,49 +132,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Portfólio destaque */}
-      <section aria-labelledby="trabalhos-title" className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <header className="mb-16">
-            <h2 id="trabalhos-title" className="text-3xl md:text-4xl font-serif text-zinc-900 mb-4">
-              Trabalhos recentes
-            </h2>
-            <div className="h-px w-24 bg-zinc-900" />
-          </header>
-
-          <div className="grid grid-cols-12 gap-6">
-            <article className="col-span-12 md:col-span-8">
-              <img
-                src={heroWatch}
-                alt="Case Chronos Watch Co.: relógio de luxo em campanha de lançamento global"
-                loading="lazy"
-                width={1600}
-                height={1000}
-                className="w-full aspect-[16/10] object-cover rounded-xl ring-1 ring-black/5"
-              />
-              <h3 className="mt-6 text-lg font-medium text-zinc-900">Case: Chronos Watch Co.</h3>
-              <p className="mt-2 text-sm text-zinc-500 max-w-[55ch]">
-                Campanha de lançamento global com foco em detalhes microscópicos de engenharia e iluminação cinematográfica.
-              </p>
-            </article>
-
-            <article className="col-span-12 md:col-span-4 flex flex-col gap-6">
-              <img
-                src={portfolioSkincare}
-                alt="Case Aurea Skincare: linha de produtos em fundo marmorizado"
-                loading="lazy"
-                width={800}
-                height={800}
-                className="w-full aspect-square object-cover rounded-xl ring-1 ring-black/5"
-              />
-              <h3 className="text-lg font-medium text-zinc-900">Case: Aurea Skincare</h3>
-              <p className="text-sm text-zinc-500">
-                Produção em escala para e-commerce e mídia paga, com 60 SKUs entregues em 10 dias úteis.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
 
       {/* E-E-A-T / Sobre */}
       <section aria-labelledby="autoridade-title" className="py-24 bg-zinc-900 text-zinc-100 px-6">
