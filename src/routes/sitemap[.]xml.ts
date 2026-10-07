@@ -3,8 +3,7 @@ import type {} from "@tanstack/react-start";
 import { services } from "@/data/services";
 import { areas } from "@/data/areas";
 
-// TODO: replace with your project URL once a project name or custom domain is set.
-const BASE_URL = "";
+const BASE_URL = "https://semantic-seo-garden.lovable.app";
 
 interface SitemapEntry {
   path: string;
