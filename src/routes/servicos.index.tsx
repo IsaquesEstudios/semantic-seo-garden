@@ -31,7 +31,7 @@ function ServicosPage() {
     <main className="break-words px-6">
       <section aria-labelledby="servicos-title" className="py-12 md:py-16 max-w-7xl mx-auto">
         <IndexLabel tone="muted" className="mb-6">Especialidades</IndexLabel>
-        <Heading as="h1" size="h1"
+        <Heading as="h1" size="h2"
           id="servicos-title"
          className="mb-8 max-w-3xl">
           Serviços de fotografia profissional de produtos
