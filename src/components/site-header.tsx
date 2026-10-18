@@ -1,29 +1,26 @@
+import { Button } from "@/design-system/cozy-code-library-c3e513";
 import { Link } from "@tanstack/react-router";
 import { STUDIO } from "@/data/studio";
 import logo from "@/assets/logo.png";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-zinc-50/80 backdrop-blur-md border-b border-zinc-950/5">
-      <nav aria-label="Navegação principal" className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center text-zinc-900" aria-label={`${STUDIO.name} — página inicial`}>
+    <header className="sticky top-0 z-50 w-full bg-background border-b border-border">
+      <nav aria-label="Navegação principal" className="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+        <Link to="/" className="flex items-center text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${STUDIO.name} — página inicial`}>
           <img src={logo} alt={`${STUDIO.name} logo`} className="h-8 w-auto" width={40} height={32} />
         </Link>
-        <ul className="hidden md:flex items-center gap-8 list-none">
+        <ul className="flex items-center gap-2 md:gap-8 list-none">
           <li>
-            <Link to="/servicos" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors" activeProps={{ className: "text-sm font-medium text-zinc-900" }}>
-              Serviços
-            </Link>
+            <Button asChild variant="ghost" size="sm"><Link to="/servicos">Serviços</Link></Button>
           </li>
           <li>
-            <Link to="/sobre" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors" activeProps={{ className: "text-sm font-medium text-zinc-900" }}>
-              Sobre
-            </Link>
+            <Button asChild variant="ghost" size="sm"><Link to="/sobre">Sobre</Link></Button>
           </li>
           <li>
-            <Link to="/contato" className="inline-flex items-center text-sm font-medium py-2 px-4 bg-zinc-900 text-zinc-50 rounded-full ring-1 ring-zinc-900 hover:bg-zinc-800 transition-colors">
-              Solicitar orçamento
-            </Link>
+            <Button asChild variant="primary" size="sm"><Link to="/contato">
+              Orçamento
+            </Link></Button>
           </li>
         </ul>
       </nav>
