@@ -17,6 +17,6 @@
 
 # Homepage service information
 
-- [ ] Remove the white gap above homepage photography.
-- [ ] Explain service specialties, rented studios and product shipment with client approval.
-- [ ] Correct contradictory owned-studio claims and verify the homepage.
+- [x] Remove the white gap above homepage photography.
+- [x] Explain service specialties, rented studios and product shipment with client approval.
+- [x] Correct contradictory owned-studio claims and verify the homepage.
