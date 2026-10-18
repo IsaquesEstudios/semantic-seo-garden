@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@import "./design-system/cozy-code-library-c3e513/styles.css";
+@import "./design-system/photoestudio-2b65f8/styles.css";
 @source "../src";
 
 /* Compile the attached theme in Tailwind's entry so its semantic utilities resolve. */
@@ -7,6 +7,8 @@
   body {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
   a, main {
     overflow-wrap: anywhere;
@@ -15,4 +17,10 @@
     outline-color: var(--ring);
     outline-style: solid;
   }
+}
+
+/* Shared page measure derives from the library's section spacing scale. */
+.site-width {
+  width: 100%;
+  max-width: calc(var(--spacing-section) * 12);
 }
