@@ -250,7 +250,6 @@ a.editorial-split-cta-right {
 }
 .editorial-heading {
   font-family: var(--editorial-serif);
-  font-weight: 400;
   letter-spacing: 0;
   overflow-wrap: anywhere;
 }
@@ -315,10 +314,9 @@ a.editorial-split-cta-right {
   font-family: var(--editorial-serif);
   font-size: var(--text-h1);
   line-height: var(--text-h1--line-height);
-  font-weight: 400;
   letter-spacing: 0;
 }
-@media (width < 48rem) {
+@media (width < theme(--breakpoint-md)) {
   .site-navigation {
     flex-direction: column;
     align-items: flex-start;

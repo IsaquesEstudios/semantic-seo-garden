@@ -1,4 +1,5 @@
 import { StudioFigure } from "@/components/studio-figure";
+import { EditorialHeading } from "@/components/editorial-heading";
 import { Container, Label } from "@/design-system/photoestudio-2b65f8";
 
 interface EditorialCoverProps {
@@ -19,7 +20,7 @@ export function EditorialCover({ id, title, label, images }: EditorialCoverProps
         <div className="editorial-cover-caption border-b border-border">
           <Container>
             <Label tone="default">{label}</Label>
-            <h1 id={id} className="editorial-heading text-h1 mt-gutter">{title}</h1>
+            <EditorialHeading as="h1" size="h1" id={id} className="mt-gutter">{title}</EditorialHeading>
           </Container>
         </div>
       </div>
