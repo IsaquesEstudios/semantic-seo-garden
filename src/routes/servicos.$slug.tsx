@@ -1,4 +1,5 @@
-import { Button, Heading, IndexLabel, MediaFrame } from "@/design-system/cozy-code-library-c3e513";
+import { StudioFigure } from "@/components/studio-figure";
+import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getService, services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/servicos/$slug")({
     const { service } = loaderData;
     return {
       meta: [
+        { name: "twitter:card", content: "summary_large_image" },
         { title: service.metaTitle },
         { name: "description", content: service.metaDescription },
         { property: "og:title", content: service.metaTitle },
@@ -61,10 +63,10 @@ export const Route = createFileRoute("/servicos/$slug")({
   },
   component: ServicePage,
   notFoundComponent: () => (
-    <main className="break-words flex min-h-screen items-center justify-center px-6">
+    <main className="break-words flex min-h-screen items-center justify-center px-gutter">
       <div className="text-center">
         <Heading as="h1" size="h1">Serviço não encontrado</Heading>
-        <p className="mt-4 text-muted-foreground">
+        <p className="mt-gutter text-muted-foreground">
           <Link to="/servicos" className="underline">Ver todos os serviços</Link>
         </p>
       </div>
@@ -77,109 +79,105 @@ function ServicePage() {
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   return (
-    <main className="break-words px-6">
-      <section aria-labelledby="service-title" className="pt-12 pb-10 md:pt-16 md:pb-12 max-w-7xl mx-auto">
-        <nav aria-label="Trilha de navegação" className="text-xs text-muted-foreground mb-5">
+    <main className="break-words px-gutter">
+      <section aria-labelledby="service-title" className="pt-gutter pb-gutter md:pt-gutter md:pb-gutter site-width mx-auto">
+        <nav aria-label="Trilha de navegação" className="text-small text-muted-foreground mb-gutter">
           <Link to="/" className="hover:text-foreground">Início</Link>
           <span aria-hidden> / </span>
           <Link to="/servicos" className="hover:text-foreground">Serviços</Link>
           <span aria-hidden> / </span>
           <span className="text-foreground">{service.shortName}</span>
         </nav>
-        <IndexLabel tone="muted" className="mb-6">
+        <Label tone="muted" className="mb-gutter">
           {service.number} / {service.shortName}
-        </IndexLabel>
-        <Heading as="h1" size="h1" id="service-title" className="mb-5">
+        </Label>
+        <Heading as="h1" size="h1" id="service-title" className="mb-gutter">
           {service.h1}
         </Heading>
-        <p className="text-lg text-muted-foreground max-w-3xl text-pretty">{service.hero}</p>
+        <p className="text-body text-muted-foreground text-pretty">{service.hero}</p>
       </section>
 
-      <section aria-label="Imagem de referência" className="max-w-7xl mx-auto pb-8">
-        <figure className="overflow-hidden rounded-md">
-          <MediaFrame ratio="video" recording={false}><img
-            src={service.image}
+      <section aria-label="Imagem de referência" className="site-width mx-auto pb-gutter">
+        <figure className="overflow-hidden">
+          <StudioFigure ratio="landscape" src={service.image}
             alt={service.imageAlt}
             width={1280}
             height={960}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
-          /></MediaFrame>
+            decoding="async" />
           <figcaption className="sr-only">{service.imageAlt}</figcaption>
         </figure>
       </section>
 
-      <section aria-labelledby="sobre-title" className="py-10 md:py-12 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="sobre-title" className="mb-6">Sobre o serviço</Heading>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-          <div className="space-y-6">
+      <section aria-labelledby="sobre-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="sobre-title" className="mb-gutter">Sobre o serviço</Heading>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter items-start">
+          <div className="space-y-gutter">
             {service.intro.map((p: string, i: number) => (
-              <p key={i} className="text-foreground text-pretty leading-relaxed">{p}</p>
+              <p key={i} className="text-foreground text-pretty">{p}</p>
             ))}
           </div>
-          <figure className="overflow-hidden rounded-md">
-            <MediaFrame ratio="video" recording={false}><img
-              src={service.detailImage}
+          <figure className="overflow-hidden">
+            <StudioFigure ratio="landscape" src={service.detailImage}
               alt={service.detailImageAlt}
               width={1280}
               height={960}
               loading="lazy"
-              decoding="async"
-            /></MediaFrame>
+              decoding="async" />
             <figcaption className="sr-only">{service.detailImageAlt}</figcaption>
           </figure>
         </div>
       </section>
 
 
-      <section aria-labelledby="logistica-title" className="py-10 md:py-12 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="logistica-title" className="mb-6">Como atendemos</Heading>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <section aria-labelledby="logistica-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="logistica-title" className="mb-gutter">Como atendemos</Heading>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
           <article>
-            <Heading as="h3" size="h4" className="mb-3">{service.logistics.title}</Heading>
-            <p className="text-muted-foreground text-pretty leading-relaxed">{service.logistics.description}</p>
+            <Heading as="h3" size="h3" className="mb-gutter">{service.logistics.title}</Heading>
+            <p className="text-muted-foreground text-pretty">{service.logistics.description}</p>
           </article>
           <article>
-            <Heading as="h3" size="h4" className="mb-3">{service.retouching.title}</Heading>
-            <p className="text-muted-foreground text-pretty leading-relaxed">{service.retouching.description}</p>
+            <Heading as="h3" size="h3" className="mb-gutter">{service.retouching.title}</Heading>
+            <p className="text-muted-foreground text-pretty">{service.retouching.description}</p>
           </article>
           {service.returnPolicy ? (
             <article>
-              <Heading as="h3" size="h4" className="mb-3">{service.returnPolicy.title}</Heading>
-              <p className="text-muted-foreground text-pretty leading-relaxed">{service.returnPolicy.description}</p>
+              <Heading as="h3" size="h3" className="mb-gutter">{service.returnPolicy.title}</Heading>
+              <p className="text-muted-foreground text-pretty">{service.returnPolicy.description}</p>
             </article>
           ) : (
             <article>
-              <Heading as="h3" size="h4" className="mb-3">Prazo e formatos</Heading>
-              <p className="text-muted-foreground text-pretty leading-relaxed">{service.turnaround}</p>
+              <Heading as="h3" size="h3" className="mb-gutter">Prazo e formatos</Heading>
+              <p className="text-muted-foreground text-pretty">{service.turnaround}</p>
             </article>
           )}
         </div>
       </section>
 
-      <section aria-labelledby="ideal-title" className="py-10 md:py-12 max-w-7xl mx-auto border-t border-border">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <section aria-labelledby="ideal-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
           <div>
-            <Heading as="h2" size="h2" id="ideal-title" className="mb-5">Ideal para</Heading>
-            <ul className="space-y-3 list-none">
+            <Heading as="h2" size="h2" id="ideal-title" className="mb-gutter">Ideal para</Heading>
+            <ul className="space-y-gutter list-none">
               {service.idealFor.map((item: string) => (
-                <li key={item} className="flex gap-3 text-foreground">
-                  <span aria-hidden className="text-muted-foreground mt-1">—</span>
+                <li key={item} className="flex gap-gutter text-foreground">
+                  <span aria-hidden className="text-muted-foreground mt-gutter">—</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <Heading as="h2" size="h2" className="mb-5">Condições comerciais</Heading>
-            <dl className="space-y-6">
+            <Heading as="h2" size="h2" className="mb-gutter">Condições comerciais</Heading>
+            <dl className="space-y-gutter">
               <div>
-                <dt className="text-sm uppercase tracking-normal text-muted-foreground mb-2">Prazo de entrega</dt>
+                <dt className="text-small uppercase text-muted-foreground mb-gutter">Prazo de entrega</dt>
                 <dd className="text-foreground text-pretty">{service.turnaround}</dd>
               </div>
               <div>
-                <dt className="text-sm uppercase tracking-normal text-muted-foreground mb-2">Direitos de uso</dt>
+                <dt className="text-small uppercase text-muted-foreground mb-gutter">Direitos de uso</dt>
                 <dd className="text-foreground text-pretty">{service.usageRights}</dd>
               </div>
             </dl>
@@ -187,26 +185,26 @@ function ServicePage() {
         </div>
       </section>
 
-      <section aria-labelledby="entregaveis-title" className="py-10 md:py-12 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="entregaveis-title" className="mb-6">O que entregamos</Heading>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
+      <section aria-labelledby="entregaveis-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="entregaveis-title" className="mb-gutter">O que entregamos</Heading>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-gutter list-none">
           {service.deliverables.map((d: string) => (
-            <li key={d} className="flex gap-3 text-foreground">
-              <span aria-hidden className="text-muted-foreground mt-1">—</span>
+            <li key={d} className="flex gap-gutter text-foreground">
+              <span aria-hidden className="text-muted-foreground mt-gutter">—</span>
               <span>{d}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="processo-title" className="py-10 md:py-12 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="processo-title" className="mb-6">Processo</Heading>
-        <ol className="grid grid-cols-1 md:grid-cols-2 gap-8 list-none">
+      <section aria-labelledby="processo-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="processo-title" className="mb-gutter">Processo</Heading>
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-gutter list-none">
           {service.process.map((step: { title: string; description: string }, i: number) => (
             <li key={step.title}>
               <article>
-                <span className="text-xs font-mono text-muted-foreground">0{i + 1}</span>
-                <Heading as="h3" size="h4" className="mt-2 mb-2">{step.title}</Heading>
+                <span className="text-small font-sans text-muted-foreground">0{i + 1}</span>
+                <Heading as="h3" size="h3" className="mt-gutter mb-gutter">{step.title}</Heading>
                 <p className="text-muted-foreground text-pretty">{step.description}</p>
               </article>
             </li>
@@ -214,36 +212,34 @@ function ServicePage() {
         </ol>
       </section>
 
-      <section aria-labelledby="faq-title" className="py-10 md:py-12 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="faq-title" className="mb-6">Perguntas frequentes</Heading>
-        <dl className="space-y-8">
+      <section aria-labelledby="faq-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="faq-title" className="mb-gutter">Perguntas frequentes</Heading>
+        <dl className="space-y-gutter">
           {service.faq.map((q: { question: string; answer: string }) => (
             <div key={q.question}>
-              <dt className="text-lg font-medium text-foreground mb-2">{q.question}</dt>
+              <dt className="text-body font-medium text-foreground mb-gutter">{q.question}</dt>
               <dd className="text-muted-foreground text-pretty">{q.answer}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section aria-labelledby="outros-title" className="py-10 md:py-12 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="outros-title" className="mb-5">Outras especialidades</Heading>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+      <section aria-labelledby="outros-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="outros-title" className="mb-gutter">Outras especialidades</Heading>
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-gutter list-none">
           {others.map((s) => (
             <li key={s.slug}>
-              <article className="flex flex-col gap-4">
-                <Link to="/servicos/$slug" params={{ slug: s.slug }} className="block overflow-hidden rounded-md">
-                  <MediaFrame ratio="video" recording={false}><img
-                    src={s.image}
+              <article className="flex flex-col gap-gutter">
+                <Link to="/servicos/$slug" params={{ slug: s.slug }} className="block overflow-hidden">
+                  <StudioFigure ratio="landscape" src={s.image}
                     alt={s.imageAlt}
-                    loading="lazy"
-                  /></MediaFrame>
+                    loading="lazy" />
                 </Link>
-                <span className="block font-sans text-xl text-foreground">{s.name}</span>
+                <span className="block font-sans text-h3 text-foreground">{s.name}</span>
                 <Link
                   to="/servicos/$slug"
                   params={{ slug: s.slug }}
-                  className="text-sm font-medium text-foreground hover:text-foreground"
+                  className="text-small font-medium text-foreground hover:text-foreground"
                 >
                   Conhecer {s.shortName.toLowerCase()} →
                 </Link>
@@ -253,11 +249,11 @@ function ServicePage() {
         </ul>
       </section>
 
-      <section className="py-14 md:py-16 max-w-7xl mx-auto text-center border-t border-border">
-        <Heading as="h2" size="h2" className="mb-5">
+      <section className="py-gutter md:py-gutter site-width mx-auto text-center border-t border-border">
+        <Heading as="h2" size="h2" className="mb-gutter">
           Vamos discutir seu projeto de {service.shortName.toLowerCase()}?
         </Heading>
-        <Button asChild variant="secondary" size="sm"><Link
+        <Button asChild variant="solid" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento para {service.shortName.toLowerCase()}
