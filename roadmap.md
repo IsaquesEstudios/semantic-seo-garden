@@ -14,3 +14,9 @@
 - [x] Enlarge the header logo and add Início to navigation.
 - [x] Reformulate the services pillar and align service, about, contact and local pages with the homepage.
 - [x] Verify pages, navigation and mobile layout while preserving SEO and content.
+
+# Homepage service information
+
+- [x] Remove the white gap above homepage photography.
+- [x] Explain service specialties, rented studios and product shipment with client approval.
+- [x] Correct contradictory owned-studio claims and verify the homepage.

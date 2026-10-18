@@ -13,7 +13,7 @@ export const areas: Area[] = [
     name: "Pinheiros",
     metaTitle: "Fotógrafo de Produtos em Pinheiros, SP",
     metaDescription:
-      "Fotografia profissional de produtos para marcas e e-commerces em Pinheiros. Estúdio próprio em São Paulo com atendimento na região.",
+      "Fotografia de produtos para marcas e e-commerces em Pinheiros, em estúdios alugados ou com envio de peças. Solicite orçamento.",
     description:
       "Atendemos marcas, agências e e-commerces sediados em Pinheiros com fotografia de produtos de alta performance e logística ágil dentro da região.",
     highlights: [
@@ -29,9 +29,9 @@ export const areas: Area[] = [
     metaDescription:
       "Estúdio fotográfico em Vila Madalena especializado em fotografia de produtos, comida, joias e e-commerce. Atendimento na região.",
     description:
-      "Nosso estúdio está sediado na Vila Madalena e atende marcas, restaurantes e ateliês da região com fotografia técnica e editorial.",
+      "Atendemos marcas, restaurantes e ateliês da Vila Madalena com fotografia técnica e editorial, em estúdios alugados conforme o projeto ou com envio de produtos.",
     highlights: [
-      "Estúdio próprio na Vila Madalena",
+      "Produção em estúdios alugados conforme as necessidades do projeto",
       "Parceria com restaurantes, ateliês e marcas independentes",
       "Possibilidade de captação em locação na região",
     ],
