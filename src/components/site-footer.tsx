@@ -71,16 +71,16 @@ export function SiteFooter() {
                   {STUDIO.phone}
                 </a>
               </p>
-              <p className="text-xs text-offwhite0 pt-2">{STUDIO.hours}</p>
+              <p className="text-xs text-muted-foreground pt-2">{STUDIO.hours}</p>
             </address>
           </div>
         </div>
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between gap-4">
-          <p className="text-xs text-offwhite0">
+          <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} {STUDIO.name}. CNPJ {STUDIO.cnpj}. Todos os direitos reservados.
           </p>
-          <nav aria-label="Páginas institucionais" className="text-xs text-offwhite0 flex gap-6">
+          <nav aria-label="Páginas institucionais" className="text-xs text-muted-foreground flex gap-6">
             <Link to="/sobre" className="hover:text-foreground transition-colors">Sobre o estúdio</Link>
             <Link to="/contato" className="hover:text-foreground transition-colors">Contato</Link>
           </nav>

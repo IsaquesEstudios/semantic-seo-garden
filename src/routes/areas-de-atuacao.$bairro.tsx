@@ -67,7 +67,7 @@ function AreaPage() {
   return (
     <main className="break-words px-6">
       <section aria-labelledby="area-title" className="py-24 md:py-32 max-w-7xl mx-auto">
-        <nav aria-label="Trilha de navegação" className="text-xs text-offwhite0 mb-8">
+        <nav aria-label="Trilha de navegação" className="text-xs text-muted-foreground mb-8">
           <Link to="/" className="hover:text-foreground">Início</Link>
           <span aria-hidden> / </span>
           <span className="text-foreground">Áreas de atuação / {area.name}</span>

@@ -79,7 +79,7 @@ function ServicePage() {
   return (
     <main className="break-words px-6">
       <section aria-labelledby="service-title" className="pt-12 pb-10 md:pt-16 md:pb-12 max-w-7xl mx-auto">
-        <nav aria-label="Trilha de navegação" className="text-xs text-offwhite0 mb-5">
+        <nav aria-label="Trilha de navegação" className="text-xs text-muted-foreground mb-5">
           <Link to="/" className="hover:text-foreground">Início</Link>
           <span aria-hidden> / </span>
           <Link to="/servicos" className="hover:text-foreground">Serviços</Link>
@@ -175,11 +175,11 @@ function ServicePage() {
             <Heading as="h2" size="h2" className="mb-5">Condições comerciais</Heading>
             <dl className="space-y-6">
               <div>
-                <dt className="text-sm uppercase tracking-normal text-offwhite0 mb-2">Prazo de entrega</dt>
+                <dt className="text-sm uppercase tracking-normal text-muted-foreground mb-2">Prazo de entrega</dt>
                 <dd className="text-foreground text-pretty">{service.turnaround}</dd>
               </div>
               <div>
-                <dt className="text-sm uppercase tracking-normal text-offwhite0 mb-2">Direitos de uso</dt>
+                <dt className="text-sm uppercase tracking-normal text-muted-foreground mb-2">Direitos de uso</dt>
                 <dd className="text-foreground text-pretty">{service.usageRights}</dd>
               </div>
             </dl>

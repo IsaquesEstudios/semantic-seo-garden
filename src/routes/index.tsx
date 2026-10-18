@@ -94,7 +94,7 @@ function HomePage() {
             <Heading as="h2" size="h2" id="especialidades-title">
               Especialidades de estúdio
             </Heading>
-            <p className="text-sm text-offwhite0 max-w-3xl text-pretty">
+            <p className="text-sm text-muted-foreground max-w-3xl text-pretty">
               Domínio de iluminação controlada para diferentes categorias de produtos, e-commerce e editorial.
             </p>
           </header>
