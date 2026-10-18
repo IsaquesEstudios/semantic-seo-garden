@@ -118,6 +118,15 @@ function HomePage() {
               <li key={service.slug} className="border-t border-border py-gutter">
                 <article className="flex flex-col gap-gutter">
                   <Label>{service.number} / {service.shortName}</Label>
+                  <StudioFigure
+                    ratio="landscape"
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width={800}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="editorial-heading text-h3">{service.name}</span>
                   <p className="text-small text-muted-foreground">{service.hero}</p>
                   <Link to="/servicos/$slug" params={{ slug: service.slug }} className="text-small text-foreground underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
