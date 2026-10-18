@@ -105,8 +105,8 @@
   top: 50%;
   inset-inline-start: var(--spacing-gutter);
 }
-.editorial-split-cta-left a,
-.editorial-split-cta-right a {
+a.editorial-split-cta-left,
+a.editorial-split-cta-right {
   background-color: var(--color-background);
   color: var(--color-foreground);
   border-color: var(--color-background);
