@@ -32,7 +32,7 @@
   z-index: 10;
 }
 .editorial-header img {
-  filter: invert(1);
+  filter: grayscale(1) brightness(0) invert(1);
 }
 .editorial-opening {
   position: relative;

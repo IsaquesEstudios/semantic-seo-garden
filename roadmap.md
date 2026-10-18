@@ -6,5 +6,5 @@
 
 # Reference layout
 
-- [ ] Adapt the homepage, shared header and footer to the supplied editorial reference while preserving SEO and photography.
-- [ ] Verify the opening composition, navigation and mobile layout.
+- [x] Adapt the homepage, shared header and footer to the supplied editorial reference while preserving SEO and photography.
+- [x] Verify the opening composition, navigation and mobile layout.
