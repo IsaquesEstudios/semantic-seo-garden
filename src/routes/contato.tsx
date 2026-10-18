@@ -1,4 +1,8 @@
-import { Field, Input, Textarea, Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
+import products from "@/assets/specialty-products.webp";
+import still from "@/assets/specialty-still.webp";
+import { EditorialHeading as Heading } from "@/components/editorial-heading";
+import { EditorialCover } from "@/components/editorial-cover";
+import { Field, Input, Textarea, Button, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute } from "@tanstack/react-router";
 import { STUDIO } from "@/data/studio";
 
@@ -47,12 +51,10 @@ export const Route = createFileRoute("/contato")({
 
 function ContatoPage() {
   return (
-    <main className="break-words px-gutter">
-      <section aria-labelledby="contato-title" className="py-section md:py-section site-width mx-auto">
-        <Label tone="muted" className="mb-gutter">Contato</Label>
-        <Heading as="h1" size="h1" id="contato-title" className="mb-gutter">
-          Fale com o estúdio
-        </Heading>
+    <main className="editorial-page break-words px-gutter">
+      <EditorialCover id="contato-title" title="Fale com o estúdio" label="Isaques Estúdios / Contato"
+        images={[{ src: products, alt: "Fotografia publicitária de produtos com iluminação de estúdio" }, { src: still, alt: "Composição de produtos para uma produção editorial" }]} />
+      <section aria-label="Seu projeto" className="py-gutter site-width mx-auto">
         <p className="text-body text-muted-foreground text-pretty">
           Conte sobre seu projeto: tipo de produto, volume, prazo e canais de uso. Respondemos em até um dia útil.
         </p>
@@ -60,20 +62,20 @@ function ContatoPage() {
 
       <section aria-labelledby="formas-title" className="pb-gutter site-width mx-auto">
         <h2 id="formas-title" className="sr-only">Formas de contato</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter bg-border">
-          <article className="bg-background p-gutter">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <article className="border-t border-border py-gutter">
             <Heading as="h3" size="h3" className="mb-gutter">E-mail</Heading>
             <a href={`mailto:${STUDIO.email}`} className="text-body font-medium text-foreground hover:text-muted-foreground transition-colors">
               {STUDIO.email}
             </a>
           </article>
-          <article className="bg-background p-gutter">
+          <article className="border-t border-border py-gutter">
             <Heading as="h3" size="h3" className="mb-gutter">Telefone</Heading>
             <a href={STUDIO.phoneHref} className="text-body font-medium text-foreground hover:text-muted-foreground transition-colors">
               {STUDIO.phone}
             </a>
           </article>
-          <article className="bg-background p-gutter">
+          <article className="border-t border-border py-gutter">
             <Heading as="h3" size="h3" className="mb-gutter">Horário</Heading>
             <p className="text-body font-medium text-foreground">{STUDIO.hours}</p>
           </article>
