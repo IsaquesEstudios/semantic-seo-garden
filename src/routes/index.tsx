@@ -1,5 +1,5 @@
 import { StudioFigure } from "@/components/studio-figure";
-import { Button, Container, Heading, Label, Section, SectionHeader, ServiceList } from "@/design-system/photoestudio-2b65f8";
+import { Button, Container, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
@@ -11,14 +11,11 @@ import specProducts from "@/assets/specialty-products.webp";
 import specJewelry from "@/assets/specialty-jewelry.webp";
 import specStill from "@/assets/specialty-still.webp";
 
-const specialtyImages: Record<string, string> = {
-  "fotografo-de-motos": specMotos,
-  "fotografo-de-comida": specFood,
-  "fotografo-de-produtos-para-site": specEcom,
-  "fotografo-de-produtos": specProducts,
-  "fotografo-de-joias": specJewelry,
-  "fotografo-still": specStill,
-};
+const portfolioCards = [
+  { src: specProducts, title: "produtos que falam", date: "campanha 2026", slug: "fotografo-de-produtos" },
+  { src: specJewelry, title: "brilho sob medida", date: "alta joalheria", slug: "fotografo-de-joias" },
+  { src: specFood, title: "sabor em cena", date: "gastronomia editorial", slug: "fotografo-de-comida" },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,8 +34,6 @@ export const Route = createFileRoute("/")({
         content: "Estúdio de fotografia de produtos em São Paulo: motos, comida, joias, still e e-commerce.",
       },
       { property: "og:url", content: "/" },
-
-
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
@@ -48,113 +43,105 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <main className="editorial-home">
-      <section aria-labelledby="hero-title" className="editorial-opening dark bg-background text-foreground">
-        <div className="editorial-opening-image" aria-hidden="true">
-          <StudioFigure ratio="landscape" src={heroWatch}
-            alt="Relógio de luxo fotografado com iluminação cinematográfica no estúdio Isaques"
-            width={1600} height={1000} loading="eager" fetchPriority="high" decoding="async" />
+      <span className="editorial-ghost editorial-ghost-left" aria-hidden="true">PURIDADE SIMPLES ESTILO BELEZA</span>
+      <span className="editorial-ghost editorial-ghost-right" aria-hidden="true">LUZ FORMA TEXTURA MATÉRIA</span>
+
+      {/* Hero dividido em duas fotografias, como na referência */}
+      <section aria-labelledby="hero-title" className="editorial-split-hero">
+        <div className="editorial-split-grid">
+          <div className="editorial-split-panel">
+            <StudioFigure ratio="landscape" src={heroWatch}
+              alt="Relógio de luxo fotografado com iluminação cinematográfica no estúdio Isaques"
+              width={1600} height={1000} loading="eager" fetchPriority="high" decoding="async" />
+            <span className="editorial-split-tag">fotografia de produtos<br />Isaques Estúdios</span>
+            <Button asChild variant="outline" size="sm" className="editorial-split-cta-left">
+              <Link to="/servicos">portfólio →</Link>
+            </Button>
+          </div>
+          <div className="editorial-split-panel">
+            <StudioFigure ratio="landscape" src={specJewelry}
+              alt="Joia fotografada com controle preciso de brilho e reflexos"
+              width={1600} height={1000} loading="eager" decoding="async" />
+            <span className="editorial-split-tag editorial-split-tag-right">fotografia<br />atemporal</span>
+            <Button asChild variant="outline" size="sm" className="editorial-split-cta-right">
+              <Link to="/contato">solicitar orçamento →</Link>
+            </Button>
+          </div>
+          <h1 id="hero-title" className="editorial-split-title">
+            <span>FOTOGRAFIA</span>
+            <span>DE PRODUTOS</span>
+          </h1>
         </div>
-        <Container className="editorial-opening-content px-gutter">
-          <p className="editorial-name">Isaques Estúdios</p>
-          <div className="editorial-opening-caption">
-            <Heading as="h1" size="h3" id="hero-title">Fotografia de produtos em São Paulo</Heading>
-            <Label tone="muted">Precisão técnica · Olhar editorial</Label>
+      </section>
+
+      {/* Sobre o estúdio: texto + colagem assimétrica */}
+      <section aria-labelledby="sobre-title" className="editorial-block">
+        <Container>
+          <h2 id="sobre-title" className="editorial-serif-title">SOBRE O ESTÚDIO</h2>
+          <div className="editorial-about-grid">
+            <div className="editorial-about-text">
+              <p>Olá, este é o {STUDIO.name}.</p>
+              <p>Desde que me lembro, a fotografia sempre foi a minha vida. Experimentei muitos caminhos até entender que a fotografia de produtos é a mais honesta e franca de todas.</p>
+              <p>Precisão técnica, fidelidade cromática e controle absoluto de reflexos — de metais automotivos à alta joalheria, gastronomia e e-commerce.</p>
+            </div>
+            <div className="editorial-collage">
+              <StudioFigure ratio="square" src={specMotos} alt="Motocicleta em produção fotográfica com iluminação controlada" width={800} height={800} loading="lazy" />
+              <StudioFigure ratio="square" src={specStill} alt="Composição de produtos em still life com luz dirigida" width={800} height={800} loading="lazy" />
+              <StudioFigure ratio="square" src={specEcom} alt="Produtos fotografados para e-commerce" width={800} height={800} loading="lazy" />
+            </div>
+          </div>
+          <p className="editorial-serif-link">
+            <Link to="/sobre">Meu objetivo é capturar a essência da sua marca, seu caráter, sua história</Link>
+          </p>
+          <div className="editorial-collage editorial-collage-wide">
+            <StudioFigure ratio="portrait" src={specFood} alt="Fotografia gastronômica com luz editorial" width={800} height={1000} loading="lazy" />
+            <StudioFigure ratio="portrait" src={specProducts} alt="Fotografia publicitária de produto com destaque para texturas" width={800} height={1000} loading="lazy" />
+            <div className="editorial-about-text">
+              <p>Minhas fotografias são espontâneas, mas elegantes e sofisticadas. Quero registrar imagens realmente estilosas e naturais dos seus produtos.</p>
+              <p>Espero trabalhar com você.<br />Atenciosamente,<br />Isaques</p>
+            </div>
           </div>
         </Container>
       </section>
 
-      <Section aria-labelledby="profile-title">
+      {/* Portfólio: cartões com painel branco sobre a foto */}
+      <section aria-labelledby="portfolio-title" className="editorial-block">
         <Container>
-          <Label dot className="mb-gutter">O estúdio</Label>
-          <div className="grid grid-cols-12 gap-gutter">
-            <Heading as="h2" size="h1" id="profile-title" className="col-span-12 md:col-span-9">
-              Precisão técnica.<br />Olhar independente.<br />Imagens com intenção.
-            </Heading>
-            <div className="hidden md:flex md:col-span-3 flex-col justify-between items-end" aria-hidden="true"><span>+</span><span>+</span><span>+</span></div>
+          <h2 id="portfolio-title" className="editorial-serif-title">PORTFÓLIO</h2>
+          <div className="editorial-portfolio-intro">
+            <p>A melhor coisa que você pode fazer para se preparar para um ensaio é não se preparar. Permita-se ser você mesmo diante da câmera.</p>
+            <p>Se você me permitir considerar, eu mostro a beleza e a singularidade do seu produto.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-gutter">
-            <div className="border-t border-border pt-gutter grid grid-cols-12 gap-gutter">
-              <Label className="col-span-3">Essência</Label>
-              <p className="col-span-9 text-small text-muted-foreground">Imagens de alta performance para marcas que exigem rigor visual. Especializado em superfícies complexas — de metais automotivos à alta joalheria, gastronomia e e-commerce.</p>
-            </div>
-            <div className="border-t border-border pt-gutter grid grid-cols-12 gap-gutter">
-              <Label className="col-span-3">Processo</Label>
-              <div className="col-span-9 text-small text-muted-foreground"><p>Fidelidade cromática e controle absoluto de reflexos. Uma metodologia que conecta a visão da marca à imagem final, em mídia digital e impressa.</p><Button asChild variant="link" size="sm"><Link to="/sobre">Conheça nosso estúdio →</Link></Button></div>
-            </div>
-          </div>
-          <div className="border-t border-border pt-gutter mt-gutter grid grid-cols-12 gap-gutter">
-            <Label className="col-span-12 md:col-span-2">Disciplinas</Label>
-            <div className="col-span-12 md:col-span-7"><ServiceList items={services.map(service => ({ label: service.shortName, href: `/servicos/${service.slug}` }))} activeLabel="Still Life" /><Button asChild variant="link" size="sm"><Link to="/servicos">Todas as especialidades →</Link></Button></div>
-            <div className="col-span-6 md:col-span-3"><StudioFigure src={specStill} ratio="portrait" alt="Composição de produtos em still life com luz dirigida" width={800} height={1000} loading="lazy" /></div>
-          </div>
-        </Container>
-      </Section>
-
-      <Section aria-labelledby="specialties-title">
-        <Container>
-          <SectionHeader label="01 / Especialidades" title={<span id="specialties-title">Um olhar para cada matéria</span>} aside="Produto, textura e luz." />
-          <div className="editorial-gallery mt-gutter">
-            {services.map((service, index) => (
-              <article key={service.slug} className={`editorial-gallery-item editorial-item-${index}`}>
-                <Link to="/servicos/$slug" params={{ slug: service.slug }} aria-label={`Conheça ${service.name.toLowerCase()}`}>
-                  <StudioFigure ratio={index === 1 || index === 3 ? "landscape" : "portrait"} src={specialtyImages[service.slug]} alt={`Exemplo de ${service.name.toLowerCase()} realizada pelo ${STUDIO.name}`} width={800} height={1000} loading="lazy" />
+          <p className="editorial-serif-link"><Link to="/servicos">É tudo sobre inspiração</Link></p>
+          <div className="editorial-portfolio-grid">
+            {portfolioCards.map((card) => (
+              <article key={card.slug} className="editorial-portfolio-card">
+                <Link to="/servicos/$slug" params={{ slug: card.slug }} aria-label={`Conheça ${card.title}`}>
+                  <StudioFigure ratio="portrait" src={card.src} alt={`Exemplo de ${card.title} pelo ${STUDIO.name}`} width={800} height={1000} loading="lazy" />
                 </Link>
-                <div className="flex justify-between items-start gap-gutter mt-gutter">
-                  <div><span className="block text-small">{service.name}</span><Label>{service.shortName}</Label></div><Label>{service.number} ↗</Label>
+                <div className="editorial-portfolio-panel">
+                  <p className="editorial-portfolio-panel-title">{card.title}</p>
+                  <Label>{card.date}</Label>
                 </div>
               </article>
             ))}
           </div>
-        </Container>
-      </Section>
-
-      <section aria-labelledby="light-title" className="dark bg-background text-foreground px-gutter py-gutter">
-        <Container>
-          <SectionHeader label="Luz & matéria" title={<span id="light-title">O detalhe faz a imagem</span>} />
-          <div className="mt-gutter"><StudioFigure src={specJewelry} ratio="landscape" alt="Joias fotografadas com controle preciso de brilho e reflexos" width={800} height={1000} loading="lazy" /></div>
-        </Container>
-      </section>
-
-      <Section aria-labelledby="autoridade-title">
-        <Container>
-          <SectionHeader label="02 / Estrutura" title={<span id="autoridade-title">Mais de dez anos de rigor técnico em estúdio próprio</span>} />
-          <div className="grid grid-cols-12 gap-gutter mt-gutter">
-            <div className="col-span-12 md:col-span-5"><StudioFigure src={specMotos} ratio="portrait" alt="Motocicleta em produção fotográfica com iluminação controlada" width={800} height={1000} loading="lazy" /></div>
-            <div className="col-span-12 md:col-span-5 md:col-start-7 md:pt-section">
-              <StudioFigure src={specProducts} ratio="landscape" alt="Fotografia publicitária de produto com destaque para texturas" width={800} height={1000} loading="lazy" />
-              <p className="text-body text-muted-foreground mt-gutter">Sediado em {STUDIO.address.neighborhood}, {STUDIO.address.city}, nosso estúdio é equipado com tecnologia de médio formato (Phase One e Hasselblad) e infraestrutura completa para e-commerce e publicidade premium.</p>
-              <div className="grid grid-cols-3 gap-gutter mt-gutter border-t border-border pt-gutter">
-                <div><span className="text-h2">500+</span><Label className="block">Campanhas</Label></div>
-                <div><span className="text-h2">120+</span><Label className="block">Marcas</Label></div>
-                <div><span className="text-h2">12k</span><Label className="block">Resolução</Label></div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <section aria-labelledby="depoimentos-title" className="dark bg-background text-foreground px-gutter py-gutter">
-        <Container>
-          <SectionHeader label="O diálogo" title={<span id="depoimentos-title">A imagem encontra a marca</span>} />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-gutter">
-            <blockquote><p className="text-h3 mb-gutter">“A precisão técnica e o olhar para as texturas dos materiais elevaram o patamar visual do nosso e-commerce. Um parceiro indispensável.”</p><cite className="not-italic text-small">Ricardo Mendes · Diretor Criativo, Veloci Motors</cite></blockquote>
-            <blockquote><p className="text-h3 mb-gutter">“Trabalho impecável em still life. Conseguiram captar a transparência e o brilho das gemas de forma única, sem pós-produção excessiva.”</p><cite className="not-italic text-small">Ana Clara Luz · CEO, Aura Joias</cite></blockquote>
-          </div>
-          <div className="grid grid-cols-3 gap-gutter mt-gutter">
-            {[specFood, specEcom, specStill].map((src, index) => <StudioFigure key={src} src={src} ratio="portrait" alt={["Fotografia gastronômica com luz editorial", "Produtos fotografados para e-commerce", "Composição de objetos em still life"][index]} width={800} height={1000} loading="lazy" />)}
+          <div className="editorial-portfolio-more">
+            <Button asChild variant="outline" size="sm"><Link to="/servicos">Mais fotos →</Link></Button>
           </div>
         </Container>
       </section>
 
-      <Section aria-labelledby="cta-title">
+      {/* Encerramento */}
+      <section aria-labelledby="cta-title" className="editorial-block">
         <Container>
-          <SectionHeader label="Próximo capítulo" title={<span id="cta-title">Vamos criar a próxima imagem?</span>} />
-          <div className="grid grid-cols-12 gap-gutter pt-section">
-            <p className="col-span-12 md:col-span-5 md:col-start-3 text-body text-muted-foreground">Fotografia de produtos com precisão técnica. Da primeira conversa à entrega final, cada detalhe a serviço da sua marca.</p>
-            <div className="col-span-12 md:col-span-4"><Button asChild variant="outline" size="lg"><Link to="/contato">Solicitar orçamento →</Link></Button></div>
+          <h2 id="cta-title" className="editorial-serif-title">VAMOS CRIAR JUNTOS?</h2>
+          <div className="editorial-portfolio-intro">
+            <p>Fotografia de produtos com precisão técnica. Da primeira conversa à entrega final, cada detalhe a serviço da sua marca.</p>
+            <Button asChild variant="outline" size="lg"><Link to="/contato">Solicitar orçamento →</Link></Button>
           </div>
         </Container>
-      </Section>
+      </section>
     </main>
   );
 }
