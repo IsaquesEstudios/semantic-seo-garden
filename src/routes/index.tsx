@@ -50,8 +50,8 @@ function HomePage() {
     <main className="break-words">
       {/* Hero */}
       <section aria-labelledby="hero-title" className="py-gutter md:py-gutter px-gutter">
-        <div className="site-width mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-          <div className="min-w-0 lg:col-span-6">
+        <div className="site-width mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+          <div className="min-w-0 lg:col-span-7">
             <Label tone="muted" className="mb-gutter">
               Fotografia de produtos · São Paulo
             </Label>
@@ -60,12 +60,14 @@ function HomePage() {
              className="mb-gutter">
               Fotografia de produtos com precisão técnica
             </Heading>
+          </div>
+          <div className="min-w-0 lg:col-span-5 lg:self-end">
             <p className="text-body text-muted-foreground text-pretty mb-gutter">
               Imagens de alta performance para marcas que exigem rigor visual. Especializado em superfícies
               complexas — de metais automotivos à alta joalheria, gastronomia e e-commerce.
             </p>
             <div className="flex flex-wrap gap-gutter">
-              <Button asChild variant="solid" size="sm"><Link
+              <Button asChild variant="outline" size="sm"><Link
                 to="/servicos"
               >
                 Conhecer nossas especialidades
@@ -77,11 +79,11 @@ function HomePage() {
               </Link></Button>
             </div>
           </div>
-          <div className="min-w-0 lg:col-span-6">
+          <div className="min-w-0 lg:col-span-12">
             <StudioFigure ratio="landscape" src={heroWatch}
               alt="Fotografia profissional de relógio de luxo com iluminação cinematográfica em estúdio"
               width={1600}
-              height={1000} />
+              height={1000} loading="eager" fetchPriority="high" decoding="async" />
           </div>
         </div>
       </section>
