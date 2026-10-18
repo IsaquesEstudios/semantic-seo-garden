@@ -11,6 +11,6 @@
 
 # Sitewide editorial layout
 
-- [ ] Enlarge the header logo and add Início to navigation.
-- [ ] Reformulate the services pillar and align service, about, contact and local pages with the homepage.
-- [ ] Verify pages, navigation and mobile layout while preserving SEO and content.
+- [x] Enlarge the header logo and add Início to navigation.
+- [x] Reformulate the services pillar and align service, about, contact and local pages with the homepage.
+- [x] Verify pages, navigation and mobile layout while preserving SEO and content.
