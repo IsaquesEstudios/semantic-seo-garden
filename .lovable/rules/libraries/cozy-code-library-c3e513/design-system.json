@@ -1,0 +1,503 @@
+{
+  "meta": {
+    "name": "Cozy Code Library",
+    "package": "@ws-e0239b415e137675b698/9d8ef4ad-3e06-41b4-808c-a1cbc551cdc5",
+    "version": "1.1.0",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "starter_template": "custom_design_system",
+    "theme_files": [
+      "src/styles.css"
+    ],
+    "source_type": "local",
+    "source_manifest": {
+      "#enrichment": "520bcc30b4cc877508a5690b896294c35388fcf7a83778f44e3ab25f7bbeee29",
+      ".dsignore": "2c7d76468c15bc0f1499420154f01ae3",
+      ".gitignore": "6059213806e442947666752f3db6bfdc",
+      ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
+      ".lovable/plan/isaques-estúdios-starter-design-system-2026-10-17.md": "73731b21c1a93981a55ce3efa26273e8",
+      ".lovable/plan/revisão-por-que-ainda-parece-jornal-antigo-2026-10-17.md": "09554ff374635fe24c2942cd2fe2ad3c",
+      ".lovable/project.json": "f0767902c7fb20ee3e4dc3964afc66bc",
+      ".lovable/sources.yaml": "d60f4c15e1261caabb4a28841c7246e9",
+      ".lovable/system.md": "7c854420797a7776e4b3ec016c66dc12",
+      "AGENTS.md": "309ec811d3d8d47539be6a4cc87493ef",
+      "README.md": "219e70a5f6d3bcf9e4254d88e2c14a1c",
+      "bunfig.toml": "25f4c8696b22b0943db7191e0cdf7942",
+      "components.json": "30d3d035361ce807021f5c54620962e9",
+      "eslint.config.js": "07a67437fb1a45ab36d6de0145ff09de",
+      "lovable.toml": "956f55f44ff7952457c73fd1122d6bcd",
+      "mockupPreviewPlugin.ts": "a6cce6578baacdf702fc6a3fc3e44395",
+      "package.json": "10843299aaa57e522f3fde38ac74c4a9",
+      "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
+      "src/components/ui/button.tsx": "a700035e485777ce1431fd432f7272de",
+      "src/components/ui/data.tsx": "5388be30603966bc07dcbf6c7136b999",
+      "src/components/ui/field.tsx": "872020eb675b86fc64a1d4f909e15a95",
+      "src/components/ui/heading.tsx": "67c97d281a4b3de7ef8d0beb37fbf08d",
+      "src/components/ui/index-label.tsx": "ccd0cb16b82756d6905331d6da1870d1",
+      "src/components/ui/input.tsx": "60a2691ae554e61069cd90598df47d1b",
+      "src/components/ui/media-frame.tsx": "da3b229c53016c472d894f457fd712ad",
+      "src/components/ui/panel.tsx": "493accc39926880e691492d13bad0521",
+      "src/components/ui/tag.tsx": "e2e07d709700e9cb541f1618bd35a8cf",
+      "src/index.ts": "6438e450589399189c915736b371db12",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/mockup-preview.d.ts": "ae9d81e2b8514e13fd59b5b6bece9a64",
+      "src/routeTree.gen.ts": "b493492c3c7229d800131062a1facc31",
+      "src/router.tsx": "8f905e713b0eba7fa8148b7995a708c9",
+      "src/routes/[__component].preview.$.tsx": "e63e4b151fa738d36cb24710d2dbea18",
+      "src/routes/[__mockup].preview.$.tsx": "bc9ea23fc46521b323ef461c9e77ff48",
+      "src/routes/__root.tsx": "50ce715ab2ffefbfbf4bf98fa0d5684c",
+      "src/routes/colors.tsx": "cf6fbb03553f59906a9a059aa398de2b",
+      "src/routes/components.tsx": "e10da31e0f8c619497a3187bb09d0855",
+      "src/routes/index.tsx": "4b2b9743f0b51ab3464618d1b57b1232",
+      "src/routes/typography.tsx": "d2e8899c9c2f9af34217107381ba01b2",
+      "src/showcase/shell.tsx": "a8cfce038d0caccdebb0045acb1fcece",
+      "src/styles.css": "8914e3314271866a29480f03e6374061",
+      "tsconfig.json": "5498ac94bab14bcff2c29aca84eba5b1",
+      "vite.config.ts": "2ad56ddcf2cf63319567ae6ffa363866",
+      "wrangler.jsonc": "680b897d48e44bcc65fe437c29b38f3b"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--brand-black",
+        "raw": "#000000",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--brand-solar",
+        "raw": "#fabf00",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--brand-offwhite",
+        "raw": "#faf9f5",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--brand-carbon",
+        "raw": "#121212",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--brand-hairline",
+        "raw": "#d9d7ce",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--brand-rec",
+        "raw": "#e5322d",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover",
+        "raw": "#ffffff",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "#efede6",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "#5c5a54",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive",
+        "raw": "#c62a1f",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "#1a1a1a",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "#2e2d2a",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--input",
+        "raw": "#3a3935",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-display",
+        "raw": "\"Montserrat\", \"Helvetica Neue\", Arial, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-sans",
+        "raw": "\"Poppins\", \"Helvetica Neue\", Arial, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-mono",
+        "raw": "\"Poppins\", \"Helvetica Neue\", Arial, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-code",
+        "raw": "\"JetBrains Mono\", ui-monospace, monospace",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-sm",
+        "raw": "calc(var(--radius) - 2px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-lg",
+        "raw": "calc(var(--radius) + 2px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius",
+        "raw": "0.375rem",
+        "source": "src/styles.css"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "file": "src/components/ui/button",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "secondary",
+            "outline",
+            "ghost",
+            "link"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg",
+            "icon"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Tag",
+      "file": "src/components/ui/tag",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "bracket",
+            "solid",
+            "dark",
+            "outline"
+          ],
+          "default": "bracket"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "name": "IndexLabel",
+      "file": "src/components/ui/index-label",
+      "import_path": "",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "values": [
+            "default",
+            "muted",
+            "solar"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "index",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Heading",
+      "file": "src/components/ui/heading",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "display",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "default": "h1"
+        },
+        {
+          "name": "as",
+          "type": "enum",
+          "values": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "name": "Highlight",
+      "file": "src/components/ui/heading",
+      "import_path": ""
+    },
+    {
+      "name": "Panel",
+      "file": "src/components/ui/panel",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "default",
+            "dark",
+            "solar"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "title",
+          "type": "any"
+        },
+        {
+          "name": "subtitle",
+          "type": "any"
+        }
+      ]
+    },
+    {
+      "name": "Input",
+      "file": "src/components/ui/input",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/ui/input",
+      "import_path": ""
+    },
+    {
+      "name": "Field",
+      "file": "src/components/ui/field",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "any"
+        },
+        {
+          "name": "error",
+          "type": "any"
+        }
+      ]
+    },
+    {
+      "name": "MediaFrame",
+      "file": "src/components/ui/media-frame",
+      "import_path": "",
+      "props": [
+        {
+          "name": "ratio",
+          "type": "enum",
+          "values": [
+            "video",
+            "square",
+            "portrait",
+            "wide"
+          ],
+          "default": "video"
+        },
+        {
+          "name": "recLabel",
+          "type": "string"
+        },
+        {
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "name": "recording",
+          "type": "boolean",
+          "default": "true"
+        }
+      ]
+    },
+    {
+      "name": "Stat",
+      "file": "src/components/ui/data",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "tone",
+          "type": "enum",
+          "values": [
+            "default",
+            "solar"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "any",
+          "default": "Imagem a definir",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "BarChart",
+      "file": "src/components/ui/data",
+      "import_path": "",
+      "props": [
+        {
+          "name": "data",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "highlight",
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "name": "Quote",
+      "file": "src/components/ui/data",
+      "import_path": "",
+      "props": [
+        {
+          "name": "author",
+          "type": "any"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": "img"
+        }
+      ]
+    },
+    {
+      "name": "ImagePlaceholder",
+      "file": "src/components/ui/data",
+      "import_path": "",
+      "props": [
+        {
+          "name": "ratio",
+          "type": "enum",
+          "values": [
+            "video",
+            "square",
+            "portrait"
+          ],
+          "default": "square"
+        }
+      ]
+    }
+  ]
+}

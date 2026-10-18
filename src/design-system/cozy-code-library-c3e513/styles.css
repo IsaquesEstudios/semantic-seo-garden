@@ -1,0 +1,100 @@
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Isaques Estúdios — brand tokens. Rule of proportion: 85% neutral, 10% dark, 5% Amarelo Solar. */
+@theme inline {
+  --font-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+
+  --color-black: var(--brand-black);
+  --color-solar: var(--brand-solar);
+  --color-offwhite: var(--brand-offwhite);
+  --color-carbon: var(--brand-carbon);
+  --color-hairline: var(--brand-hairline);
+  --color-rec: var(--brand-rec);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.375rem;
+  --brand-black: #000000;
+  --brand-solar: #fabf00;
+  --brand-offwhite: #faf9f5;
+  --brand-carbon: #121212;
+  --brand-hairline: #d9d7ce;
+  --brand-rec: #e5322d;
+
+  --background: var(--brand-offwhite);
+  --foreground: var(--brand-black);
+  --card: var(--brand-offwhite);
+  --card-foreground: var(--brand-black);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-black);
+  --primary: var(--brand-solar);
+  --primary-foreground: var(--brand-black);
+  --secondary: var(--brand-black);
+  --secondary-foreground: var(--brand-solar);
+  --muted: #efede6;
+  --muted-foreground: #5c5a54;
+  --accent: var(--brand-solar);
+  --accent-foreground: var(--brand-black);
+  --destructive: #c62a1f;
+  --destructive-foreground: var(--brand-offwhite);
+  --border: var(--brand-hairline);
+  --input: var(--brand-hairline);
+  --ring: var(--brand-solar);
+}
+
+.dark {
+  --background: var(--brand-carbon);
+  --foreground: var(--brand-offwhite);
+  --card: #1a1a1a;
+  --card-foreground: var(--brand-offwhite);
+  --popover: #1a1a1a;
+  --popover-foreground: var(--brand-offwhite);
+  --secondary: var(--brand-black);
+  --secondary-foreground: var(--brand-solar);
+  --muted: #222220;
+  --muted-foreground: #a8a69e;
+  --destructive: #ef5a4f;
+  --destructive-foreground: var(--brand-black);
+  --border: #2e2d2a;
+  --input: #3a3935;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
