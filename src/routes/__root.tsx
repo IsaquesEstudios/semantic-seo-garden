@@ -1,4 +1,4 @@
-import { Button, Heading, IndexLabel } from "@/design-system/cozy-code-library-c3e513";
+import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -17,15 +17,15 @@ import { STUDIO } from "@/data/studio";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <IndexLabel tone="muted">Erro 404</IndexLabel>
-        <Heading as="h1" size="h1" className="mt-4">Página não encontrada</Heading>
-        <p className="mt-4 text-sm text-muted-foreground">
+    <div className="flex min-h-screen items-center justify-center bg-background px-gutter">
+      <div className="text-center">
+        <Label tone="muted">Erro 404</Label>
+        <Heading as="h1" size="h1" className="mt-gutter">Página não encontrada</Heading>
+        <p className="mt-gutter text-small text-muted-foreground">
           A página que você procura não existe ou foi movida.
         </p>
-        <div className="mt-8">
-          <Button asChild variant="secondary" size="sm"><Link
+        <div className="mt-gutter">
+          <Button asChild variant="outline" size="sm"><Link
             to="/"
           >
             Voltar para a página inicial
@@ -41,14 +41,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
+    <div className="flex min-h-screen items-center justify-center bg-background px-gutter">
+      <div className="text-center">
         <Heading as="h1" size="h1">Esta página não carregou</Heading>
-        <p className="mt-4 text-sm text-muted-foreground">
+        <p className="mt-gutter text-small text-muted-foreground">
           Algo deu errado. Tente novamente ou volte para a página inicial.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button variant="secondary"
+        <div className="mt-gutter flex flex-wrap justify-center gap-gutter">
+          <Button variant="outline"
             onClick={() => {
               router.invalidate();
               reset();
@@ -56,7 +56,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             Tentar novamente
           </Button>
-          <Button asChild variant="secondary" size="sm"><a
+          <Button asChild variant="outline" size="sm"><a
             href="/"
           >
             Página inicial
@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap",
       },
     ],
     scripts: [

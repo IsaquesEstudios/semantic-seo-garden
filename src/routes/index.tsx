@@ -1,4 +1,5 @@
-import { Button, Heading, IndexLabel, MediaFrame } from "@/design-system/cozy-code-library-c3e513";
+import { StudioFigure } from "@/components/studio-figure";
+import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
@@ -48,78 +49,76 @@ function HomePage() {
   return (
     <main className="break-words">
       {/* Hero */}
-      <section aria-labelledby="hero-title" className="py-12 md:py-16 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="min-w-0 lg:col-span-6">
-            <IndexLabel tone="muted" className="mb-6">
+      <section aria-labelledby="hero-title" className="py-gutter md:py-gutter px-gutter">
+        <div className="site-width mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+          <div className="min-w-0 lg:col-span-7">
+            <Label tone="muted" className="mb-gutter">
               Fotografia de produtos · São Paulo
-            </IndexLabel>
+            </Label>
             <Heading as="h1" size="h1"
               id="hero-title"
-             className="mb-8">
+             className="mb-gutter">
               Fotografia de produtos com precisão técnica
             </Heading>
-            <p className="text-lg text-muted-foreground text-pretty mb-10 max-w-3xl">
+          </div>
+          <div className="min-w-0 lg:col-span-5 lg:self-end">
+            <p className="text-body text-muted-foreground text-pretty mb-gutter">
               Imagens de alta performance para marcas que exigem rigor visual. Especializado em superfícies
               complexas — de metais automotivos à alta joalheria, gastronomia e e-commerce.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild variant="secondary" size="sm"><Link
+            <div className="flex flex-wrap gap-gutter">
+              <Button asChild variant="outline" size="sm"><Link
                 to="/servicos"
               >
                 Conhecer nossas especialidades
               </Link></Button>
-              <Button asChild variant="secondary" size="sm"><Link
+              <Button asChild variant="outline" size="sm"><Link
                 to="/contato"
               >
                 Solicitar orçamento
               </Link></Button>
             </div>
           </div>
-          <div className="min-w-0 lg:col-span-6">
-            <MediaFrame ratio="video" recording={false}><img
-              src={heroWatch}
+          <div className="min-w-0 lg:col-span-12">
+            <StudioFigure ratio="landscape" src={heroWatch}
               alt="Fotografia profissional de relógio de luxo com iluminação cinematográfica em estúdio"
               width={1600}
-              height={1000}
-            /></MediaFrame>
+              height={1000} loading="eager" fetchPriority="high" decoding="async" />
           </div>
         </div>
       </section>
 
       {/* Especialidades */}
-      <section aria-labelledby="especialidades-title" className="py-24 bg-muted border-y border-border px-6">
-        <div className="max-w-7xl mx-auto">
-          <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+      <section aria-labelledby="especialidades-title" className="py-section bg-muted border-y border-border px-gutter">
+        <div className="site-width mx-auto">
+          <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-gutter gap-gutter">
             <Heading as="h2" size="h2" id="especialidades-title">
               Especialidades de estúdio
             </Heading>
-            <p className="text-sm text-muted-foreground max-w-3xl text-pretty">
+            <p className="text-small text-muted-foreground text-pretty">
               Domínio de iluminação controlada para diferentes categorias de produtos, e-commerce e editorial.
             </p>
           </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter bg-border">
             {services.map((service) => (
-              <article key={service.slug} className="bg-background p-8 flex flex-col gap-8 group">
-                <IndexLabel tone="muted">
+              <article key={service.slug} className="bg-background p-gutter flex flex-col gap-gutter group">
+                <Label tone="muted">
                   {service.number} / {service.shortName}
-                </IndexLabel>
-                <MediaFrame ratio="portrait" recording={false}><img
-                  src={specialtyImages[service.slug]}
+                </Label>
+                <StudioFigure ratio="portrait" src={specialtyImages[service.slug]}
                   alt={`Exemplo de ${service.name.toLowerCase()} realizada pelo ${STUDIO.name}`}
                   loading="lazy"
                   width={800}
-                  height={1000}
-                /></MediaFrame>
-                <div className="space-y-3 flex-1">
-                  <Heading as="h3" size="h4">{service.name}</Heading>
-                  <p className="text-sm text-muted-foreground text-pretty">{service.hero}</p>
+                  height={1000} />
+                <div className="space-y-gutter flex-1">
+                  <Heading as="h3" size="h3">{service.name}</Heading>
+                  <p className="text-small text-muted-foreground text-pretty">{service.hero}</p>
                 </div>
                 <Link
                   to="/servicos/$slug"
                   params={{ slug: service.slug }}
-                  className="inline-flex items-center text-sm font-medium text-foreground hover:text-muted-foreground transition-colors"
+                  className="inline-flex items-center text-small font-medium text-foreground hover:text-muted-foreground transition-colors"
                 >
                   Ver detalhes de {service.shortName.toLowerCase()} →
                 </Link>
@@ -131,13 +130,13 @@ function HomePage() {
 
 
       {/* E-E-A-T / Sobre */}
-      <section aria-labelledby="autoridade-title" className="dark py-16 bg-carbon text-foreground px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-20">
+      <section aria-labelledby="autoridade-title" className="dark py-gutter bg-background text-foreground px-gutter">
+        <div className="site-width mx-auto flex flex-col md:flex-row gap-gutter">
           <div className="flex-1">
-            <Heading as="h2" size="h2" id="autoridade-title" className="mb-8">
+            <Heading as="h2" size="h2" id="autoridade-title" className="mb-gutter">
               Mais de dez anos de rigor técnico em estúdio próprio
             </Heading>
-            <div className="space-y-6 text-muted-foreground text-pretty max-w-3xl">
+            <div className="space-y-gutter text-muted-foreground text-pretty">
               <p>
                 Sediado em {STUDIO.address.neighborhood}, {STUDIO.address.city}, nosso estúdio é equipado com
                 tecnologia de médio formato (Phase One e Hasselblad) e infraestrutura completa para atender
@@ -148,52 +147,52 @@ function HomePage() {
                 garantindo que o produto final seja idêntico à visão da marca, tanto em mídia digital quanto impressa.
               </p>
               <p>
-                <Link to="/sobre" className="underline underline-offset-4 text-offwhite hover:text-offwhite transition-colors">
+                <Link to="/sobre" className="underline underline-offset-4 text-foreground hover:text-foreground transition-colors">
                   Conheça mais sobre nossa história e processo →
                 </Link>
               </p>
             </div>
           </div>
-          <aside className="w-full md:flex-1 flex flex-col gap-4">
-            <div className="p-6 border-l border-border">
-              <span className="block text-3xl font-medium text-offwhite">500+</span>
-              <IndexLabel tone="muted">Campanhas realizadas</IndexLabel>
+          <aside className="w-full md:flex-1 flex flex-col gap-gutter">
+            <div className="p-gutter border-l border-border">
+              <span className="block text-h2 font-medium text-foreground">500+</span>
+              <Label tone="muted">Campanhas realizadas</Label>
             </div>
-            <div className="p-6 border-l border-border">
-              <span className="block text-3xl font-medium text-offwhite">120+</span>
-              <IndexLabel tone="muted">Marcas atendidas</IndexLabel>
+            <div className="p-gutter border-l border-border">
+              <span className="block text-h2 font-medium text-foreground">120+</span>
+              <Label tone="muted">Marcas atendidas</Label>
             </div>
-            <div className="p-6 border-l border-border">
-              <span className="block text-3xl font-medium text-offwhite">12k</span>
-              <IndexLabel tone="muted">Pixels de resolução nativa</IndexLabel>
+            <div className="p-gutter border-l border-border">
+              <span className="block text-h2 font-medium text-foreground">12k</span>
+              <Label tone="muted">Pixels de resolução nativa</Label>
             </div>
           </aside>
         </div>
       </section>
 
       {/* Depoimentos */}
-      <section aria-labelledby="depoimentos-title" className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section aria-labelledby="depoimentos-title" className="py-section px-gutter">
+        <div className="site-width mx-auto">
           <h2 id="depoimentos-title" className="sr-only">Depoimentos de clientes</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
             <blockquote className="relative">
-              <p className="text-xl font-sans text-foreground mb-6 text-pretty">
+              <p className="text-h3 font-sans text-foreground mb-gutter text-pretty">
                 "A precisão técnica e o olhar para as texturas dos materiais elevaram o patamar visual do nosso e-commerce.
                 Um parceiro indispensável."
               </p>
-              <cite className="not- flex items-center gap-3">
-                <span className="text-sm font-medium text-foreground">Ricardo Mendes</span>
-                <IndexLabel tone="muted">Diretor Criativo, Veloci Motors</IndexLabel>
+              <cite className="not-italic flex items-center gap-gutter">
+                <span className="text-small font-medium text-foreground">Ricardo Mendes</span>
+                <Label tone="muted">Diretor Criativo, Veloci Motors</Label>
               </cite>
             </blockquote>
             <blockquote className="relative">
-              <p className="text-xl font-sans text-foreground mb-6 text-pretty">
+              <p className="text-h3 font-sans text-foreground mb-gutter text-pretty">
                 "Trabalho impecável em still life. Conseguiram captar a transparência e o brilho das gemas
                 de forma única, sem pós-produção excessiva."
               </p>
-              <cite className="not- flex items-center gap-3">
-                <span className="text-sm font-medium text-foreground">Ana Clara Luz</span>
-                <IndexLabel tone="muted">CEO, Aura Joias</IndexLabel>
+              <cite className="not-italic flex items-center gap-gutter">
+                <span className="text-small font-medium text-foreground">Ana Clara Luz</span>
+                <Label tone="muted">CEO, Aura Joias</Label>
               </cite>
             </blockquote>
           </div>
@@ -201,12 +200,12 @@ function HomePage() {
       </section>
 
       {/* CTA final */}
-      <section aria-labelledby="cta-title" className="py-16 px-6 bg-background border-t border-border">
-        <div className="max-w-7xl mx-auto text-center">
-          <Heading as="h2" size="h2" id="cta-title" className="mb-12">
+      <section aria-labelledby="cta-title" className="py-gutter px-gutter bg-background border-t border-border">
+        <div className="site-width mx-auto text-center">
+          <Heading as="h2" size="h2" id="cta-title" className="mb-gutter">
             Pronto para valorizar seu produto?
           </Heading>
-          <Button asChild variant="secondary" size="sm"><Link
+          <Button asChild variant="outline" size="sm"><Link
             to="/contato"
           >
             Solicitar orçamento técnico

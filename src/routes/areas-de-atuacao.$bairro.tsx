@@ -1,4 +1,4 @@
-import { Button, Heading, IndexLabel } from "@/design-system/cozy-code-library-c3e513";
+import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getArea } from "@/data/areas";
 import { services } from "@/data/services";
@@ -17,6 +17,8 @@ export const Route = createFileRoute("/areas-de-atuacao/$bairro")({
     const { area } = loaderData;
     return {
       meta: [
+        { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:type", content: "website" },
         { title: area.metaTitle },
         { name: "description", content: area.metaDescription },
         { property: "og:title", content: area.metaTitle },
@@ -50,10 +52,10 @@ export const Route = createFileRoute("/areas-de-atuacao/$bairro")({
   },
   component: AreaPage,
   notFoundComponent: () => (
-    <main className="break-words flex min-h-screen items-center justify-center px-6">
+    <main className="break-words flex min-h-screen items-center justify-center px-gutter">
       <div className="text-center">
         <Heading as="h1" size="h1">Região não encontrada</Heading>
-        <p className="mt-4 text-muted-foreground">
+        <p className="mt-gutter text-muted-foreground">
           <Link to="/contato" className="underline">Fale com o estúdio</Link>
         </p>
       </div>
@@ -65,30 +67,30 @@ function AreaPage() {
   const { area } = Route.useLoaderData();
 
   return (
-    <main className="break-words px-6">
-      <section aria-labelledby="area-title" className="py-24 md:py-32 max-w-7xl mx-auto">
-        <nav aria-label="Trilha de navegação" className="text-xs text-muted-foreground mb-8">
+    <main className="break-words px-gutter">
+      <section aria-labelledby="area-title" className="py-section md:py-section site-width mx-auto">
+        <nav aria-label="Trilha de navegação" className="text-small text-muted-foreground mb-gutter">
           <Link to="/" className="hover:text-foreground">Início</Link>
           <span aria-hidden> / </span>
           <span className="text-foreground">Áreas de atuação / {area.name}</span>
         </nav>
-        <IndexLabel tone="muted" className="mb-6">
+        <Label tone="muted" className="mb-gutter">
           Atendimento local · {STUDIO.address.city}
-        </IndexLabel>
-        <Heading as="h1" size="h1" id="area-title" className="mb-8">
+        </Label>
+        <Heading as="h1" size="h1" id="area-title" className="mb-gutter">
           Fotógrafo de produtos em {area.name}, {STUDIO.address.city}
         </Heading>
-        <p className="text-lg text-muted-foreground max-w-3xl text-pretty">{area.description}</p>
+        <p className="text-body text-muted-foreground text-pretty">{area.description}</p>
       </section>
 
-      <section aria-labelledby="cobertura-title" className="py-16 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="cobertura-title" className="mb-10">
+      <section aria-labelledby="cobertura-title" className="py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="cobertura-title" className="mb-gutter">
           Cobertura em {area.name}
         </Heading>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-gutter list-none">
           {area.highlights.map((h: string) => (
             <li key={h}>
-              <article className="p-6 bg-muted rounded-md h-full">
+              <article className="p-gutter bg-muted h-full">
                 <p className="text-foreground">{h}</p>
               </article>
             </li>
@@ -96,31 +98,31 @@ function AreaPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="servicos-area-title" className="py-16 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="servicos-area-title" className="mb-10">
+      <section aria-labelledby="servicos-area-title" className="py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="servicos-area-title" className="mb-gutter">
           Serviços disponíveis em {area.name}
         </Heading>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-gutter list-none">
           {services.map((s) => (
             <li key={s.slug}>
               <Link
                 to="/servicos/$slug"
                 params={{ slug: s.slug }}
-                className="block p-5 rounded-md bg-muted hover:bg-muted transition-colors"
+                className="block p-gutter bg-muted hover:bg-muted transition-colors"
               >
-                <Heading as="h3" size="h4">
+                <Heading as="h3" size="h3">
                   {s.name} em {area.name}
                 </Heading>
-                <span className="text-sm text-muted-foreground">Saiba mais sobre {s.shortName.toLowerCase()} →</span>
+                <span className="text-small text-muted-foreground">Saiba mais sobre {s.shortName.toLowerCase()} →</span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="contato-area-title" className="py-16 max-w-7xl mx-auto border-t border-border">
-        <Heading as="h2" size="h2" id="contato-area-title" className="mb-8">Como nos encontrar</Heading>
-        <address className="not- text-foreground space-y-2">
+      <section aria-labelledby="contato-area-title" className="py-gutter site-width mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="contato-area-title" className="mb-gutter">Como nos encontrar</Heading>
+        <address className="not-italic text-foreground space-y-gutter">
           <p><strong className="font-medium text-foreground">{STUDIO.name}</strong></p>
           <p>
             {STUDIO.address.street}<br />
@@ -134,11 +136,11 @@ function AreaPage() {
         </address>
       </section>
 
-      <section className="py-24 max-w-7xl mx-auto text-center border-t border-border">
-        <Heading as="h2" size="h2" className="mb-8">
+      <section className="py-section site-width mx-auto text-center border-t border-border">
+        <Heading as="h2" size="h2" className="mb-gutter">
           Atendemos sua marca em {area.name}
         </Heading>
-        <Button asChild variant="secondary" size="sm"><Link
+        <Button asChild variant="outline" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento em {area.name}

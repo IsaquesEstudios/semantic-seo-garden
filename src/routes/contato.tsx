@@ -1,4 +1,4 @@
-import { Field, Input, Textarea, Button, Heading, IndexLabel } from "@/design-system/cozy-code-library-c3e513";
+import { Field, Input, Textarea, Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute } from "@tanstack/react-router";
 import { STUDIO } from "@/data/studio";
 
@@ -47,43 +47,43 @@ export const Route = createFileRoute("/contato")({
 
 function ContatoPage() {
   return (
-    <main className="break-words px-6">
-      <section aria-labelledby="contato-title" className="py-24 md:py-32 max-w-7xl mx-auto">
-        <IndexLabel tone="muted" className="mb-6">Contato</IndexLabel>
-        <Heading as="h1" size="h1" id="contato-title" className="mb-8 max-w-3xl">
+    <main className="break-words px-gutter">
+      <section aria-labelledby="contato-title" className="py-section md:py-section site-width mx-auto">
+        <Label tone="muted" className="mb-gutter">Contato</Label>
+        <Heading as="h1" size="h1" id="contato-title" className="mb-gutter">
           Fale com o estúdio
         </Heading>
-        <p className="text-lg text-muted-foreground max-w-3xl text-pretty">
+        <p className="text-body text-muted-foreground text-pretty">
           Conte sobre seu projeto: tipo de produto, volume, prazo e canais de uso. Respondemos em até um dia útil.
         </p>
       </section>
 
-      <section aria-labelledby="formas-title" className="pb-16 max-w-7xl mx-auto">
+      <section aria-labelledby="formas-title" className="pb-gutter site-width mx-auto">
         <h2 id="formas-title" className="sr-only">Formas de contato</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
-          <article className="bg-background p-8">
-            <Heading as="h3" size="h6" className="mb-3">E-mail</Heading>
-            <a href={`mailto:${STUDIO.email}`} className="text-lg font-medium text-foreground hover:text-muted-foreground transition-colors">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter bg-border">
+          <article className="bg-background p-gutter">
+            <Heading as="h3" size="h3" className="mb-gutter">E-mail</Heading>
+            <a href={`mailto:${STUDIO.email}`} className="text-body font-medium text-foreground hover:text-muted-foreground transition-colors">
               {STUDIO.email}
             </a>
           </article>
-          <article className="bg-background p-8">
-            <Heading as="h3" size="h6" className="mb-3">Telefone</Heading>
-            <a href={STUDIO.phoneHref} className="text-lg font-medium text-foreground hover:text-muted-foreground transition-colors">
+          <article className="bg-background p-gutter">
+            <Heading as="h3" size="h3" className="mb-gutter">Telefone</Heading>
+            <a href={STUDIO.phoneHref} className="text-body font-medium text-foreground hover:text-muted-foreground transition-colors">
               {STUDIO.phone}
             </a>
           </article>
-          <article className="bg-background p-8">
-            <Heading as="h3" size="h6" className="mb-3">Horário</Heading>
-            <p className="text-lg font-medium text-foreground">{STUDIO.hours}</p>
+          <article className="bg-background p-gutter">
+            <Heading as="h3" size="h3" className="mb-gutter">Horário</Heading>
+            <p className="text-body font-medium text-foreground">{STUDIO.hours}</p>
           </article>
         </div>
       </section>
 
-      <section aria-labelledby="endereco-title" className="py-16 max-w-7xl mx-auto border-t border-border grid grid-cols-1 md:grid-cols-2 gap-12">
+      <section aria-labelledby="endereco-title" className="py-gutter site-width mx-auto border-t border-border grid grid-cols-1 md:grid-cols-2 gap-gutter">
         <div>
-          <Heading as="h2" size="h2" id="endereco-title" className="mb-6">Localização do estúdio</Heading>
-          <address className="not- text-foreground space-y-2">
+          <Heading as="h2" size="h2" id="endereco-title" className="mb-gutter">Localização do estúdio</Heading>
+          <address className="not-italic text-foreground space-y-gutter">
             <p><strong className="font-medium text-foreground">{STUDIO.name}</strong></p>
             <p>
               {STUDIO.address.street}<br />
@@ -95,8 +95,8 @@ function ContatoPage() {
           </address>
         </div>
         <div>
-          <Heading as="h2" size="h2" className="mb-6">Briefing rápido</Heading>
-          <form className="space-y-4" aria-label="Formulário de contato">
+          <Heading as="h2" size="h2" className="mb-gutter">Briefing rápido</Heading>
+          <form className="space-y-gutter" aria-label="Formulário de contato">
             <div>
               <Field label="Nome" htmlFor="nome"><Input id="nome" name="nome" type="text" required  /></Field>
             </div>
@@ -106,7 +106,7 @@ function ContatoPage() {
             <div>
               <Field label="Sobre o projeto" htmlFor="mensagem"><Textarea id="mensagem" name="mensagem" rows={5} required  /></Field>
             </div>
-            <Button variant="secondary" type="submit">
+            <Button variant="outline" type="submit">
               Enviar briefing
             </Button>
           </form>
