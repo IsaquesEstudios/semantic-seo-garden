@@ -17,7 +17,7 @@ export const Route = createFileRoute("/servicos/")({
       {
         name: "description",
         content:
-          "Especialidades do nosso estúdio: fotógrafo de motos, comida, joias, produtos para site, still e direção de arte. Estúdio próprio em São Paulo.",
+          "Fotografia de motos, comida, joias, produtos e still em São Paulo. Produção em estúdios alugados e com envio de peças. Solicite orçamento.",
       },
       { property: "og:title", content: `Serviços de fotografia profissional | ${STUDIO.name}` },
       {
@@ -43,6 +43,7 @@ function ServicosPage() {
         <p className="text-small text-muted-foreground text-pretty">
           Cada categoria exige luz, lente e tratamento próprios. Conheça as seis especialidades do estúdio e escolha
           a que melhor atende ao seu produto.
+          {" "}Trabalhamos em estúdios alugados e também recebemos produtos enviados por você. Fotografamos, apresentamos as imagens para aprovação e só então finalizamos o serviço.
         </p>
         </div>
         </Container>

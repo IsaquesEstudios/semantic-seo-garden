@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sobre")({
       {
         name: "description",
         content:
-          "Conheça o estúdio nosso estúdio: mais de uma década de fotografia profissional de produtos em São Paulo, com equipamento Phase One e Hasselblad.",
+          "Conheça o Isaques Estúdios: fotografia de produtos em São Paulo, em estúdios alugados e com envio de peças. Converse sobre sua produção.",
       },
       { property: "og:title", content: `Sobre o ${STUDIO.name}` },
       {
@@ -37,9 +37,9 @@ function AboutPage() {
       <section aria-label="Sobre o estúdio" className="editorial-about-intro py-section site-width mx-auto">
         <div className="space-y-gutter text-body text-foreground text-pretty">
           <p>
-            O {STUDIO.name} é um estúdio independente sediado em {STUDIO.address.neighborhood}, {STUDIO.address.city}, dedicado
-            exclusivamente à fotografia de produtos. Nossa atuação cobre desde campanhas publicitárias premium até produções
-            em escala para e-commerce.
+            O {STUDIO.name} é uma produção independente de fotografia de produtos em {STUDIO.address.city}.
+            Trabalhamos em estúdios alugados, selecionados conforme cada projeto, desde campanhas publicitárias até
+            produções para e-commerce. Também recebemos produtos enviados pelo cliente e finalizamos o serviço após sua aprovação das fotos.
           </p>
           <p>
             Acreditamos que o produto é o protagonista — e que nosso papel é revelá-lo com a máxima fidelidade possível,
@@ -62,7 +62,7 @@ function AboutPage() {
             <Heading as="h3" size="h3" className="mb-gutter">Equipe multidisciplinar</Heading>
             <p className="text-muted-foreground text-pretty">
               Fotógrafos, técnicos de iluminação, food stylists e finalizadores trabalham em conjunto em cada projeto,
-              garantindo execução fim a fim no próprio estúdio.
+              com produção em estúdios alugados adequados às necessidades de cada projeto.
             </p>
           </article>
         </div>
