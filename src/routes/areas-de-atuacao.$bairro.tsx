@@ -1,3 +1,4 @@
+import { Button, Heading, IndexLabel } from "@/design-system/cozy-code-library-c3e513";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getArea } from "@/data/areas";
 import { services } from "@/data/services";
@@ -10,7 +11,9 @@ export const Route = createFileRoute("/areas-de-atuacao/$bairro")({
     return { area };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [] };
+    if (!loaderData) return { meta: [
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },] };
     const { area } = loaderData;
     return {
       meta: [
@@ -47,10 +50,10 @@ export const Route = createFileRoute("/areas-de-atuacao/$bairro")({
   },
   component: AreaPage,
   notFoundComponent: () => (
-    <main className="flex min-h-[60vh] items-center justify-center px-6">
+    <main className="flex min-h-screen items-center justify-center px-6">
       <div className="text-center">
-        <h1 className="font-serif text-4xl italic text-zinc-900">Região não encontrada</h1>
-        <p className="mt-4 text-zinc-600">
+        <Heading as="h1" size="h1">Região não encontrada</Heading>
+        <p className="mt-4 text-muted-foreground">
           <Link to="/contato" className="underline">Fale com o estúdio</Link>
         </p>
       </div>
@@ -64,83 +67,82 @@ function AreaPage() {
   return (
     <main className="px-6">
       <section aria-labelledby="area-title" className="py-24 md:py-32 max-w-7xl mx-auto">
-        <nav aria-label="Trilha de navegação" className="text-xs text-zinc-500 mb-8">
-          <Link to="/" className="hover:text-zinc-900">Início</Link>
+        <nav aria-label="Trilha de navegação" className="text-xs text-offwhite0 mb-8">
+          <Link to="/" className="hover:text-foreground">Início</Link>
           <span aria-hidden> / </span>
-          <span className="text-zinc-700">Áreas de atuação / {area.name}</span>
+          <span className="text-foreground">Áreas de atuação / {area.name}</span>
         </nav>
-        <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-6">
+        <IndexLabel tone="muted" className="mb-6">
           Atendimento local · {STUDIO.address.city}
-        </p>
-        <h1 id="area-title" className="text-5xl md:text-6xl font-serif italic text-zinc-900 leading-none text-balance mb-8">
+        </IndexLabel>
+        <Heading as="h1" size="h1" id="area-title" className="mb-8">
           Fotógrafo de produtos em {area.name}, {STUDIO.address.city}
-        </h1>
-        <p className="text-lg text-zinc-600 max-w-[60ch] text-pretty">{area.description}</p>
+        </Heading>
+        <p className="text-lg text-muted-foreground max-w-3xl text-pretty">{area.description}</p>
       </section>
 
-      <section aria-labelledby="cobertura-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
-        <h2 id="cobertura-title" className="text-3xl font-serif text-zinc-900 mb-10">
+      <section aria-labelledby="cobertura-title" className="py-16 max-w-7xl mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="cobertura-title" className="mb-10">
           Cobertura em {area.name}
-        </h2>
+        </Heading>
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
           {area.highlights.map((h: string) => (
             <li key={h}>
-              <article className="p-6 bg-zinc-100/50 rounded-xl ring-1 ring-black/5 h-full">
-                <p className="text-zinc-700">{h}</p>
+              <article className="p-6 bg-muted rounded-md h-full">
+                <p className="text-foreground">{h}</p>
               </article>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="servicos-area-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
-        <h2 id="servicos-area-title" className="text-3xl font-serif text-zinc-900 mb-10">
+      <section aria-labelledby="servicos-area-title" className="py-16 max-w-7xl mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="servicos-area-title" className="mb-10">
           Serviços disponíveis em {area.name}
-        </h2>
+        </Heading>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none">
           {services.map((s) => (
             <li key={s.slug}>
               <Link
                 to="/servicos/$slug"
                 params={{ slug: s.slug }}
-                className="block p-5 rounded-xl bg-zinc-100/50 ring-1 ring-black/5 hover:bg-zinc-100 transition-colors"
+                className="block p-5 rounded-md bg-muted hover:bg-muted transition-colors"
               >
-                <h3 className="font-serif italic text-lg text-zinc-900">
+                <Heading as="h3" size="h4">
                   {s.name} em {area.name}
-                </h3>
-                <span className="text-sm text-zinc-600">Saiba mais sobre {s.shortName.toLowerCase()} →</span>
+                </Heading>
+                <span className="text-sm text-muted-foreground">Saiba mais sobre {s.shortName.toLowerCase()} →</span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="contato-area-title" className="py-16 max-w-7xl mx-auto border-t border-zinc-950/5">
-        <h2 id="contato-area-title" className="text-3xl font-serif text-zinc-900 mb-8">Como nos encontrar</h2>
-        <address className="not-italic text-zinc-700 space-y-2">
-          <p><strong className="font-medium text-zinc-900">{STUDIO.name}</strong></p>
+      <section aria-labelledby="contato-area-title" className="py-16 max-w-7xl mx-auto border-t border-border">
+        <Heading as="h2" size="h2" id="contato-area-title" className="mb-8">Como nos encontrar</Heading>
+        <address className="not- text-foreground space-y-2">
+          <p><strong className="font-medium text-foreground">{STUDIO.name}</strong></p>
           <p>
             {STUDIO.address.street}<br />
             {STUDIO.address.neighborhood}, {STUDIO.address.city} — {STUDIO.address.state}<br />
             CEP {STUDIO.address.zip}
           </p>
           <p>
-            <a href={STUDIO.phoneHref} className="hover:text-zinc-900 underline">{STUDIO.phone}</a> ·{" "}
-            <a href={`mailto:${STUDIO.email}`} className="hover:text-zinc-900 underline">{STUDIO.email}</a>
+            <a href={STUDIO.phoneHref} className="hover:text-foreground underline">{STUDIO.phone}</a> ·{" "}
+            <a href={`mailto:${STUDIO.email}`} className="hover:text-foreground underline">{STUDIO.email}</a>
           </p>
         </address>
       </section>
 
-      <section className="py-24 max-w-7xl mx-auto text-center border-t border-zinc-950/5">
-        <h2 className="text-3xl md:text-4xl font-serif italic text-zinc-900 mb-8">
+      <section className="py-24 max-w-7xl mx-auto text-center border-t border-border">
+        <Heading as="h2" size="h2" className="mb-8">
           Atendemos sua marca em {area.name}
-        </h2>
-        <Link
+        </Heading>
+        <Button asChild variant="secondary"><Link
           to="/contato"
-          className="inline-flex items-center text-sm font-medium py-3 px-5 bg-zinc-900 text-zinc-50 rounded-full hover:bg-zinc-800 transition-colors"
         >
           Solicitar orçamento em {area.name}
-        </Link>
+        </Link></Button>
       </section>
     </main>
   );

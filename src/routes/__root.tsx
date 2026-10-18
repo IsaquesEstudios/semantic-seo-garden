@@ -1,3 +1,4 @@
+import { Button, Heading, IndexLabel } from "@/design-system/cozy-code-library-c3e513";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -18,18 +19,17 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="text-xs uppercase tracking-widest text-zinc-500">Erro 404</p>
-        <h1 className="mt-4 font-serif text-5xl italic text-foreground">Página não encontrada</h1>
+        <IndexLabel tone="muted">Erro 404</IndexLabel>
+        <Heading as="h1" size="h1" className="mt-4">Página não encontrada</Heading>
         <p className="mt-4 text-sm text-muted-foreground">
           A página que você procura não existe ou foi movida.
         </p>
         <div className="mt-8">
-          <Link
+          <Button asChild variant="secondary"><Link
             to="/"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-zinc-800"
           >
             Voltar para a página inicial
-          </Link>
+          </Link></Button>
         </div>
       </div>
     </div>
@@ -43,26 +43,25 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-serif text-3xl italic text-foreground">Esta página não carregou</h1>
+        <Heading as="h1" size="h1">Esta página não carregou</Heading>
         <p className="mt-4 text-sm text-muted-foreground">
           Algo deu errado. Tente novamente ou volte para a página inicial.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button
+          <Button variant="secondary"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-zinc-800"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-secondary"
           >
             Tentar novamente
-          </button>
-          <a
+          </Button>
+          <Button asChild variant="secondary"><a
             href="/"
-            className="inline-flex items-center justify-center rounded-full border border-zinc-300 bg-background px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-zinc-100"
           >
             Página inicial
-          </a>
+          </a></Button>
         </div>
       </div>
     </div>
@@ -84,7 +83,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: STUDIO.name },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#fafafa" },
       { name: "google-site-verification", content: "rjzvayqFIvqhHCOuPV4QCBLX2kZfj_e-pFcu7jyyDEA" },
     ],
     links: [
@@ -93,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
     scripts: [

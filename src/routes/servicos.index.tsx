@@ -1,3 +1,4 @@
+import { MediaFrame, Button, Heading, IndexLabel } from "@/design-system/cozy-code-library-c3e513";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
@@ -5,6 +6,8 @@ import { STUDIO } from "@/data/studio";
 export const Route = createFileRoute("/servicos/")({
   head: () => ({
     meta: [
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "website" },
       { title: `Serviços de fotografia profissional | ${STUDIO.name}` },
       {
         name: "description",
@@ -26,35 +29,35 @@ export const Route = createFileRoute("/servicos/")({
 function ServicosPage() {
   return (
     <main className="px-6">
-      <section aria-labelledby="servicos-title" className="py-24 md:py-32 max-w-7xl mx-auto">
-        <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-6">Especialidades</p>
-        <h1
+      <section aria-labelledby="servicos-title" className="py-12 md:py-16 max-w-7xl mx-auto">
+        <IndexLabel tone="muted" className="mb-6">Especialidades</IndexLabel>
+        <Heading as="h1" size="h1"
           id="servicos-title"
-          className="text-5xl md:text-6xl font-serif italic text-zinc-900 leading-none text-balance mb-8 max-w-[20ch]"
-        >
+         className="mb-8 max-w-3xl">
           Serviços de fotografia profissional de produtos
-        </h1>
-        <p className="text-lg text-zinc-600 max-w-[55ch] text-pretty">
+        </Heading>
+        <p className="text-lg text-muted-foreground max-w-3xl text-pretty">
           Cada categoria exige luz, lente e tratamento próprios. Conheça as seis especialidades do estúdio e escolha
           a que melhor atende ao seu produto.
         </p>
       </section>
 
-      <section aria-labelledby="lista-servicos-title" className="pb-24 max-w-7xl mx-auto">
+      <section aria-labelledby="lista-servicos-title" className="pb-16 max-w-7xl mx-auto">
         <h2 id="lista-servicos-title" className="sr-only">Lista de serviços oferecidos</h2>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-zinc-950/5 ring-1 ring-zinc-950/5 list-none">
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border list-none">
           {services.map((service) => (
             <li key={service.slug}>
-              <article className="bg-zinc-50 p-10 h-full flex flex-col gap-6">
-                <span className="text-[10px] font-medium tracking-[0.2em] uppercase text-zinc-400">
+              <article className="bg-background p-6 md:p-8 h-full flex flex-col gap-6">
+                <MediaFrame ratio="wide" recording={false}><img src={service.image} alt={service.imageAlt} width={1280} height={960} loading="lazy" decoding="async" /></MediaFrame>
+                <IndexLabel tone="muted">
                   {service.number} / {service.shortName}
-                </span>
-                <h3 className="font-serif italic text-3xl text-zinc-900">{service.name}</h3>
-                <p className="text-zinc-600 text-pretty flex-1">{service.hero}</p>
+                </IndexLabel>
+                <Heading as="h3" size="h4">{service.name}</Heading>
+                <p className="text-muted-foreground text-pretty flex-1">{service.hero}</p>
                 <Link
                   to="/servicos/$slug"
                   params={{ slug: service.slug }}
-                  className="inline-flex items-center text-sm font-medium text-zinc-900 hover:text-zinc-600 transition-colors mt-auto"
+                  className="inline-flex items-center text-sm font-medium text-foreground hover:text-muted-foreground transition-colors mt-auto"
                 >
                   Conheça nosso serviço de {service.shortName.toLowerCase()} →
                 </Link>
@@ -64,19 +67,18 @@ function ServicosPage() {
         </ul>
       </section>
 
-      <section className="py-16 max-w-7xl mx-auto text-center border-t border-zinc-950/5">
-        <h2 className="text-3xl md:text-4xl font-serif italic text-zinc-900 mb-8">
+      <section className="py-16 max-w-7xl mx-auto text-center border-t border-border">
+        <Heading as="h2" size="h2" className="mb-8">
           Não encontrou a categoria do seu produto?
-        </h2>
-        <p className="text-zinc-600 mb-8 max-w-[50ch] mx-auto">
+        </Heading>
+        <p className="text-muted-foreground mb-8 max-w-3xl mx-auto">
           Fale com o estúdio — atendemos categorias específicas sob demanda.
         </p>
-        <Link
+        <Button asChild variant="secondary"><Link
           to="/contato"
-          className="inline-flex items-center text-sm font-medium py-3 px-5 bg-zinc-900 text-zinc-50 rounded-full hover:bg-zinc-800 transition-colors"
         >
           Solicitar orçamento personalizado
-        </Link>
+        </Link></Button>
       </section>
     </main>
   );
