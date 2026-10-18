@@ -1,0 +1,675 @@
+{
+  "meta": {
+    "name": "photoestudio",
+    "package": "@ws-e0239b415e137675b698/be2a96ce-b5e5-47af-9902-060fffbf8b60",
+    "version": "1.0.0",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "starter_template": "custom_design_system",
+    "theme_files": [
+      "src/styles.css"
+    ],
+    "source_type": "local",
+    "source_manifest": {
+      "#enrichment": "7c44fd2b562bd4cc738c68683ed6b5bffb570bfb10841472f00d7e3e36b7258f",
+      ".dsignore": "2c7d76468c15bc0f1499420154f01ae3",
+      ".gitignore": "6059213806e442947666752f3db6bfdc",
+      ".lovable/meta.yaml": "86a17ac0d6b10fddfde4cdc325cb93a7",
+      ".lovable/plan/starter-design-system-monochrome-editorial-from-the-aurel-va-2026-10-18.md": "6ee80547f39e5771ab9feedc51134988",
+      ".lovable/project.json": "f0767902c7fb20ee3e4dc3964afc66bc",
+      ".lovable/sources.yaml": "d60f4c15e1261caabb4a28841c7246e9",
+      ".lovable/system.md": "94cead8362d32cce1ef41ff3df599912",
+      "AGENTS.md": "0d03ddbe4803788d835373fecd0cb5cc",
+      "README.md": "219e70a5f6d3bcf9e4254d88e2c14a1c",
+      "bunfig.toml": "25f4c8696b22b0943db7191e0cdf7942",
+      "components.json": "30d3d035361ce807021f5c54620962e9",
+      "eslint.config.js": "07a67437fb1a45ab36d6de0145ff09de",
+      "lovable.toml": "956f55f44ff7952457c73fd1122d6bcd",
+      "mockupPreviewPlugin.ts": "a6cce6578baacdf702fc6a3fc3e44395",
+      "package.json": "10843299aaa57e522f3fde38ac74c4a9",
+      "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
+      "src/assets/photography/portrait-1.jpg": "1bca597b5accdec9d0a96dfc4874b22e",
+      "src/assets/photography/tunnel.jpg": "1b494a146d1758cb2e476b34c7636e8d",
+      "src/components/ui/button.tsx": "0c6ce64c93164ed33a4b1ea46420784a",
+      "src/components/ui/chrome.tsx": "2ceef890c18172c191c96a3b340ca643",
+      "src/components/ui/editorial.tsx": "1c9551ec9318d50b78462c121247f171",
+      "src/components/ui/form.tsx": "21f7f4f9276991f0ec043f21588d0293",
+      "src/components/ui/layout.tsx": "0ce6e340dc7ec82b3a6cd441848cf460",
+      "src/components/ui/typography.tsx": "91a007078510f2d22480ad26677bcdf4",
+      "src/index.ts": "c0f56467fd127df1c0ac2e590c7554c6",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/mockup-preview.d.ts": "ae9d81e2b8514e13fd59b5b6bece9a64",
+      "src/routeTree.gen.ts": "9ada060d999220f16041016adf4a5c9e",
+      "src/router.tsx": "8f905e713b0eba7fa8148b7995a708c9",
+      "src/routes/[__component].preview.$.tsx": "e63e4b151fa738d36cb24710d2dbea18",
+      "src/routes/[__mockup].preview.$.tsx": "bc9ea23fc46521b323ef461c9e77ff48",
+      "src/routes/__root.tsx": "1a11bbcba8e215c2fbf7993b2a19d3a2",
+      "src/routes/colors.tsx": "c7d682117cb89243b497b75b457d3b92",
+      "src/routes/index.tsx": "11cdccbb5b17e5a1ff5e6d7177408725",
+      "src/routes/library.tsx": "b3ef6261edd3f44cddec1b47a71a000b",
+      "src/routes/typography.tsx": "efecf7f7fe0ba3cea221abdf335f102c",
+      "src/showcase/Shell.tsx": "8ba2175af298331877b47755d0742463",
+      "src/styles.css": "626801cfb87aeaf37b7d2abd55f142b1",
+      "tsconfig.json": "5498ac94bab14bcff2c29aca84eba5b1",
+      "vite.config.ts": "2ad56ddcf2cf63319567ae6ffa363866",
+      "wrangler.jsonc": "680b897d48e44bcc65fe437c29b38f3b"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--background",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--foreground",
+        "raw": "oklch(0.13 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card-foreground",
+        "raw": "oklch(0.13 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover-foreground",
+        "raw": "oklch(0.13 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary",
+        "raw": "oklch(0.13 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary",
+        "raw": "oklch(0.96 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary-foreground",
+        "raw": "oklch(0.13 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "oklch(0.96 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "oklch(0.48 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent",
+        "raw": "oklch(0.13 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive",
+        "raw": "oklch(0.55 0.2 27)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--night",
+        "raw": "oklch(0.08 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--night-foreground",
+        "raw": "oklch(0.97 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "oklch(0.88 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--input",
+        "raw": "oklch(0.82 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--ring",
+        "raw": "oklch(0.13 0 0)",
+        "source": "src/styles.css"
+      }
+    ],
+    "spacing": [
+      {
+        "name": "--text-display--letter-spacing",
+        "raw": "-0.05em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h1--letter-spacing",
+        "raw": "-0.035em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h2--letter-spacing",
+        "raw": "-0.025em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h3--letter-spacing",
+        "raw": "-0.015em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-label--letter-spacing",
+        "raw": "0.08em",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--spacing-section",
+        "raw": "8rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--spacing-gutter",
+        "raw": "1.5rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-sans",
+        "raw": "\"Inter Tight\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-display",
+        "raw": "clamp(4rem, 16vw, 14rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-display--line-height",
+        "raw": "0.85",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h1",
+        "raw": "clamp(2.5rem, 5vw, 4.5rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h1--line-height",
+        "raw": "0.95",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h2",
+        "raw": "clamp(1.75rem, 3vw, 2.5rem)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h2--line-height",
+        "raw": "1",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h3",
+        "raw": "1.25rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-h3--line-height",
+        "raw": "1.15",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-body",
+        "raw": "0.9375rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-body--line-height",
+        "raw": "1.5",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-small",
+        "raw": "0.8125rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-small--line-height",
+        "raw": "1.45",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-label",
+        "raw": "0.625rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--text-label--line-height",
+        "raw": "1.2",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-none",
+        "raw": "0",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-sm",
+        "raw": "0",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-md",
+        "raw": "0",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-lg",
+        "raw": "0",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-xl",
+        "raw": "0",
+        "source": "src/styles.css"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "file": "src/components/ui/button.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "solid",
+            "outline",
+            "ghost",
+            "link",
+            "inverted"
+          ],
+          "default": "solid"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Label",
+      "file": "src/components/ui/typography.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "values": [
+            "default",
+            "muted"
+          ],
+          "default": "muted"
+        },
+        {
+          "name": "dot",
+          "type": "enum",
+          "values": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Heading",
+      "file": "src/components/ui/typography.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "display",
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "default": "h2"
+        },
+        {
+          "name": "as",
+          "type": "enum",
+          "values": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "p"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wordmark",
+      "file": "src/components/ui/typography.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "as",
+          "type": "enum",
+          "values": [
+            "h1",
+            "p",
+            "div"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Highlight",
+      "file": "src/components/ui/typography.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "TextLink",
+      "file": "src/components/ui/typography.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "default",
+            "subtle",
+            "nav"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    {
+      "name": "Section",
+      "file": "src/components/ui/layout.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "surface",
+          "type": "enum",
+          "values": [
+            "paper",
+            "night"
+          ],
+          "default": "paper"
+        }
+      ]
+    },
+    {
+      "name": "Container",
+      "file": "src/components/ui/layout.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "Divider",
+      "file": "src/components/ui/layout.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "values": [
+            "default",
+            "strong"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    {
+      "name": "SectionHeader",
+      "file": "src/components/ui/layout.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "aside",
+          "type": "any"
+        }
+      ]
+    },
+    {
+      "name": "Input",
+      "file": "src/components/ui/form.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "underline",
+            "boxed"
+          ],
+          "default": "underline"
+        }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/ui/form.tsx",
+      "import_path": ""
+    },
+    {
+      "name": "Field",
+      "file": "src/components/ui/form.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Figure",
+      "file": "src/components/ui/editorial.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "ratio",
+          "type": "enum",
+          "values": [
+            "portrait",
+            "landscape",
+            "square"
+          ],
+          "default": "portrait"
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "meta",
+          "type": "string"
+        },
+        {
+          "name": "index",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ServiceList",
+      "file": "src/components/ui/editorial.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "activeLabel",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Badge",
+      "file": "src/components/ui/editorial.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "solid",
+            "outline",
+            "muted"
+          ],
+          "default": "outline"
+        }
+      ]
+    },
+    {
+      "name": "NavBar",
+      "file": "src/components/ui/chrome.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "tone",
+          "type": "enum",
+          "values": [
+            "paper",
+            "transparent",
+            "night"
+          ],
+          "default": "paper"
+        },
+        {
+          "name": "items",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "aside",
+          "type": "any"
+        },
+        {
+          "name": "currentHref",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Footer",
+      "file": "src/components/ui/chrome.tsx",
+      "import_path": "",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "any"
+        },
+        {
+          "name": "meta",
+          "type": "any"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/photography/portrait-1.jpg",
+      "kind": "photography",
+      "format": "jpg"
+    },
+    {
+      "file": "src/assets/photography/tunnel.jpg",
+      "kind": "photography",
+      "format": "jpg"
+    }
+  ]
+}
