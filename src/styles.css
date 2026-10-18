@@ -188,7 +188,6 @@ a.editorial-split-cta-right {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-gutter);
-  max-width: 60rem;
   margin-inline: auto;
   font-size: var(--text-small);
   line-height: var(--text-small--line-height);
