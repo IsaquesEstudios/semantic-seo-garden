@@ -7,7 +7,7 @@ import logo from "@/assets/logo.png";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-background py-gutter px-gutter border-t border-border">
+    <footer className="dark bg-background py-gutter px-gutter border-t border-border">
       <div className="site-width mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter">
           <div className="md:col-span-1">
@@ -85,6 +85,7 @@ export function SiteFooter() {
             <Link to="/contato" className="hover:text-foreground transition-colors">Contato</Link>
           </nav>
         </div>
+        <p className="editorial-name mt-section" aria-hidden="true">Isaques Estúdios</p>
       </div>
     </footer>
   );
