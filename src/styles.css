@@ -1,7 +1,8 @@
 @import "tailwindcss" source(none);
+@import "./design-system/cozy-code-library-c3e513/styles.css";
 @source "../src";
 
-/* The attached library loads its theme through its component barrel, after this reset. */
+/* Compile the attached theme in Tailwind's entry so its semantic utilities resolve. */
 @layer base {
   body {
     -webkit-font-smoothing: antialiased;
