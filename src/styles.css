@@ -50,6 +50,8 @@
   line-height: var(--text-h1--line-height);
   color: var(--color-muted);
   writing-mode: vertical-rl;
+  opacity: 0.5;
+  z-index: -1;
   pointer-events: none;
   user-select: none;
   white-space: pre-line;
@@ -102,6 +104,12 @@
   position: absolute;
   top: 50%;
   inset-inline-start: var(--spacing-gutter);
+}
+.editorial-split-cta-left a,
+.editorial-split-cta-right a {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  border-color: var(--color-background);
 }
 .editorial-split-cta-right {
   inset-inline-start: auto;
