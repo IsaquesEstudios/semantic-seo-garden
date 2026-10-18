@@ -78,13 +78,13 @@ function HomePage() {
       {/* Sobre o estúdio: texto + colagem assimétrica */}
       <section aria-labelledby="sobre-title" className="editorial-block">
         <Container>
-          <h2 id="sobre-title" className="editorial-serif-title">SOBRE O ESTÚDIO</h2>
+          <h2 id="sobre-title" className="editorial-serif-title">Fotos profissionais de produtos</h2>
           <div className="editorial-about-grid">
             <div className="editorial-about-text">
-              <p>Olá, este é o {STUDIO.name}.</p>
-              <p>Criamos fotografias de produtos para marcas, lojas e campanhas, com atenção à luz, à cor e aos detalhes que tornam cada peça única.</p>
-              <p>Trabalhamos em estúdios alugados, escolhidos conforme as necessidades de cada produção. Assim, o espaço acompanha o projeto — do catálogo de e-commerce à fotografia editorial.</p>
-              <p>Também atendemos com envio de produtos: você envia as peças, nós realizamos as fotografias e apresentamos as imagens para sua aprovação antes da finalização do serviço.</p>
+              <p>Você conta o que precisa: quais produtos serão fotografados, quantas imagens e onde elas serão usadas.</p>
+              <p>Com isso, planejamos a produção e escolhemos o estúdio adequado a cada projeto. Trabalhamos com espaços alugados, definidos conforme a necessidade da sessão.</p>
+              <p>Se não for possível acompanhar a sessão, basta enviar as peças até nós. Recebemos os produtos, realizamos as fotografias e cuidamos do tratamento das imagens.</p>
+              <p>Depois, apresentamos as fotos para sua aprovação. Só finalizamos o serviço quando você aprova o resultado.</p>
             </div>
             <div className="editorial-collage">
               <StudioFigure ratio="square" src={specMotos} alt="Motocicleta em produção fotográfica com iluminação controlada" width={800} height={800} loading="lazy" />

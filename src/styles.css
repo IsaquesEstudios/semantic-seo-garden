@@ -147,11 +147,14 @@ a.editorial-split-cta-right {
   letter-spacing: var(--text-h3--letter-spacing);
   margin-bottom: var(--spacing-section);
 }
+#sobre-title {
+  margin-bottom: var(--spacing-gutter);
+}
 .editorial-about-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--spacing-gutter);
-  align-items: center;
+  align-items: start;
 }
 .editorial-about-text {
   grid-column: 1 / 5;
