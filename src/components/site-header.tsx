@@ -6,7 +6,7 @@ import logo from "@/assets/logo.png";
 export function SiteHeader() {
   const { pathname } = useLocation();
   return (
-    <header className="sticky top-0 z-50 w-full bg-background border-b border-border">
+    <header className="w-full bg-background border-b border-border">
       <nav aria-label="Navegação principal" className="site-width mx-auto px-gutter py-gutter flex items-center justify-between">
         <Link to="/" className="flex items-center text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`${STUDIO.name} — página inicial`}>
           <img src={logo} alt={`${STUDIO.name} logo`} className="h-gutter w-auto" width={40} height={32} />

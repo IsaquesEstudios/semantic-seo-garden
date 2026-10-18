@@ -19,8 +19,7 @@
   }
 }
 
-/* Shared page measure derives from the library's section spacing scale. */
+/* Match the attached Container primitive's token-backed page measure. */
 .site-width {
-  width: 100%;
-  max-width: calc(var(--spacing-section) * 12);
+  @apply w-full max-w-screen-2xl;
 }
