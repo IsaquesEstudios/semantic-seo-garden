@@ -46,11 +46,11 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   return (
-    <main>
+    <main className="break-words">
       {/* Hero */}
       <section aria-labelledby="hero-title" className="py-12 md:py-16 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <IndexLabel tone="muted" className="mb-6">
               Fotografia de produtos · São Paulo
             </IndexLabel>
@@ -64,19 +64,19 @@ function HomePage() {
               complexas — de metais automotivos à alta joalheria, gastronomia e e-commerce.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild variant="secondary"><Link
+              <Button asChild variant="secondary" size="sm"><Link
                 to="/servicos"
               >
                 Conhecer nossas especialidades
               </Link></Button>
-              <Button asChild variant="secondary"><Link
+              <Button asChild variant="secondary" size="sm"><Link
                 to="/contato"
               >
                 Solicitar orçamento
               </Link></Button>
             </div>
           </div>
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <MediaFrame ratio="video" recording={false}><img
               src={heroWatch}
               alt="Fotografia profissional de relógio de luxo com iluminação cinematográfica em estúdio"
@@ -206,7 +206,7 @@ function HomePage() {
           <Heading as="h2" size="h2" id="cta-title" className="mb-12">
             Pronto para valorizar seu produto?
           </Heading>
-          <Button asChild variant="secondary"><Link
+          <Button asChild variant="secondary" size="sm"><Link
             to="/contato"
           >
             Solicitar orçamento técnico

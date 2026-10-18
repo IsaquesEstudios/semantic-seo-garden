@@ -18,7 +18,7 @@ export function SiteHeader() {
             <Button asChild variant="ghost" size="sm"><Link to="/sobre">Sobre</Link></Button>
           </li>
           <li>
-            <Button asChild variant="primary"><Link to="/contato">
+            <Button asChild variant="primary" size="sm"><Link to="/contato">
               Orçamento
             </Link></Button>
           </li>

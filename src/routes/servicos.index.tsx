@@ -28,7 +28,7 @@ export const Route = createFileRoute("/servicos/")({
 
 function ServicosPage() {
   return (
-    <main className="px-6">
+    <main className="break-words px-6">
       <section aria-labelledby="servicos-title" className="py-12 md:py-16 max-w-7xl mx-auto">
         <IndexLabel tone="muted" className="mb-6">Especialidades</IndexLabel>
         <Heading as="h1" size="h1"
@@ -74,7 +74,7 @@ function ServicosPage() {
         <p className="text-muted-foreground mb-8 max-w-3xl mx-auto">
           Fale com o estúdio — atendemos categorias específicas sob demanda.
         </p>
-        <Button asChild variant="secondary"><Link
+        <Button asChild variant="secondary" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento personalizado

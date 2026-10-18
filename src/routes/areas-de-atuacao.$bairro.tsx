@@ -50,7 +50,7 @@ export const Route = createFileRoute("/areas-de-atuacao/$bairro")({
   },
   component: AreaPage,
   notFoundComponent: () => (
-    <main className="flex min-h-screen items-center justify-center px-6">
+    <main className="break-words flex min-h-screen items-center justify-center px-6">
       <div className="text-center">
         <Heading as="h1" size="h1">Região não encontrada</Heading>
         <p className="mt-4 text-muted-foreground">
@@ -65,7 +65,7 @@ function AreaPage() {
   const { area } = Route.useLoaderData();
 
   return (
-    <main className="px-6">
+    <main className="break-words px-6">
       <section aria-labelledby="area-title" className="py-24 md:py-32 max-w-7xl mx-auto">
         <nav aria-label="Trilha de navegação" className="text-xs text-offwhite0 mb-8">
           <Link to="/" className="hover:text-foreground">Início</Link>
@@ -138,7 +138,7 @@ function AreaPage() {
         <Heading as="h2" size="h2" className="mb-8">
           Atendemos sua marca em {area.name}
         </Heading>
-        <Button asChild variant="secondary"><Link
+        <Button asChild variant="secondary" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento em {area.name}

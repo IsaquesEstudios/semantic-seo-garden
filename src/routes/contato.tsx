@@ -47,7 +47,7 @@ export const Route = createFileRoute("/contato")({
 
 function ContatoPage() {
   return (
-    <main className="px-6">
+    <main className="break-words px-6">
       <section aria-labelledby="contato-title" className="py-24 md:py-32 max-w-7xl mx-auto">
         <IndexLabel tone="muted" className="mb-6">Contato</IndexLabel>
         <Heading as="h1" size="h1" id="contato-title" className="mb-8 max-w-3xl">

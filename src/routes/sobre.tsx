@@ -27,7 +27,7 @@ export const Route = createFileRoute("/sobre")({
 
 function AboutPage() {
   return (
-    <main className="px-6">
+    <main className="break-words px-6">
       <section aria-labelledby="sobre-title" className="py-24 md:py-32 max-w-7xl mx-auto">
         <IndexLabel tone="muted" className="mb-6">Sobre o estúdio</IndexLabel>
         <Heading as="h1" size="h1" id="sobre-title" className="mb-10">
@@ -107,7 +107,7 @@ function AboutPage() {
 
       <section className="py-24 max-w-7xl mx-auto text-center border-t border-border">
         <Heading as="h2" size="h2" className="mb-8">Vamos conversar sobre seu projeto?</Heading>
-        <Button asChild variant="secondary"><Link
+        <Button asChild variant="secondary" size="sm"><Link
           to="/contato"
         >
           Entrar em contato com o estúdio

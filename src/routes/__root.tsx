@@ -25,7 +25,7 @@ function NotFoundComponent() {
           A página que você procura não existe ou foi movida.
         </p>
         <div className="mt-8">
-          <Button asChild variant="secondary"><Link
+          <Button asChild variant="secondary" size="sm"><Link
             to="/"
           >
             Voltar para a página inicial
@@ -57,7 +57,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             Tentar novamente
           </Button>
-          <Button asChild variant="secondary"><a
+          <Button asChild variant="secondary" size="sm"><a
             href="/"
           >
             Página inicial

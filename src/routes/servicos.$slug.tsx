@@ -61,7 +61,7 @@ export const Route = createFileRoute("/servicos/$slug")({
   },
   component: ServicePage,
   notFoundComponent: () => (
-    <main className="flex min-h-screen items-center justify-center px-6">
+    <main className="break-words flex min-h-screen items-center justify-center px-6">
       <div className="text-center">
         <Heading as="h1" size="h1">Serviço não encontrado</Heading>
         <p className="mt-4 text-muted-foreground">
@@ -77,7 +77,7 @@ function ServicePage() {
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   return (
-    <main className="px-6">
+    <main className="break-words px-6">
       <section aria-labelledby="service-title" className="pt-12 pb-10 md:pt-16 md:pb-12 max-w-7xl mx-auto">
         <nav aria-label="Trilha de navegação" className="text-xs text-offwhite0 mb-5">
           <Link to="/" className="hover:text-foreground">Início</Link>
@@ -257,7 +257,7 @@ function ServicePage() {
         <Heading as="h2" size="h2" className="mb-5">
           Vamos discutir seu projeto de {service.shortName.toLowerCase()}?
         </Heading>
-        <Button asChild variant="secondary"><Link
+        <Button asChild variant="secondary" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento para {service.shortName.toLowerCase()}
