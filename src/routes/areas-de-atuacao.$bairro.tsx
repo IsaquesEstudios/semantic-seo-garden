@@ -58,6 +58,28 @@ export const Route = createFileRoute("/areas-de-atuacao/$bairro")({
   notFoundComponent: () => (
     <main className="break-words flex min-h-screen items-center justify-center px-gutter">
       <div className="text-center">
+        <Heading as="h1" size="h1">Região não encontrada</Heading>
+        <p className="mt-gutter text-muted-foreground">
+          <Link to="/contato" className="underline">Fale com o estúdio</Link>
+        </p>
+      </div>
+    </main>
+  ),
+});
+
+function AreaPage() {
+  const { area } = Route.useLoaderData();
+  return (
+    <main className="editorial-page break-words px-gutter">
+      <EditorialCover id="area-title" title={`Fotógrafo de produtos em ${area.name}, ${STUDIO.address.city}`} label={`Isaques Estúdios / ${area.name}`}
+        images={[{ src: products, alt: "Fotografia de produto para marcas atendidas em São Paulo" }, { src: ecommerce, alt: "Produtos fotografados para catálogo e e-commerce" }]} />
+      <section aria-label="Atendimento local" className="py-gutter site-width mx-auto">
+        <nav aria-label="Trilha de navegação" className="text-small text-muted-foreground mb-gutter">
+          <Link to="/" className="hover:text-foreground">Início</Link>
+          <span aria-hidden> / </span>
+          <span className="text-foreground">Áreas de atuação / {area.name}</span>
+        </nav>
+        <Label tone="muted" className="mb-gutter">Atendimento local · {STUDIO.address.city}</Label>
         <p className="text-body text-muted-foreground text-pretty">{area.description}</p>
       </section>
 
