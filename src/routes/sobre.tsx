@@ -107,7 +107,7 @@ function AboutPage() {
 
       <section className="py-section site-width mx-auto text-center border-t border-border">
         <Heading as="h2" size="h2" className="mb-gutter">Vamos conversar sobre seu projeto?</Heading>
-        <Button asChild variant="solid" size="sm"><Link
+        <Button asChild variant="outline" size="sm"><Link
           to="/contato"
         >
           Entrar em contato com o estúdio

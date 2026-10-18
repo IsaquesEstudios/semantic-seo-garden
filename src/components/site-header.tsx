@@ -19,7 +19,7 @@ export function SiteHeader() {
             <Button asChild variant="ghost" size="sm"><Link to="/sobre" aria-current={pathname === "/sobre" ? "page" : undefined}>Sobre</Link></Button>
           </li>
           <li>
-            <Button asChild variant="solid" size="sm"><Link to="/contato" aria-current={pathname === "/contato" ? "page" : undefined}>
+            <Button asChild variant="outline" size="sm"><Link to="/contato" aria-current={pathname === "/contato" ? "page" : undefined}>
               Orçamento
             </Link></Button>
           </li>

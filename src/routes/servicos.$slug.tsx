@@ -253,7 +253,7 @@ function ServicePage() {
         <Heading as="h2" size="h2" className="mb-gutter">
           Vamos discutir seu projeto de {service.shortName.toLowerCase()}?
         </Heading>
-        <Button asChild variant="solid" size="sm"><Link
+        <Button asChild variant="outline" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento para {service.shortName.toLowerCase()}

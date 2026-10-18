@@ -140,7 +140,7 @@ function AreaPage() {
         <Heading as="h2" size="h2" className="mb-gutter">
           Atendemos sua marca em {area.name}
         </Heading>
-        <Button asChild variant="solid" size="sm"><Link
+        <Button asChild variant="outline" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento em {area.name}

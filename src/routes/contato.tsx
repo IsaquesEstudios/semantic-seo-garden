@@ -106,7 +106,7 @@ function ContatoPage() {
             <div>
               <Field label="Sobre o projeto" htmlFor="mensagem"><Textarea id="mensagem" name="mensagem" rows={5} required  /></Field>
             </div>
-            <Button variant="solid" type="submit">
+            <Button variant="outline" type="submit">
               Enviar briefing
             </Button>
           </form>

@@ -72,7 +72,7 @@ function HomePage() {
               >
                 Conhecer nossas especialidades
               </Link></Button>
-              <Button asChild variant="solid" size="sm"><Link
+              <Button asChild variant="outline" size="sm"><Link
                 to="/contato"
               >
                 Solicitar orçamento
@@ -205,7 +205,7 @@ function HomePage() {
           <Heading as="h2" size="h2" id="cta-title" className="mb-gutter">
             Pronto para valorizar seu produto?
           </Heading>
-          <Button asChild variant="solid" size="sm"><Link
+          <Button asChild variant="outline" size="sm"><Link
             to="/contato"
           >
             Solicitar orçamento técnico

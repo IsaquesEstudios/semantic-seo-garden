@@ -75,7 +75,7 @@ function ServicosPage() {
         <p className="text-muted-foreground mb-gutter mx-auto">
           Fale com o estúdio — atendemos categorias específicas sob demanda.
         </p>
-        <Button asChild variant="solid" size="sm"><Link
+        <Button asChild variant="outline" size="sm"><Link
           to="/contato"
         >
           Solicitar orçamento personalizado

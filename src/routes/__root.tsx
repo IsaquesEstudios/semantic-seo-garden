@@ -25,7 +25,7 @@ function NotFoundComponent() {
           A página que você procura não existe ou foi movida.
         </p>
         <div className="mt-gutter">
-          <Button asChild variant="solid" size="sm"><Link
+          <Button asChild variant="outline" size="sm"><Link
             to="/"
           >
             Voltar para a página inicial
@@ -48,7 +48,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Algo deu errado. Tente novamente ou volte para a página inicial.
         </p>
         <div className="mt-gutter flex flex-wrap justify-center gap-gutter">
-          <Button variant="solid"
+          <Button variant="outline"
             onClick={() => {
               router.invalidate();
               reset();
@@ -56,7 +56,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             Tentar novamente
           </Button>
-          <Button asChild variant="solid" size="sm"><a
+          <Button asChild variant="outline" size="sm"><a
             href="/"
           >
             Página inicial
