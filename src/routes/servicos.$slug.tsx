@@ -1,5 +1,7 @@
+import { EditorialHeading as Heading } from "@/components/editorial-heading";
+import { EditorialCover } from "@/components/editorial-cover";
 import { StudioFigure } from "@/components/studio-figure";
-import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
+import { Button, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getService, services } from "@/data/services";
 import { STUDIO } from "@/data/studio";
@@ -79,8 +81,10 @@ function ServicePage() {
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   return (
-    <main className="break-words px-gutter">
-      <section aria-labelledby="service-title" className="pt-gutter pb-gutter md:pt-gutter md:pb-gutter site-width mx-auto">
+    <main className="editorial-page break-words px-gutter">
+      <EditorialCover id="service-title" title={service.h1} label={`Isaques Estúdios / ${service.shortName}`}
+        images={[{ src: service.image, alt: service.imageAlt }, { src: service.detailImage, alt: service.detailImageAlt }]} />
+      <section aria-label="Apresentação do serviço" className="pt-gutter pb-gutter md:pt-gutter md:pb-gutter site-width mx-auto">
         <nav aria-label="Trilha de navegação" className="text-small text-muted-foreground mb-gutter">
           <Link to="/" className="hover:text-foreground">Início</Link>
           <span aria-hidden> / </span>
@@ -91,23 +95,7 @@ function ServicePage() {
         <Label tone="muted" className="mb-gutter">
           {service.number} / {service.shortName}
         </Label>
-        <Heading as="h1" size="h1" id="service-title" className="mb-gutter">
-          {service.h1}
-        </Heading>
         <p className="text-body text-muted-foreground text-pretty">{service.hero}</p>
-      </section>
-
-      <section aria-label="Imagem de referência" className="site-width mx-auto pb-gutter">
-        <figure className="overflow-hidden">
-          <StudioFigure ratio="landscape" src={service.image}
-            alt={service.imageAlt}
-            width={1280}
-            height={960}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async" />
-          <figcaption className="sr-only">{service.imageAlt}</figcaption>
-        </figure>
       </section>
 
       <section aria-labelledby="sobre-title" className="py-gutter md:py-gutter site-width mx-auto border-t border-border">

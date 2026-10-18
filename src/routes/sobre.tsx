@@ -1,4 +1,8 @@
-import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
+import still from "@/assets/specialty-still.webp";
+import products from "@/assets/specialty-products.webp";
+import { EditorialHeading as Heading } from "@/components/editorial-heading";
+import { EditorialCover } from "@/components/editorial-cover";
+import { Button, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { STUDIO } from "@/data/studio";
 
@@ -27,12 +31,10 @@ export const Route = createFileRoute("/sobre")({
 
 function AboutPage() {
   return (
-    <main className="break-words px-gutter">
-      <section aria-labelledby="sobre-title" className="py-section md:py-section site-width mx-auto">
-        <Label tone="muted" className="mb-gutter">Sobre o estúdio</Label>
-        <Heading as="h1" size="h1" id="sobre-title" className="mb-gutter">
-          Fotografia de produtos como ofício técnico
-        </Heading>
+    <main className="editorial-page break-words px-gutter">
+      <EditorialCover id="sobre-title" title="Fotografia de produtos como ofício técnico" label="Isaques Estúdios / Sobre o estúdio"
+        images={[{ src: still, alt: "Composição still life com luz e texturas cuidadosamente dirigidas" }, { src: products, alt: "Produção fotográfica de produto no Isaques Estúdios" }]} />
+      <section aria-label="Sobre o estúdio" className="editorial-about-intro py-section site-width mx-auto">
         <div className="space-y-gutter text-body text-foreground text-pretty">
           <p>
             O {STUDIO.name} é um estúdio independente sediado em {STUDIO.address.neighborhood}, {STUDIO.address.city}, dedicado

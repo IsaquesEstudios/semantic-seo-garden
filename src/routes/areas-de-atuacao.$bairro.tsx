@@ -1,4 +1,8 @@
-import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
+import products from "@/assets/specialty-products.webp";
+import ecommerce from "@/assets/specialty-ecommerce.webp";
+import { EditorialHeading as Heading } from "@/components/editorial-heading";
+import { EditorialCover } from "@/components/editorial-cover";
+import { Button, Label } from "@/design-system/photoestudio-2b65f8";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getArea } from "@/data/areas";
 import { services } from "@/data/services";
@@ -65,21 +69,17 @@ export const Route = createFileRoute("/areas-de-atuacao/$bairro")({
 
 function AreaPage() {
   const { area } = Route.useLoaderData();
-
   return (
-    <main className="break-words px-gutter">
-      <section aria-labelledby="area-title" className="py-section md:py-section site-width mx-auto">
+    <main className="editorial-page break-words px-gutter">
+      <EditorialCover id="area-title" title={`Fotógrafo de produtos em ${area.name}, ${STUDIO.address.city}`} label={`Isaques Estúdios / ${area.name}`}
+        images={[{ src: products, alt: "Fotografia de produto para marcas atendidas em São Paulo" }, { src: ecommerce, alt: "Produtos fotografados para catálogo e e-commerce" }]} />
+      <section aria-label="Atendimento local" className="py-gutter site-width mx-auto">
         <nav aria-label="Trilha de navegação" className="text-small text-muted-foreground mb-gutter">
           <Link to="/" className="hover:text-foreground">Início</Link>
           <span aria-hidden> / </span>
           <span className="text-foreground">Áreas de atuação / {area.name}</span>
         </nav>
-        <Label tone="muted" className="mb-gutter">
-          Atendimento local · {STUDIO.address.city}
-        </Label>
-        <Heading as="h1" size="h1" id="area-title" className="mb-gutter">
-          Fotógrafo de produtos em {area.name}, {STUDIO.address.city}
-        </Heading>
+        <Label tone="muted" className="mb-gutter">Atendimento local · {STUDIO.address.city}</Label>
         <p className="text-body text-muted-foreground text-pretty">{area.description}</p>
       </section>
 
@@ -90,7 +90,7 @@ function AreaPage() {
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-gutter list-none">
           {area.highlights.map((h: string) => (
             <li key={h}>
-              <article className="p-gutter bg-muted h-full">
+              <article className="py-gutter border-t border-border h-full">
                 <p className="text-foreground">{h}</p>
               </article>
             </li>
@@ -108,7 +108,7 @@ function AreaPage() {
               <Link
                 to="/servicos/$slug"
                 params={{ slug: s.slug }}
-                className="block p-gutter bg-muted hover:bg-muted transition-colors"
+                className="block py-gutter border-t border-border focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Heading as="h3" size="h3">
                   {s.name} em {area.name}
