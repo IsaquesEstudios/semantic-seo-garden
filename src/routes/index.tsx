@@ -92,17 +92,6 @@ function HomePage() {
               <StudioFigure ratio="square" src={specEcom} alt="Produtos fotografados para e-commerce" width={800} height={800} loading="lazy" />
             </div>
           </div>
-          <p className="editorial-serif-link">
-            <Link to="/sobre">Conheça nosso olhar e a forma como produzimos suas imagens</Link>
-          </p>
-          <div className="editorial-collage editorial-collage-wide">
-            <StudioFigure ratio="portrait" src={specFood} alt="Fotografia gastronômica com luz editorial" width={800} height={1000} loading="lazy" />
-            <StudioFigure ratio="portrait" src={specProducts} alt="Fotografia publicitária de produto com destaque para texturas" width={800} height={1000} loading="lazy" />
-            <div className="editorial-about-text">
-              <p>Uma boa imagem precisa mostrar mais do que a aparência. Valorizamos materiais, texturas e acabamentos para apresentar seu produto com clareza e personalidade.</p>
-              <p>Antes de fotografar, alinhamos referências, quantidade de peças, enquadramentos e finalidade das imagens. Você acompanha as escolhas e aprova o resultado.</p>
-            </div>
-          </div>
         </Container>
       </section>
 
