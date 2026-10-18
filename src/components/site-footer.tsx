@@ -1,4 +1,4 @@
-import { Heading } from "@/design-system/photoestudio-2b65f8";
+import { EditorialHeading as Heading } from "@/components/editorial-heading";
 import { Link } from "@tanstack/react-router";
 import { STUDIO } from "@/data/studio";
 import { services } from "@/data/services";

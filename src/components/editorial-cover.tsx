@@ -16,7 +16,7 @@ export function EditorialCover({ id, title, label, images }: EditorialCoverProps
           <StudioFigure key={image.src} ratio="landscape" src={image.src} alt={image.alt}
             width={1280} height={960} loading="eager" fetchPriority={index === 0 ? "high" : undefined} decoding="async" />
         ))}
-        <div className="editorial-cover-caption">
+        <div className="editorial-cover-caption border-b border-border">
           <Container>
             <Label tone="default">{label}</Label>
             <h1 id={id} className="editorial-heading text-h1 mt-gutter">{title}</h1>
