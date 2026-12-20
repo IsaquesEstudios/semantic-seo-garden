@@ -13,21 +13,22 @@ RUN bun install --frozen-lockfile || bun install
 
 # Build the app
 COPY . .
+# Without this, Nitro builds for Cloudflare (Lovable's default target).
+ENV NITRO_PRESET=node-server
 RUN bun run build
 
 # Stage 2: runtime (smaller image, only what's needed)
-FROM oven/bun:1.1-slim AS runner
+# Node, because Bun 1.1 fails to parse the bundled React server code.
+FROM node:22-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOST=0.0.0.0
 
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/server-entry.mjs ./server-entry.mjs
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/node_modules ./node_modules
+# .output is self-contained: server, public files and bundled dependencies.
+COPY --from=builder /app/.output ./.output
 
 EXPOSE 3000
 
-CMD ["bun", "run", "server-entry.mjs"]
+CMD ["node", ".output/server/index.mjs"]
