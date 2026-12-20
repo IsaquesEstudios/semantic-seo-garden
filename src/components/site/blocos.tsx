@@ -54,7 +54,7 @@ export function Foto({
   );
 }
 
-/** Imagem ilustrativa. Trabalho nosso usa o componente Foto e fica só no portfólio. */
+/** Imagem ilustrativa. Trabalho nosso usa o componente Foto, em blocos de portfólio. */
 export function Imagem({
   id,
   sizes,
@@ -150,9 +150,19 @@ export function Capa({
   );
 }
 
-export function Galeria({ ids, tres, duas }: { ids: FotoId[]; tres?: boolean; duas?: boolean }) {
+export function Galeria({
+  ids,
+  tres,
+  duas,
+  uma,
+}: {
+  ids: FotoId[];
+  tres?: boolean;
+  duas?: boolean;
+  uma?: boolean;
+}) {
   return (
-    <ul className={`galeria ${tres ? "tres" : ""} ${duas ? "so-duas" : ""}`}>
+    <ul className={`galeria ${tres ? "tres" : ""} ${duas ? "so-duas" : ""} ${uma ? "so-uma" : ""}`}>
       {ids.map((id) => {
         const f = foto(id);
         const larga = f.w > f.h;

@@ -1,6 +1,6 @@
 /**
  * Imagens ilustrativas das páginas, do Pexels (uso comercial livre).
- * Não são trabalhos nossos: os trabalhos reais ficam em fotos.ts e aparecem só no portfólio.
+ * Não são trabalhos nossos: os trabalhos reais ficam em fotos.ts e aparecem só em blocos de portfólio.
  * Arquivos em src/assets/ilustra, no padrão <id>-<largura>.webp.
  */
 const files = import.meta.glob<string>("../assets/ilustra/*.webp", {

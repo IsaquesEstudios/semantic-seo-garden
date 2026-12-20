@@ -49,9 +49,10 @@ function Pagina() {
         <div className="prosa">
           <h2 style={{ marginTop: 0 }}>O que muda de uma região para outra</h2>
           <p>
-            A foto segue o mesmo padrão. O que muda é a logística: distância, estacionamento, acesso
-            ao prédio, espaço disponível e opções de estúdio por perto. Por isso pedimos o bairro
-            logo no primeiro contato.
+            Muda o que se vende e, com isso, o que a foto precisa mostrar. O atacado do Centro pede
+            rapidez e padrão. As fábricas da Zona Leste fotografam ao lado do estoque. As marcas da
+            Zona Oeste querem dirigir a cena. Na Zona Sul, a distância decide o formato. Na Zona
+            Norte, quem manda é a data da feira.
           </p>
           <p>
             É de outra cidade? Você pode{" "}
