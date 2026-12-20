@@ -1,10 +1,10 @@
 /**
- * Fonte única dos dados do site. Ao definir marca e domínio próprios,
- * basta trocar `name` e `url`: títulos, canonical, sitemap, robots e llms.txt acompanham.
+ * Fonte única dos dados do site. Títulos, canonical, sitemap, robots, llms.txt,
+ * dados estruturados e o redirecionamento do www usam `name` e `url` daqui.
  */
 export const SITE = {
   name: "Fotografia de Produtos SP",
-  url: "https://semantic-seo-garden.lovable.app",
+  url: "https://fotografoprodutos.com.br",
   email: "contato@isaquesestudios.com",
   phone: "(11) 98340-4368",
   phoneE164: "+5511983404368",

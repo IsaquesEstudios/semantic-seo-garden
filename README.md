@@ -60,7 +60,7 @@ Por favor, confirme a leitura e comece gerando o layout da `Home` aplicando toda
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://semantic-seo-garden.lovable.app
+**Live app**: https://fotografoprodutos.com.br
 
 ## Build with Lovable
 
