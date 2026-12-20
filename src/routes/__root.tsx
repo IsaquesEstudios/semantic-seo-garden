@@ -12,7 +12,7 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import serifa from "../assets/fontes/wittgenstein-latin-wght-normal.woff2?url";
 import sans from "../assets/fontes/instrument-sans-latin-wght-normal.woff2?url";
-import { Cabecalho, Rodape } from "@/components/site/moldura";
+import { Cabecalho, Rodape, WhatsappFlutuante } from "@/components/site/moldura";
 import { NaoEncontrado } from "@/components/site/blocos";
 import { SITE, businessLd } from "@/data/site";
 
@@ -92,6 +92,7 @@ function RootComponent() {
       <Cabecalho />
       <Outlet />
       <Rodape />
+      <WhatsappFlutuante />
     </QueryClientProvider>
   );
 }
