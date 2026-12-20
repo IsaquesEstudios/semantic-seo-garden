@@ -1,59 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { services } from "@/data/services";
-import { areas } from "@/data/areas";
-
-const BASE_URL = "https://semantic-seo-garden.lovable.app";
-
-interface SitemapEntry {
-  path: string;
-  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
-  priority?: string;
-}
+import { paginas } from "@/data/paginas";
+import { abs } from "@/data/site";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/sobre", changefreq: "monthly", priority: "0.7" },
-          { path: "/servicos", changefreq: "monthly", priority: "0.9" },
-          { path: "/contato", changefreq: "monthly", priority: "0.7" },
-          ...services.map<SitemapEntry>((s) => ({
-            path: `/servicos/${s.slug}`,
-            changefreq: "monthly",
-            priority: "0.8",
-          })),
-          ...areas.map<SitemapEntry>((a) => ({
-            path: `/areas-de-atuacao/${a.slug}`,
-            changefreq: "monthly",
-            priority: "0.6",
-          })),
-        ];
-
-        const urls = entries.map((e) =>
-          [
-            `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
-            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-            e.priority ? `    <priority>${e.priority}</priority>` : null,
-            `  </url>`,
-          ]
-            .filter(Boolean)
-            .join("\n"),
-        );
-
-        const xml = [
-          `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-          ...urls,
-          `</urlset>`,
-        ].join("\n");
-
+        const urls = paginas
+          .flatMap((g) => g.itens)
+          .map((p) => `  <url><loc>${abs(p.path)}</loc></url>`);
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
         return new Response(xml, {
           headers: {
-            "Content-Type": "application/xml",
+            "Content-Type": "application/xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600",
           },
         });

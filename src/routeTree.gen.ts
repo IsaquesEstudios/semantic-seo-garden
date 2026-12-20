@@ -11,9 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PrecosRouteImport } from './routes/precos'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as AreasDeAtuacaoIndexRouteImport } from './routes/areas-de-atuacao.index'
 import { Route as AreasDeAtuacaoBairroRouteImport } from './routes/areas-de-atuacao.$bairro'
+import { Route as ComoFuncionaIndexRouteImport } from './routes/como-funciona.index'
+import { Route as ComoFuncionaModalidadeRouteImport } from './routes/como-funciona.$modalidade'
+import { Route as GuiasIndexRouteImport } from './routes/guias.index'
+import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosSlugRouteImport } from './routes/servicos.$slug'
 
@@ -27,6 +36,26 @@ const ContatoRoute = ContatoRouteImport.update({
   path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrecosRoute = PrecosRouteImport.update({
+  id: '/precos',
+  path: '/precos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -37,9 +66,34 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AreasDeAtuacaoIndexRoute = AreasDeAtuacaoIndexRouteImport.update({
+  id: '/areas-de-atuacao/',
+  path: '/areas-de-atuacao/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AreasDeAtuacaoBairroRoute = AreasDeAtuacaoBairroRouteImport.update({
   id: '/areas-de-atuacao/$bairro',
   path: '/areas-de-atuacao/$bairro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoFuncionaIndexRoute = ComoFuncionaIndexRouteImport.update({
+  id: '/como-funciona/',
+  path: '/como-funciona/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComoFuncionaModalidadeRoute = ComoFuncionaModalidadeRouteImport.update({
+  id: '/como-funciona/$modalidade',
+  path: '/como-funciona/$modalidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasIndexRoute = GuiasIndexRouteImport.update({
+  id: '/guias/',
+  path: '/guias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasSlugRoute = GuiasSlugRouteImport.update({
+  id: '/guias/$slug',
+  path: '/guias/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
@@ -56,29 +110,56 @@ const ServicosSlugRoute = ServicosSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/portfolio': typeof PortfolioRoute
+  '/precos': typeof PrecosRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/areas-de-atuacao/$bairro': typeof AreasDeAtuacaoBairroRoute
+  '/como-funciona/$modalidade': typeof ComoFuncionaModalidadeRoute
+  '/guias/$slug': typeof GuiasSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
+  '/areas-de-atuacao/': typeof AreasDeAtuacaoIndexRoute
+  '/como-funciona/': typeof ComoFuncionaIndexRoute
+  '/guias/': typeof GuiasIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/portfolio': typeof PortfolioRoute
+  '/precos': typeof PrecosRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/areas-de-atuacao/$bairro': typeof AreasDeAtuacaoBairroRoute
+  '/como-funciona/$modalidade': typeof ComoFuncionaModalidadeRoute
+  '/guias/$slug': typeof GuiasSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
+  '/areas-de-atuacao': typeof AreasDeAtuacaoIndexRoute
+  '/como-funciona': typeof ComoFuncionaIndexRoute
+  '/guias': typeof GuiasIndexRoute
   '/servicos': typeof ServicosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/portfolio': typeof PortfolioRoute
+  '/precos': typeof PrecosRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/areas-de-atuacao/$bairro': typeof AreasDeAtuacaoBairroRoute
+  '/como-funciona/$modalidade': typeof ComoFuncionaModalidadeRoute
+  '/guias/$slug': typeof GuiasSlugRoute
   '/servicos/$slug': typeof ServicosSlugRoute
+  '/areas-de-atuacao/': typeof AreasDeAtuacaoIndexRoute
+  '/como-funciona/': typeof ComoFuncionaIndexRoute
+  '/guias/': typeof GuiasIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRouteTypes {
@@ -86,38 +167,74 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contato'
+    | '/llms.txt'
+    | '/portfolio'
+    | '/precos'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/sobre'
     | '/areas-de-atuacao/$bairro'
+    | '/como-funciona/$modalidade'
+    | '/guias/$slug'
     | '/servicos/$slug'
+    | '/areas-de-atuacao/'
+    | '/como-funciona/'
+    | '/guias/'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contato'
+    | '/llms.txt'
+    | '/portfolio'
+    | '/precos'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/sobre'
     | '/areas-de-atuacao/$bairro'
+    | '/como-funciona/$modalidade'
+    | '/guias/$slug'
     | '/servicos/$slug'
+    | '/areas-de-atuacao'
+    | '/como-funciona'
+    | '/guias'
     | '/servicos'
   id:
     | '__root__'
     | '/'
     | '/contato'
+    | '/llms.txt'
+    | '/portfolio'
+    | '/precos'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/sobre'
     | '/areas-de-atuacao/$bairro'
+    | '/como-funciona/$modalidade'
+    | '/guias/$slug'
     | '/servicos/$slug'
+    | '/areas-de-atuacao/'
+    | '/como-funciona/'
+    | '/guias/'
     | '/servicos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  PortfolioRoute: typeof PortfolioRoute
+  PrecosRoute: typeof PrecosRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   AreasDeAtuacaoBairroRoute: typeof AreasDeAtuacaoBairroRoute
+  ComoFuncionaModalidadeRoute: typeof ComoFuncionaModalidadeRoute
+  GuiasSlugRoute: typeof GuiasSlugRoute
   ServicosSlugRoute: typeof ServicosSlugRoute
+  AreasDeAtuacaoIndexRoute: typeof AreasDeAtuacaoIndexRoute
+  ComoFuncionaIndexRoute: typeof ComoFuncionaIndexRoute
+  GuiasIndexRoute: typeof GuiasIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
 
@@ -137,6 +254,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/precos': {
+      id: '/precos'
+      path: '/precos'
+      fullPath: '/precos'
+      preLoaderRoute: typeof PrecosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -151,11 +296,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/areas-de-atuacao/': {
+      id: '/areas-de-atuacao/'
+      path: '/areas-de-atuacao'
+      fullPath: '/areas-de-atuacao/'
+      preLoaderRoute: typeof AreasDeAtuacaoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/areas-de-atuacao/$bairro': {
       id: '/areas-de-atuacao/$bairro'
       path: '/areas-de-atuacao/$bairro'
       fullPath: '/areas-de-atuacao/$bairro'
       preLoaderRoute: typeof AreasDeAtuacaoBairroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-funciona/': {
+      id: '/como-funciona/'
+      path: '/como-funciona'
+      fullPath: '/como-funciona/'
+      preLoaderRoute: typeof ComoFuncionaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-funciona/$modalidade': {
+      id: '/como-funciona/$modalidade'
+      path: '/como-funciona/$modalidade'
+      fullPath: '/como-funciona/$modalidade'
+      preLoaderRoute: typeof ComoFuncionaModalidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias/': {
+      id: '/guias/'
+      path: '/guias'
+      fullPath: '/guias/'
+      preLoaderRoute: typeof GuiasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias/$slug': {
+      id: '/guias/$slug'
+      path: '/guias/$slug'
+      fullPath: '/guias/$slug'
+      preLoaderRoute: typeof GuiasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servicos/': {
@@ -178,10 +358,19 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  PortfolioRoute: PortfolioRoute,
+  PrecosRoute: PrecosRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   AreasDeAtuacaoBairroRoute: AreasDeAtuacaoBairroRoute,
+  ComoFuncionaModalidadeRoute: ComoFuncionaModalidadeRoute,
+  GuiasSlugRoute: GuiasSlugRoute,
   ServicosSlugRoute: ServicosSlugRoute,
+  AreasDeAtuacaoIndexRoute: AreasDeAtuacaoIndexRoute,
+  ComoFuncionaIndexRoute: ComoFuncionaIndexRoute,
+  GuiasIndexRoute: GuiasIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }
 export const routeTree = rootRouteImport

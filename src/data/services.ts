@@ -1,519 +1,581 @@
-import motosImg from "@/assets/specialty-motos.webp";
-import motosDetailImg from "@/assets/specialty-motos-detail.webp";
-import foodImg from "@/assets/specialty-food.webp";
-import foodDetailImg from "@/assets/specialty-food-detail.webp";
-import ecommerceImg from "@/assets/specialty-ecommerce.webp";
-import ecommerceDetailImg from "@/assets/specialty-ecommerce-detail.webp";
-import productsImg from "@/assets/specialty-products.webp";
-import productsDetailImg from "@/assets/specialty-products-detail.webp";
-import jewelryImg from "@/assets/specialty-jewelry.webp";
-import jewelryDetailImg from "@/assets/specialty-jewelry-detail.webp";
-import stillImg from "@/assets/specialty-still.webp";
-import stillDetailImg from "@/assets/specialty-still-detail.webp";
+import type { IlustraId } from "./ilustracoes";
+import type { ModalidadeSlug } from "./modalidades";
+
+export interface Faq {
+  q: string;
+  a: string;
+}
 
 export interface Service {
   slug: string;
-  name: string;
-  shortName: string;
+  nome: string;
   h1: string;
   metaTitle: string;
   metaDescription: string;
-  hero: string;
-  number: string;
-  image: string;
-  imageAlt: string;
-  detailImage: string;
-  detailImageAlt: string;
-  /** Parágrafos descritivos exibidos após o hero (SEO + venda) */
-  intro: string[];
-  /** Logística de atendimento: deslocamento, envio por correio/transportadora etc. */
-  logistics: { title: string; description: string };
-  /** Tratamento / pós-produção em destaque */
-  retouching: { title: string; description: string };
-  /** Devolução / reenvio de produtos */
-  returnPolicy?: { title: string; description: string };
-  /** Para quem é esse serviço */
-  idealFor: string[];
-  /** Direitos de uso / licenciamento */
-  usageRights: string;
-  /** Tempo médio de produção e formatos entregues */
-  turnaround: string;
-  deliverables: string[];
-  process: { title: string; description: string }[];
-  faq: { question: string; answer: string }[];
+  resumo: string;
+  /** Imagem ilustrativa. Os trabalhos reais ficam só no portfólio. */
+  imagem: IlustraId;
+  cor: "bordo" | "marinho" | "areia";
+  texto: string[];
+  usos: string[];
+  cuidados: { t: string; d: string }[];
+  modalidade: ModalidadeSlug;
+  porque: string;
+  faq: Faq[];
+  relacionados: string[];
 }
 
 export const services: Service[] = [
   {
-    slug: "fotografo-de-motos",
-    image: motosImg,
-    imageAlt: "Motocicleta fotografada em estúdio com iluminação controlada",
-    detailImage: motosDetailImg,
-    detailImageAlt: "Detalhe macro do motor e escapamento da motocicleta sob iluminação dirigida",
-    name: "Fotógrafo de Motos",
-    shortName: "Motocicletas",
-    number: "01",
-    h1: "Fotógrafo de motos para marcas, revendas e campanhas",
-    metaTitle: "Fotógrafo de Motos em SP | Isaques Estudios",
-    metaDescription:
-      "Fotógrafo profissional de motos em São Paulo. Vamos até a sua revenda, concessionária ou garagem. Imagens para campanhas, e-commerce e catálogos.",
-    hero: "Captura de volumes e reflexos metálicos com precisão industrial — para campanhas, revendas e catálogos.",
-    intro: [
-      "Fotografar motocicletas exige domínio absoluto da luz: superfícies cromadas, pinturas metálicas, vidros e plásticos texturizados refletem o ambiente inteiro. No nosso estúdio controlamos cada reflexo com bandeiras, polarizadores e mapas de luz construídos sob medida para cada peça.",
-      "Atendemos revendas, concessionárias, marcas de acessórios, oficinas customizadoras e campanhas publicitárias. As imagens são produzidas para uso em e-commerce, catálogos impressos, mídia paga (Meta, Google e YouTube), out-of-home e materiais institucionais.",
-    ],
-    logistics: {
-      title: "Vamos até você",
-      description:
-        "Para motocicletas, deslocamos nossa equipe e estúdio móvel até a sua revenda, concessionária, garagem ou locação escolhida em toda a Grande São Paulo. Levamos iluminação, fundos infinitos portáteis, gerador quando necessário e toda a estrutura de captura. Também recebemos motos no nosso estúdio, com acesso facilitado para carga e descarga.",
-    },
-    retouching: {
-      title: "Tratamento de imagem incluído",
-      description:
-        "Todas as imagens passam por pós-produção dedicada: limpeza de fundo, remoção de poeira e arranhões superficiais, recomposição de reflexos, ajuste de cromia para fidelidade à pintura original e padronização de exposição entre as fotos da série.",
-    },
-    idealFor: [
-      "Revendas e concessionárias de motos",
-      "Marcas de acessórios, capacetes e equipamentos",
-      "Oficinas de customização e restauração",
-      "Agências de publicidade e produtoras",
-    ],
-    usageRights:
-      "Licença de uso inclusa para mídia digital própria (site, e-commerce e redes sociais). Mídia paga, OOH e licenciamento estendido são cotados conforme o plano de veiculação.",
-    turnaround:
-      "Entrega em 5 a 10 dias úteis após a captura. Arquivos finalizados em JPG (alta resolução) e WebP otimizado para web.",
-    deliverables: [
-      "Imagens em fundo controlado (branco, cinza ou ambientado)",
-      "Detalhes técnicos (motor, escapamento, painéis, rodas)",
-      "Versões em 3/4, lateral, frontal e traseira padronizadas",
-      "Arquivos otimizados para web (WebP) e impressão (TIFF/JPG alta)",
-    ],
-    process: [
-      { title: "Briefing técnico", description: "Alinhamento de ângulos, ambientação, referências visuais e canais de uso." },
-      { title: "Pré-produção", description: "Montagem de set, calibração de luz, limpeza e preparação da moto." },
-      { title: "Captura", description: "Sessão fotográfica em médio formato com foco empilhado quando necessário." },
-      { title: "Pós-produção", description: "Tratamento de reflexos, limpeza de fundo, ajuste de cor e versionamento." },
-    ],
-    faq: [
-      {
-        question: "Vocês vão até a minha revenda fotografar as motos?",
-        answer:
-          "Sim. Levamos toda a estrutura de iluminação e fundos até a sua revenda, concessionária ou garagem em São Paulo e região metropolitana. Para outras cidades, cotamos o deslocamento.",
-      },
-      {
-        question: "Vocês fotografam motos no próprio estúdio?",
-        answer:
-          "Sim. Nosso estúdio em São Paulo é dimensionado para receber motocicletas de qualquer porte, com acesso facilitado e infraestrutura completa de iluminação.",
-      },
-      {
-        question: "Quantas motos conseguem ser fotografadas por dia?",
-        answer:
-          "Em média, 4 a 8 motos por diária em padrão e-commerce (múltiplos ângulos). Para imagens publicitárias com direção de arte, o ritmo é de 1 a 2 motos por dia.",
-      },
-      {
-        question: "As imagens passam por tratamento?",
-        answer:
-          "Sim. Todo o material entregue passa por pós-produção profissional, incluindo limpeza de fundo, ajuste de cor, remoção de poeira e padronização entre as fotos.",
-      },
-    ],
-  },
-  {
-    slug: "fotografo-de-comida",
-    image: foodImg,
-    imageAlt: "Prato gourmet fotografado em estúdio para campanha",
-    detailImage: foodDetailImg,
-    detailImageAlt: "Composição de ingredientes frescos ao redor de prato finalizado em vista superior",
-    name: "Fotógrafo de Comida",
-    shortName: "Gastronomia",
-    number: "02",
-    h1: "Fotógrafo de comida e gastronomia para restaurantes e marcas",
-    metaTitle: "Fotógrafo de Comida em SP | Isaques Estudios",
-    metaDescription:
-      "Fotografia gastronômica profissional em São Paulo. Atendimento no seu restaurante ou em estúdio. Imagens para cardápio, delivery, embalagem e campanhas.",
-    hero: "Texturas e cores naturais sob iluminação suave e direcional — para restaurantes, marcas e publicações.",
-    intro: [
-      "Comida boa pede luz honesta. Nosso trabalho parte da realidade do prato — sem sprays, vernizes ou truques que distorcem o produto — e usa iluminação direcional para revelar textura, vapor, brilho de gordura e cor real dos ingredientes.",
-      "Produzimos imagens para cardápios físicos e digitais, aplicativos de delivery (iFood, Rappi, Uber Eats), embalagens, redes sociais e campanhas de marca. Trabalhamos com restaurantes, indústrias de alimentos, agências e marcas D2C.",
-    ],
-    logistics: {
-      title: "No seu restaurante ou no nosso estúdio",
-      description:
-        "Para cardápios completos e operações de delivery, vamos até o seu restaurante e montamos um set de captura na cozinha ou em uma sala disponível — o chef prepara, a gente fotografa em sequência. Para campanhas publicitárias e embalagens, recebemos os ingredientes no estúdio e trabalhamos com food stylist parceiro.",
-    },
-    retouching: {
-      title: "Tratamento fiel ao produto",
-      description:
-        "Cada imagem passa por pós-produção com ajuste de cor calibrado, limpeza de migalhas e gotas indesejadas, realce de textura e padronização entre os pratos. Mantemos a fidelidade ao que será servido ao cliente final — proteção contra reclamações de propaganda enganosa.",
-    },
-    idealFor: [
-      "Restaurantes, bistrôs e cafeterias",
-      "Marcas de alimentos e bebidas (embalagem e campanha)",
-      "Operações de delivery e dark kitchens",
-      "Agências, produtoras e revistas gastronômicas",
-    ],
-    usageRights:
-      "Uso liberado para canais digitais próprios e cardápios. Mídia paga, embalagem e licenciamento para terceiros (iFood, Rappi etc.) cotados em contrato.",
-    turnaround:
-      "Entrega em 7 a 12 dias úteis após a captura. Formatos sociais (1:1, 4:5, 9:16) inclusos quando solicitados no briefing.",
-    deliverables: [
-      "Imagens para cardápio digital e impresso",
-      "Conteúdo para delivery e marketplaces (iFood, Rappi, Uber Eats)",
-      "Still de embalagens e produtos finais",
-      "Versões em formatos sociais (1:1, 4:5, 9:16)",
-    ],
-    process: [
-      { title: "Curadoria do menu", description: "Seleção dos pratos prioritários e definição de estilo visual." },
-      { title: "Food styling", description: "Trabalho conjunto com chef ou stylist para acabamento visual." },
-      { title: "Captura", description: "Iluminação direcional para destacar texturas e cores reais." },
-      { title: "Pós-produção", description: "Tratamento de cor fiel ao produto, sem distorções." },
-    ],
-    faq: [
-      {
-        question: "Vocês vão até o restaurante?",
-        answer:
-          "Sim. Para cardápios completos atendemos no próprio restaurante em São Paulo e região, montando set de captura na cozinha ou em sala disponível.",
-      },
-      {
-        question: "Vocês trabalham com food stylist?",
-        answer:
-          "Sim. Temos parceria com food stylists profissionais ou trabalhamos diretamente com o chef do restaurante, conforme o projeto.",
-      },
-      {
-        question: "Quantos pratos cabem em uma diária?",
-        answer:
-          "Em média, fotografamos de 8 a 15 pratos por diária, dependendo da complexidade da composição e do nível de styling.",
-      },
-      {
-        question: "As imagens passam por tratamento?",
-        answer:
-          "Sim. Todas as imagens recebem pós-produção: ajuste de cor calibrado, limpeza de detalhes indesejados e padronização. Mantemos sempre fidelidade ao prato real.",
-      },
-    ],
-  },
-  {
     slug: "fotografo-de-produtos-para-site",
-    image: ecommerceImg,
-    imageAlt: "Produto fotografado em fundo branco para e-commerce",
-    detailImage: ecommerceDetailImg,
-    detailImageAlt: "Grade de embalagens de produtos fotografadas em fundo branco padronizado",
-    name: "Fotógrafo de Produtos para Site",
-    shortName: "E-commerce",
-    number: "03",
-    h1: "Fotógrafo de produtos para site e e-commerce",
-    metaTitle: "Fotógrafo de Produtos para E-commerce em SP",
+    nome: "Fotos para e-commerce",
+    h1: "Fotografia de produtos para e-commerce e marketplaces",
+    metaTitle: "Fotografia de Produtos para E-commerce em São Paulo",
     metaDescription:
-      "Fotografia padronizada para e-commerce, marketplaces e catálogos. Envie os produtos por correio ou transportadora — reenviamos após a sessão.",
-    hero: "Produção em escala com padronização rigorosa para e-commerces, marketplaces e catálogos digitais.",
-    intro: [
-      "Imagem padronizada vende mais. Trabalhamos com fluxo industrial: grid de ângulos pré-definido, iluminação fixa calibrada e pós-produção em lote — garantindo consistência visual em catálogos com dezenas ou centenas de SKUs.",
-      "Atendemos lojas Shopify, VTEX, Tray, Nuvemshop, Magento, sellers de marketplaces (Mercado Livre, Amazon, Magalu, Shopee) e marcas que precisam alimentar múltiplos canais com o mesmo padrão visual.",
+      "Fotos de produtos em fundo branco para loja virtual, Mercado Livre, Shopee e Amazon. Envie seus produtos ou receba nossa equipe em São Paulo. Peça orçamento.",
+    resumo: "Fundo branco, mesmo enquadramento e cor fiel em todo o catálogo da sua loja.",
+    imagem: "ecommerce",
+    cor: "bordo",
+    texto: [
+      "Na loja virtual, a foto faz o papel de pegar o produto na mão. Ela precisa mostrar forma, cor, acabamento e tamanho sem deixar dúvida, e precisa fazer isso do mesmo jeito em todos os itens do catálogo.",
+      "Por isso definimos um padrão antes de começar: ângulo, distância, luz e espaço em volta do produto. Quando o mesmo modelo existe em duas cores, o enquadramento fica igual, para que o cliente compare apenas o que muda.",
     ],
-    logistics: {
-      title: "Envie por correio ou transportadora",
-      description:
-        "Para produtos pequenos e médios, você envia os itens para o nosso estúdio em São Paulo pelos Correios, transportadora de sua preferência ou motoboy. Confirmamos o recebimento, agendamos a sessão e mantemos os produtos em local seguro durante todo o processo.",
-    },
-    retouching: {
-      title: "Recorte e tratamento padronizados",
-      description:
-        "Todas as imagens passam por recorte profissional, ajuste de cor, remoção de poeira, padronização de fundo e exportação em múltiplos formatos (JPG, PNG transparente, WebP). Padrão pronto para upload em qualquer plataforma de e-commerce.",
-    },
-    returnPolicy: {
-      title: "Reenvio dos produtos",
-      description:
-        "Após a sessão, reembalamos cuidadosamente e reenviamos os produtos para o endereço de sua preferência via Correios ou transportadora. O frete de retorno pode ser pago por você ou incluso no orçamento — combinamos antes da produção.",
-    },
-    idealFor: [
-      "Lojas próprias (Shopify, VTEX, Nuvemshop, Tray)",
-      "Sellers de marketplaces (Mercado Livre, Amazon, Magalu, Shopee)",
-      "Marcas D2C com catálogo amplo",
-      "Distribuidores que alimentam revendas",
+    usos: [
+      "Loja própria (Shopify, Nuvemshop, VTEX, Tray e outras)",
+      "Anúncios no Mercado Livre, Shopee, Amazon e Magalu",
+      "Catálogo digital e tabela para revendedores",
+      "Anúncios e redes sociais",
     ],
-    usageRights:
-      "Licença ampla de uso para qualquer canal digital próprio e marketplaces. Sem custo adicional para republicação em diferentes plataformas.",
-    turnaround:
-      "Entrega em 7 a 15 dias úteis após a captura, dependendo do volume. Arquivos organizados por SKU em pastas prontas para upload.",
-    deliverables: [
-      "Fundo branco recortado (PNG transparente)",
-      "Imagens ambientadas com proposta de uso",
-      "Detalhes técnicos, zoom e composição com escala",
-      "Pacote otimizado para web (WebP/AVIF) e alta resolução (JPG)",
+    cuidados: [
+      {
+        t: "Padrão entre os itens",
+        d: "Definimos a primeira foto com você. Ela vira a referência de luz e enquadramento para as demais.",
+      },
+      {
+        t: "Cor próxima do real",
+        d: "A cor errada gera troca e devolução. Ajustamos a cor comparando a foto com a peça.",
+      },
+      {
+        t: "Ângulos que respondem dúvidas",
+        d: "Frente, verso, interior, detalhe do material e escala, conforme o que o comprador precisa ver.",
+      },
+      {
+        t: "Arquivos para cada canal",
+        d: "Combinamos no orçamento as medidas e os formatos que sua loja e seus marketplaces pedem.",
+      },
     ],
-    process: [
-      { title: "Recebimento", description: "Você envia os produtos por correio ou transportadora; confirmamos o recebimento." },
-      { title: "Padronização", description: "Definição de grid, ângulos e escalas para toda a coleção." },
-      { title: "Captura em lote", description: "Operação em estúdio com fluxo otimizado para alto volume." },
-      { title: "Tratamento", description: "Recorte, ajuste de cor e exportação em múltiplos formatos." },
-      { title: "Entrega e reenvio", description: "Arquivos por SKU prontos para upload e produtos reenviados ao remetente." },
-    ],
+    modalidade: "envie-seu-produto",
+    porque:
+      "Para catálogos de itens pequenos e médios, enviar os produtos costuma ser o caminho mais simples: você não para a operação para acompanhar a sessão.",
     faq: [
       {
-        question: "Posso enviar os produtos pelos Correios?",
-        answer:
-          "Sim. Você pode enviar pelos Correios, transportadora ou motoboy. Confirmamos o recebimento e mantemos os itens em local seguro até o reenvio.",
+        q: "As fotos servem para o Mercado Livre?",
+        a: "Sim. Produzimos a foto de capa em fundo branco e as imagens complementares. Informe no orçamento em quais canais você vende, para prepararmos os arquivos nas medidas certas.",
       },
       {
-        question: "Vocês devolvem os produtos depois?",
-        answer:
-          "Sim. Após a sessão reembalamos com cuidado e reenviamos via Correios ou transportadora para o endereço que você indicar. O frete de retorno pode ser pago por você ou incluído no orçamento.",
+        q: "Quantas fotos preciso por produto?",
+        a: "Depende do item. Um produto simples pode ser resolvido com poucas imagens. Peças com interior, textura ou funcionamento pedem mais ângulos. Sugerimos a quantidade ao ver seu produto.",
       },
       {
-        question: "Vocês entregam imagens já recortadas?",
-        answer:
-          "Sim. Entregamos PNG com fundo transparente e/ou JPG/WebP em fundo branco padronizado, prontos para upload.",
+        q: "Posso mandar o mesmo produto em várias cores?",
+        a: "Pode. Mantemos o mesmo enquadramento em todas as variações, para o cliente comparar com facilidade.",
       },
       {
-        question: "Qual o prazo médio de entrega?",
-        answer:
-          "Entre 7 e 15 dias úteis após a captura, dependendo do volume e do tipo de tratamento solicitado.",
+        q: "Preciso acompanhar a sessão?",
+        a: "Não. Você envia os produtos, nós fotografamos e apresentamos as imagens para sua aprovação antes de finalizar.",
+      },
+    ],
+    relacionados: [
+      "fotografia-de-bolsas-e-acessorios",
+      "fotografia-de-embalagens-e-suplementos",
+      "fotografo-still",
+    ],
+  },
+  {
+    slug: "fotografia-de-bolsas-e-acessorios",
+    nome: "Bolsas e acessórios",
+    h1: "Fotografia de bolsas e acessórios em São Paulo",
+    metaTitle: "Fotografia de Bolsas e Acessórios em São Paulo",
+    metaDescription:
+      "Fotografia de bolsas e acessórios para loja virtual e lookbook: veludo, tecido, franjas e ferragens com textura e cor fiéis. Envie a coleção e peça orçamento.",
+    resumo: "Textura, caimento e detalhes que fazem a peça parecer o que ela é.",
+    imagem: "bolsas",
+    cor: "bordo",
+    texto: [
+      "Bolsa é um produto difícil de fotografar bem. A alça cai, a franja embola, o tecido amassa e o preto vira uma mancha sem detalhe. Boa parte do trabalho acontece antes do clique, na preparação da peça.",
+      "Cada acabamento traz um desafio: o veludo muda de tom conforme a direção da luz, o cetim escuro precisa de recorte de luz para ganhar volume e as franjas precisam ficar soltas e alinhadas.",
+    ],
+    usos: [
+      "Loja virtual e marketplaces",
+      "Lançamento de coleção",
+      "Catálogo para lojistas",
+      "Redes sociais e anúncios",
+    ],
+    cuidados: [
+      {
+        t: "Peças escuras com detalhe",
+        d: "Iluminamos para separar dobras, costuras e textura, mesmo em veludo preto ou tecido azul-marinho.",
       },
       {
-        question: "As imagens passam por tratamento profissional?",
-        answer:
-          "Sim. Todas as imagens passam por recorte, ajuste de cor, limpeza de poeira e padronização de fundo antes da entrega.",
+        t: "Alças e franjas no lugar",
+        d: "Montamos a peça para a silhueta ficar limpa, sem esconder como ela é de verdade.",
       },
+      {
+        t: "Ferragens e pedras",
+        d: "Controlamos o reflexo em pérolas, metais e fechos para que apareçam sem estourar.",
+      },
+      {
+        t: "Coleção com unidade",
+        d: "Modelos e cores diferentes seguem a mesma escala e o mesmo fundo.",
+      },
+    ],
+    modalidade: "envie-seu-produto",
+    porque:
+      "Bolsas viajam bem quando embaladas com enchimento interno. Você envia a coleção e aprova as fotos à distância.",
+    faq: [
+      {
+        q: "Vocês preparam a bolsa antes de fotografar?",
+        a: "Sim. Ajustamos enchimento, alças e franjas e limpamos poeira e fios soltos. Se a peça chegar com defeito, avisamos você antes de fotografar.",
+      },
+      {
+        q: "Dá para fotografar o interior?",
+        a: "Dá. Bolsos, forro e etiqueta ajudam o cliente a decidir. Inclua isso no pedido de orçamento.",
+      },
+      {
+        q: "Fazem foto com modelo?",
+        a: "O foco aqui é o produto. Se você precisa de foto com modelo, conte no contato e avaliamos a produção, que tem custos próprios.",
+      },
+      {
+        q: "Como embalar as bolsas para envio?",
+        a: "Use enchimento de papel por dentro, proteja ferragens e franjas e evite dobrar a alça. Temos um guia com o passo a passo.",
+      },
+    ],
+    relacionados: [
+      "fotografo-de-produtos-para-site",
+      "fotografia-de-texteis-e-aviamentos",
+      "fotografo-de-joias",
+    ],
+  },
+  {
+    slug: "fotografia-de-embalagens-e-suplementos",
+    nome: "Embalagens e suplementos",
+    h1: "Fotografia de embalagens, suplementos e cosméticos",
+    metaTitle: "Fotografia de Embalagens e Suplementos em São Paulo",
+    metaDescription:
+      "Fotografia de frascos, potes, suplementos e cosméticos com rótulo legível e fundo branco ou ambientado. Envie o produto ou agende em São Paulo.",
+    resumo: "Rótulo nítido, plástico sem reflexo estourado e conteúdo à mostra.",
+    imagem: "embalagens",
+    cor: "marinho",
+    texto: [
+      "Em embalagem, o rótulo é o produto. Se o nome, o peso ou a composição não aparecem com clareza, a foto não cumpre a função. O desafio é iluminar uma superfície curva e brilhante sem que o reflexo cubra o texto.",
+      "Na foto do suplemento, o frasco aberto, a tampa apoiada e as cápsulas no primeiro plano mostram de uma vez o que o cliente recebe: a embalagem, o tipo de dose e a cor do conteúdo.",
+    ],
+    usos: [
+      "Página de produto e marketplaces",
+      "Apresentação para farmácias e distribuidores",
+      "Anúncios e redes sociais",
+      "Catálogo de linha",
+    ],
+    cuidados: [
+      {
+        t: "Rótulo legível",
+        d: "Posicionamos luz e câmera para o texto principal ficar nítido e sem distorção aparente.",
+      },
+      {
+        t: "Branco sobre branco",
+        d: "Frascos claros precisam de contorno para não sumir no fundo. Resolvemos isso na luz, antes da edição.",
+      },
+      {
+        t: "Conteúdo à mostra",
+        d: "Cápsulas, pó, creme ou textura entram em cena quando ajudam a entender o produto.",
+      },
+      {
+        t: "Linha completa",
+        d: "Tamanhos e versões diferentes mantêm proporção e alinhamento entre si.",
+      },
+    ],
+    modalidade: "envie-seu-produto",
+    porque:
+      "São itens leves e fáceis de enviar. Mande mais de uma unidade, para escolhermos a embalagem sem riscos nem amassados.",
+    faq: [
+      {
+        q: "Preciso mandar mais de uma unidade?",
+        a: "É o ideal. Com duas ou três unidades escolhemos a que tem o melhor rótulo e podemos abrir uma delas para mostrar o conteúdo.",
+      },
+      {
+        q: "Dá para fotografar antes de a embalagem final ficar pronta?",
+        a: "Sim, com um protótipo impresso em boa qualidade. A foto mostrará exatamente o protótipo enviado.",
+      },
+      {
+        q: "Vocês conferem as informações do rótulo?",
+        a: "Não. A revisão de texto e das regras do setor é responsabilidade da marca. Nós garantimos que o rótulo apareça com nitidez.",
+      },
+      {
+        q: "Fazem foto ambientada?",
+        a: "Sim. Podemos compor com ingredientes, superfícies e cores da marca. Envie referências junto com o pedido.",
+      },
+    ],
+    relacionados: ["fotografo-de-produtos-para-site", "fotografo-de-produtos", "fotografo-still"],
+  },
+  {
+    slug: "fotografia-de-texteis-e-aviamentos",
+    nome: "Têxteis e aviamentos",
+    h1: "Fotografia de tecidos, fitas e aviamentos",
+    metaTitle: "Fotografia de Tecidos e Aviamentos em São Paulo",
+    metaDescription:
+      "Fotografia de tecidos, fitas, cadarços e aviamentos para catálogo e loja virtual, com trama, brilho e cor visíveis. Atendimento em toda a cidade de São Paulo.",
+    resumo: "Trama, brilho e tom de cada cor da cartela, sem achatar o material.",
+    imagem: "texteis",
+    cor: "areia",
+    texto: [
+      "Quem compra aviamento pela internet quer saber três coisas: a cor, a trama e o acabamento. Uma foto chapada esconde as três. Por isso usamos luz lateral, que faz o relevo do tecido aparecer.",
+      "Fitas e rolos são fotografados na mesma posição, em todas as cores. Um rolo menor apoiado sobre o maior mostra a largura e o brilho, e a superfície plana revela a trama.",
+    ],
+    usos: [
+      "Catálogo para confecções e atacado",
+      "Loja virtual de aviamentos",
+      "Cartela de cores digital",
+      "Material para representantes",
+    ],
+    cuidados: [
+      { t: "Relevo da trama", d: "A direção da luz é escolhida para revelar o desenho do tecido." },
+      { t: "Cartela consistente", d: "Todas as cores na mesma posição e com a mesma luz." },
+      {
+        t: "Cores próximas",
+        d: "Tons parecidos, como marrom e café, precisam continuar distinguíveis na tela.",
+      },
+      {
+        t: "Noção de medida",
+        d: "Mostramos largura e espessura com uma composição clara ou, se preferir, com referência de escala.",
+      },
+    ],
+    modalidade: "no-seu-local",
+    porque:
+      "Cartelas grandes e rolos pesados dão trabalho para transportar. Em muitos casos vale montar a estrutura no seu estoque.",
+    faq: [
+      {
+        q: "Dá para fotografar uma cartela inteira de cores?",
+        a: "Sim. Organizamos a sequência antes da sessão e mantemos a mesma posição em todas as cores.",
+      },
+      {
+        q: "A cor da foto será idêntica à do tecido?",
+        a: "Chegamos o mais perto possível, mas cada tela mostra a cor de um jeito. Para venda técnica, recomendamos manter também a amostra física.",
+      },
+      {
+        q: "Vocês vão até a confecção ou a loja?",
+        a: "Sim, em toda a cidade de São Paulo. Precisamos de um espaço livre e de um ponto de energia.",
+      },
+    ],
+    relacionados: [
+      "fotografia-de-bolsas-e-acessorios",
+      "fotografo-de-produtos-para-site",
+      "fotografo-still",
     ],
   },
   {
     slug: "fotografo-de-produtos",
-    image: productsImg,
-    imageAlt: "Produto fotografado em estúdio com luz dirigida",
-    detailImage: productsDetailImg,
-    detailImageAlt: "Frasco de cosmético sobre pedestal escultural com iluminação publicitária",
-    name: "Fotógrafo de Produtos",
-    shortName: "Produtos",
-    number: "04",
-    h1: "Fotógrafo de produtos para marcas e campanhas publicitárias",
-    metaTitle: "Fotógrafo de Produtos em SP | Isaques Estudios",
+    nome: "Fotografia publicitária",
+    h1: "Fotografia publicitária de produtos",
+    metaTitle: "Fotografia Publicitária de Produtos em São Paulo",
     metaDescription:
-      "Fotografia publicitária de produtos com direção de arte e iluminação editorial. Envio por correio aceito. Para campanhas, embalagens e mídia paga.",
-    hero: "Direção de arte e iluminação editorial para colocar o produto como protagonista da comunicação.",
-    intro: [
-      "Fotografia publicitária de produto não é apenas registrar — é construir narrativa visual. Trabalhamos com direção de arte, set design e iluminação cinematográfica para transformar produtos em imagens icônicas, capazes de sustentar uma campanha do KV à mídia paga.",
-      "Atendemos marcas de beleza, cosmética, perfumaria, bebidas, eletrônicos, moda, papelaria, casa e lifestyle. Produzimos para agências, departamentos de marketing internos e marcas D2C que precisam de imagem com nível de campanha.",
+      "Fotografia publicitária de produtos em São Paulo para campanhas, anúncios, lançamentos e redes sociais, com cor, cenário e composição planejados para a marca.",
+    resumo: "Imagens com cor, cenário e intenção para campanhas e lançamentos.",
+    imagem: "publicitaria",
+    cor: "bordo",
+    texto: [
+      "A foto de catálogo informa. A foto publicitária chama atenção e cria desejo. Aqui a cor do fundo, o cenário, a sombra e o recorte trabalham para a mensagem da campanha.",
+      "O ponto de partida é onde a imagem vai aparecer. Um anúncio vertical no celular, um banner de site e uma embalagem pedem espaços, proporções e níveis de detalhe diferentes. Planejamos a composição já pensando no texto que entrará sobre ela.",
     ],
-    logistics: {
-      title: "Envio por correio ou produção no local",
-      description:
-        "Produtos pequenos e médios podem ser enviados por Correios, transportadora ou motoboy para o nosso estúdio em São Paulo. Para produções com cenário grande, equipe de modelos, ou produtos volumosos, podemos montar set em locação ou no seu showroom.",
-    },
-    retouching: {
-      title: "Tratamento publicitário de alto padrão",
-      description:
-        "Pós-produção avançada inclusa: composição digital, retoque de detalhes, calibração de cor referenciada em Pantone quando solicitado, frequency separation para texturas, limpeza completa e versionamento para múltiplos formatos (KV, social, OOH, embalagem).",
-    },
-    returnPolicy: {
-      title: "Reenvio com segurança",
-      description:
-        "Os produtos enviados são manuseados com luvas, mantidos em local seguro durante a produção e reembalados profissionalmente para reenvio via Correios ou transportadora ao endereço indicado por você.",
-    },
-    idealFor: [
-      "Marcas de beleza, cosmética e perfumaria",
-      "Bebidas, alimentos premium e bens de consumo",
-      "Eletrônicos, gadgets e produtos de tecnologia",
-      "Agências de publicidade e produtoras",
+    usos: [
+      "Anúncios em redes sociais e buscadores",
+      "Banner e página de lançamento",
+      "Material de ponto de venda",
+      "Apresentação da marca",
     ],
-    usageRights:
-      "Licenciamento definido em contrato conforme canal (digital próprio, mídia paga, OOH, ponto de venda) e período de veiculação. Cotamos pacotes de licença ampla ou restrita.",
-    turnaround:
-      "Entrega em 10 a 20 dias úteis após a captura, dependendo do volume de retoque. Provas de pós-produção enviadas para aprovação antes da entrega final.",
-    deliverables: [
-      "Imagens para campanhas e mídia paga",
-      "Still e ambientadas com direção de arte",
-      "Imagens para embalagem e Key Visual (KV)",
-      "Tratamento de cor referenciado em Pantone",
+    cuidados: [
+      {
+        t: "Ideia antes da câmera",
+        d: "Reunimos referências, cores e mensagem e combinamos a direção visual com você.",
+      },
+      {
+        t: "Espaço para o texto",
+        d: "A composição já prevê onde entram título, preço e logotipo.",
+      },
+      {
+        t: "Versões por formato",
+        d: "Vertical, quadrado e horizontal são planejados na captura, não improvisados no corte.",
+      },
+      {
+        t: "Tratamento com limite",
+        d: "Limpamos e valorizamos a imagem sem prometer algo que o produto não é.",
+      },
     ],
-    process: [
-      { title: "Direção de arte", description: "Construção do conceito visual com a marca." },
-      { title: "Produção de set", description: "Cenografia, cores e materiais conforme o conceito." },
-      { title: "Captura", description: "Iluminação cinematográfica e precisão de detalhes." },
-      { title: "Pós-produção", description: "Composição, retoque e calibração final." },
-    ],
+    modalidade: "acompanhe-no-estudio",
+    porque:
+      "Em campanha, decidir na hora faz diferença. Com um estúdio alugado, você acompanha a montagem e aprova cada composição.",
     faq: [
       {
-        question: "Posso enviar os produtos por correio ou transportadora?",
-        answer:
-          "Sim. Aceitamos envios por Correios, transportadora e motoboy. Confirmamos recebimento e armazenamos com segurança durante toda a produção.",
+        q: "Qual a diferença para a foto de e-commerce?",
+        a: "A foto de e-commerce segue um padrão e mostra o produto com clareza. A publicitária cria uma cena para comunicar uma ideia, então exige mais planejamento e mais tempo por imagem.",
       },
       {
-        question: "Vocês reenviam os produtos depois da sessão?",
-        answer:
-          "Sim. Reembalamos com cuidado e reenviamos ao endereço que você indicar. O frete de retorno entra no orçamento ou é pago por você, conforme acordado.",
+        q: "Vocês cuidam dos objetos de cena?",
+        a: "Podemos incluir a busca de objetos e fundos no orçamento, ou usar o que a marca já tem.",
       },
       {
-        question: "Vocês oferecem direção de arte?",
-        answer:
-          "Sim. Trabalhamos do conceito à imagem final, incluindo moodboard, set design e tratamento de pós-produção.",
+        q: "Posso usar as fotos em anúncio pago?",
+        a: "Os usos da imagem ficam definidos no orçamento. Informe onde pretende veicular para deixarmos isso claro desde o início.",
       },
       {
-        question: "É possível usar as imagens em mídia paga?",
-        answer:
-          "Sim. As licenças de uso são definidas em contrato conforme o canal de veiculação e o período de uso.",
-      },
-      {
-        question: "As imagens passam por tratamento profissional?",
-        answer:
-          "Sim. Todas as imagens recebem pós-produção publicitária de alto padrão, com retoque, calibração de cor e composição quando necessário.",
+        q: "A agência por trás do site pode criar a campanha?",
+        a: "Sim. O projeto faz parte da Isaques Estúdios, agência de publicidade. Se você precisar de peças ou anúncios, pode pedir no mesmo contato.",
       },
     ],
-  },
-  {
-    slug: "fotografo-de-joias",
-    image: jewelryImg,
-    imageAlt: "Joia fotografada em macro com brilho controlado",
-    detailImage: jewelryDetailImg,
-    detailImageAlt: "Macro de anel de diamante com cravação em destaque sobre veludo escuro",
-    name: "Fotógrafo de Joias",
-    shortName: "Joalheria",
-    number: "05",
-    h1: "Fotógrafo de joias e relógios com macro de alta precisão",
-    metaTitle: "Fotógrafo de Joias e Relógios em SP | Isaques",
-    metaDescription:
-      "Macro fotografia de joias, relógios e acessórios de luxo. Atendimento na sua empresa para peças de alto valor. Foco empilhado e fidelidade de cor.",
-    hero: "Macro fotografia com foco empilhado para máxima nitidez em metais, gemas e detalhes preciosos.",
-    intro: [
-      "Joias e relógios exigem precisão milimétrica. Trabalhamos com lentes macro especializadas, focus stacking (foco empilhado) e iluminação polarizada para revelar a perfeição da cravação, o brilho das gemas e a textura dos metais — sem perder fidelidade de cor.",
-      "Atendemos joalherias, marcas de relógios, designers autorais, leiloeiras e e-commerces de joias. As imagens são entregues prontas para catálogo digital, certificados, e-commerce, vitrine impressa e campanhas.",
-    ],
-    logistics: {
-      title: "Atendimento na sua joalheria",
-      description:
-        "Para peças de alto valor que não podem ser deslocadas, levamos nosso estúdio móvel completo até a sua joalheria, atelier ou cofre. Para peças que podem ser transportadas, recebemos no estúdio com protocolo de segurança e seguro de responsabilidade civil.",
-    },
-    retouching: {
-      title: "Tratamento com fidelidade absoluta",
-      description:
-        "Pós-produção especializada em joalheria: limpeza de poeira microscópica, recomposição de brilhos, ajuste de cor calibrado para fidelidade de metais e gemas (ouro amarelo, rosé, branco; diamantes, esmeraldas, safiras) e padronização entre as peças da coleção.",
-    },
-    returnPolicy: {
-      title: "Segurança e devolução",
-      description:
-        "Todas as peças recebidas no estúdio são registradas, fotografadas no recebimento, armazenadas em local seguro e devolvidas com protocolo formal. Trabalhamos com seguro de responsabilidade para peças de alto valor.",
-    },
-    idealFor: [
-      "Joalherias e marcas de relógios",
-      "Designers de joias autorais",
-      "Leiloeiras e galerias",
-      "E-commerces e marketplaces de luxo",
-    ],
-    usageRights:
-      "Uso liberado para canais digitais próprios e materiais impressos da marca. Licenças estendidas e exclusividade temporal sob cotação.",
-    turnaround:
-      "Entrega em 7 a 14 dias úteis após a captura. Macro com focus stacking pode levar mais tempo conforme o volume.",
-    deliverables: [
-      "Macro com foco empilhado (focus stacking)",
-      "Imagens em fundo neutro e ambientadas",
-      "Detalhes de cravação, gravação e acabamento",
-      "Versões para e-commerce e catálogo impresso",
-    ],
-    process: [
-      { title: "Preparação", description: "Limpeza, polimento e checagem das peças sob luz controlada." },
-      { title: "Captura macro", description: "Lentes macro e focus stacking para nitidez extrema." },
-      { title: "Controle de reflexos", description: "Polarização e máscaras de luz para metais e pedras." },
-      { title: "Tratamento", description: "Ajustes de cor e brilho mantendo a fidelidade ao real." },
-    ],
-    faq: [
-      {
-        question: "Vocês fotografam joias na própria empresa do cliente?",
-        answer:
-          "Sim. Para peças de alto valor que não podem ser deslocadas, levamos estúdio móvel completo até a sua joalheria ou cofre.",
-      },
-      {
-        question: "Como funciona o envio de peças para o estúdio?",
-        answer:
-          "Para peças que podem ser transportadas, combinamos o melhor método de envio (transportadora segurada, motoboy ou entrega pessoal) e formalizamos um protocolo de recebimento e devolução.",
-      },
-      {
-        question: "Trabalham com peças de alto valor?",
-        answer:
-          "Sim. Temos protocolo de segurança e seguro de responsabilidade civil para peças de alto valor agregado.",
-      },
-      {
-        question: "As imagens passam por tratamento?",
-        answer:
-          "Sim. Toda imagem passa por pós-produção especializada: limpeza de poeira microscópica, recomposição de brilhos e calibração precisa de cor para metais e gemas.",
-      },
+    relacionados: [
+      "fotografo-still",
+      "fotografia-de-embalagens-e-suplementos",
+      "fotografia-de-bolsas-e-acessorios",
     ],
   },
   {
     slug: "fotografo-still",
-    image: stillImg,
-    imageAlt: "Still de produto em estúdio com composição editorial",
-    detailImage: stillDetailImg,
-    detailImageAlt: "Still life com frasco de perfume, mármore e linho sob luz natural",
-    name: "Fotógrafo Still",
-    shortName: "Still Life",
-    number: "06",
-    h1: "Fotógrafo still para campanhas editoriais e publicidade",
-    metaTitle: "Fotógrafo Still em SP | Editorial e Publicidade",
+    nome: "Fotografia still",
+    h1: "Fotografia still de produtos em São Paulo",
+    metaTitle: "Fotografia Still de Produtos em São Paulo",
     metaDescription:
-      "Still life conceitual com direção de arte e iluminação cinematográfica. Envio de produtos aceito. Para campanhas, editoriais, embalagens e branding.",
-    hero: "Still life conceitual com direção de arte cinematográfica — para campanhas, editoriais e branding.",
-    intro: [
-      "Still life é a arte de fazer o objeto contar uma história sozinho. Trabalhamos com construção de set, materiais sensoriais (mármore, linho, vidro, água, fumaça), iluminação cinematográfica e composição editorial para gerar imagens com peso de capa de revista.",
-      "Atendemos marcas premium, agências de publicidade, revistas, produtoras e diretores de arte que precisam de imagem com identidade autoral — para campanhas integradas, editoriais de moda e beleza, packaging e branding.",
+      "Fotografia still para catálogo, site e campanha: produto parado, luz controlada e acabamento limpo. Metal, vidro e tecido. Peça orçamento em São Paulo.",
+    resumo: "Produto parado, luz controlada e atenção a cada reflexo.",
+    imagem: "still",
+    cor: "marinho",
+    texto: [
+      "Still é a fotografia de objetos parados. Parece simples, mas é onde a luz mais aparece: cada material devolve a luz de um jeito, e o trabalho é controlar o que o objeto reflete.",
+      "A garrafa de inox é um bom exemplo. Metal funciona como espelho. Em vez de iluminar a garrafa, iluminamos o que ela reflete, criando a faixa clara que desenha a curva do corpo e separa a peça do fundo branco.",
     ],
-    logistics: {
-      title: "Recebemos os produtos no estúdio",
-      description:
-        "Os produtos podem ser enviados por Correios, transportadora, motoboy ou entregues pessoalmente. Nosso estúdio em São Paulo recebe, armazena com segurança e devolve os itens após a sessão.",
-    },
-    retouching: {
-      title: "Pós-produção editorial",
-      description:
-        "Tratamento de alto padrão: composição digital, retoque de pele e materiais, limpeza completa, ajuste de cor cinematográfico e versionamento para múltiplos formatos (capa, página dupla, mídia digital, OOH).",
-    },
-    returnPolicy: {
-      title: "Reenvio dos produtos",
-      description:
-        "Após a produção, reembalamos cuidadosamente os produtos e reenviamos via transportadora ou Correios para o endereço indicado por você.",
-    },
-    idealFor: [
-      "Marcas premium de beleza, moda e lifestyle",
-      "Agências de publicidade e produtoras",
-      "Revistas e veículos editoriais",
-      "Diretores de arte independentes",
+    usos: [
+      "Catálogos e fichas de produto",
+      "Site institucional e loja virtual",
+      "Imprensa e apresentações",
+      "Campanhas com foco no objeto",
     ],
-    usageRights:
-      "Licenciamento por canal e período definido em contrato. Trabalhamos com pacotes integrados de campanha (KV + social + OOH).",
-    turnaround:
-      "Entrega em 10 a 25 dias úteis após a captura, dependendo do volume de pós-produção. Provas enviadas para aprovação antes da entrega final.",
-    deliverables: [
-      "Composições conceituais com set design",
-      "Iluminação cinematográfica",
-      "Imagens em alta resolução para impressão",
-      "Versões adaptadas para mídia digital",
+    cuidados: [
+      {
+        t: "Metal e vidro",
+        d: "Controlamos os reflexos para mostrar o volume, sem manchas nem a sombra da câmera.",
+      },
+      {
+        t: "Peças abertas",
+        d: "Tampa, interior e acessórios entram na composição quando ajudam a entender o uso.",
+      },
+      {
+        t: "Foco onde importa",
+        d: "Ajustamos a nitidez para o detalhe que vende: textura, encaixe ou acabamento.",
+      },
+      { t: "Fundo coerente", d: "Branco, cor ou superfície, conforme o uso da imagem." },
     ],
-    process: [
-      { title: "Conceito", description: "Desenvolvimento de moodboard e direção visual." },
-      { title: "Set design", description: "Construção de cenário com materiais, cores e texturas." },
-      { title: "Captura", description: "Iluminação controlada para máxima carga narrativa." },
-      { title: "Pós-produção", description: "Composição e refinamento final em alta resolução." },
-    ],
+    modalidade: "envie-seu-produto",
+    porque:
+      "Objetos pequenos e médios podem ser enviados. Em peças frágeis ou de muito valor, combinamos o atendimento no seu local.",
     faq: [
       {
-        question: "Vocês criam o conceito ou seguem um briefing?",
-        answer: "Ambos. Podemos criar do zero ou interpretar o briefing da agência ou marca.",
+        q: "O que é fotografia still?",
+        a: "É a fotografia de objetos inanimados, com composição e luz controladas. É usada em catálogos, lojas virtuais e publicidade.",
       },
       {
-        question: "Posso enviar os produtos por correio?",
-        answer:
-          "Sim. Aceitamos envio por Correios, transportadora e motoboy. Confirmamos o recebimento e reenviamos após a sessão.",
+        q: "Still é só fundo branco?",
+        a: "Não. O fundo pode ser branco, colorido ou uma superfície com textura. O que define o still é o objeto parado e a luz planejada.",
       },
       {
-        question: "Trabalham com agências de publicidade?",
-        answer:
-          "Sim. Temos experiência com grandes agências em todo o ciclo de produção: do moodboard à entrega final.",
-      },
-      {
-        question: "As imagens passam por tratamento?",
-        answer:
-          "Sim. Todo material passa por pós-produção editorial de alto padrão, com retoque, composição digital e ajuste de cor cinematográfico.",
+        q: "Vocês fotografam produtos que refletem muito?",
+        a: "Sim. Metal, vidro e plástico brilhante pedem mais tempo de preparação, e isso entra no orçamento.",
       },
     ],
+    relacionados: [
+      "fotografo-de-produtos",
+      "fotografo-de-joias",
+      "fotografo-de-produtos-para-site",
+    ],
+  },
+  {
+    slug: "fotografo-de-comida",
+    nome: "Comida e cardápio",
+    h1: "Fotógrafo de comida para restaurantes e marcas",
+    metaTitle: "Fotógrafo de Comida e Cardápio em São Paulo",
+    metaDescription:
+      "Fotos de comida para cardápio, delivery e redes sociais. Atendimento no seu restaurante em toda a cidade de São Paulo, com o prato recém-preparado.",
+    resumo: "O prato como ele sai da cozinha, fotografado no seu restaurante.",
+    imagem: "comida",
+    cor: "areia",
+    texto: [
+      "Comida tem hora. O queijo firma, a folha murcha, o gelo derrete. Por isso o melhor lugar para fotografar um cardápio quase sempre é o próprio restaurante, com o prato saindo da cozinha direto para a câmera.",
+      "Antes da sessão montamos com você a ordem dos pratos, começando pelos que aguentam mais tempo. Assim a cozinha não para e cada item é fotografado no ponto certo.",
+    ],
+    usos: [
+      "Cardápio impresso e digital",
+      "Aplicativos de entrega",
+      "Perfil no Google e redes sociais",
+      "Embalagem de alimentos",
+    ],
+    cuidados: [
+      {
+        t: "Sequência planejada",
+        d: "Organizamos a ordem dos pratos com a cozinha para reduzir espera e desperdício.",
+      },
+      {
+        t: "Porção verdadeira",
+        d: "A foto deve mostrar o que o cliente recebe. Isso evita reclamação e avaliação ruim.",
+      },
+      {
+        t: "Padrão de cardápio",
+        d: "Mesmo ângulo e mesma luz por categoria, para o menu ficar organizado.",
+      },
+      {
+        t: "Corte para aplicativo",
+        d: "Deixamos folga em volta do prato para os diferentes cortes de tela.",
+      },
+    ],
+    modalidade: "no-seu-local",
+    porque:
+      "O prato precisa estar fresco. Vamos até a sua cozinha e montamos a luz em uma mesa do salão ou em outro espaço livre.",
+    faq: [
+      {
+        q: "Preciso fechar o restaurante?",
+        a: "Não necessariamente. Horários antes da abertura ou entre os turnos costumam funcionar bem.",
+      },
+      {
+        q: "Quem prepara os pratos?",
+        a: "A equipe da sua cozinha. Nós orientamos a montagem para a câmera e cuidamos de luz e composição.",
+      },
+      {
+        q: "As fotos servem para aplicativos de entrega?",
+        a: "Sim. Informe quais aplicativos você usa, para planejarmos o enquadramento de acordo.",
+      },
+      {
+        q: "Fotografam bebidas?",
+        a: "Sim. Copos e garrafas refletem bastante, então reserve um tempo próprio para elas na agenda.",
+      },
+    ],
+    relacionados: [
+      "fotografia-de-embalagens-e-suplementos",
+      "fotografo-de-produtos",
+      "fotografo-still",
+    ],
+  },
+  {
+    slug: "fotografo-de-joias",
+    nome: "Joias e relógios",
+    h1: "Fotógrafo de joias e relógios em São Paulo",
+    metaTitle: "Fotógrafo de Joias e Relógios em São Paulo",
+    metaDescription:
+      "Fotografia de joias, semijoias e relógios com reflexo controlado e detalhe de perto. Atendimento no seu ateliê ou loja em São Paulo. Peça orçamento.",
+    resumo: "Brilho sem estourar e detalhe de perto, no seu ateliê ou loja.",
+    imagem: "joias",
+    cor: "marinho",
+    texto: [
+      "Joia é pequena, brilhante e mostra qualquer poeira. De perto, uma marca de dedo vira o assunto da foto. O trabalho pede limpeza cuidadosa, luz difusa e paciência para posicionar cada peça.",
+      "Também pede cuidado com a segurança. Para peças de valor, o mais indicado é fotografar onde elas já estão guardadas, com alguém da sua equipe acompanhando tudo.",
+    ],
+    usos: [
+      "Loja virtual de joias e semijoias",
+      "Catálogo de coleção",
+      "Redes sociais",
+      "Apresentação para revendedores",
+    ],
+    cuidados: [
+      {
+        t: "Reflexo controlado",
+        d: "Luz difusa para o metal mostrar a forma, e não o ambiente em volta.",
+      },
+      { t: "Pedra com vida", d: "Um ponto de luz separado traz o brilho sem apagar a cor." },
+      {
+        t: "Limpeza na hora",
+        d: "Cada peça é limpa antes do clique, o que reduz a edição depois.",
+      },
+      { t: "Cor do metal", d: "Ouro amarelo, rosé e prata precisam continuar diferentes na tela." },
+    ],
+    modalidade: "no-seu-local",
+    porque:
+      "A peça não precisa sair da loja. Montamos uma estrutura compacta em uma sala sua, com acompanhamento da sua equipe.",
+    faq: [
+      {
+        q: "Preciso enviar as joias?",
+        a: "Não. Para peças de valor recomendamos que a sessão aconteça no seu espaço, com alguém da sua equipe presente.",
+      },
+      {
+        q: "Fotografam semijoias em quantidade?",
+        a: "Sim. Para volume, definimos uma posição padrão por tipo de peça, o que dá ritmo à sessão e unidade ao catálogo.",
+      },
+      {
+        q: "Do que vocês precisam no local?",
+        a: "De uma mesa firme, um ponto de energia e, se possível, uma sala em que dê para controlar a luz.",
+      },
+    ],
+    relacionados: [
+      "fotografo-still",
+      "fotografia-de-bolsas-e-acessorios",
+      "fotografo-de-produtos-para-site",
+    ],
+  },
+  {
+    slug: "fotografo-de-motos",
+    nome: "Motos",
+    h1: "Fotógrafo de motos em São Paulo",
+    metaTitle: "Fotógrafo de Motos em São Paulo para Lojas e Marcas",
+    metaDescription:
+      "Fotos de motos para revendas, marcas e customizadores. Vamos até a sua loja ou oficina em toda a cidade de São Paulo. Veja como funciona e peça orçamento.",
+    resumo: "Vamos até a sua loja ou oficina fotografar a moto onde ela está.",
+    imagem: "motos",
+    cor: "bordo",
+    texto: [
+      "Moto reúne quase todos os desafios da fotografia de produto em um objeto só: tanque que reflete como espelho, metal escovado, borracha preta e peças pequenas. E ela não cabe em uma caixa de correio.",
+      "Por isso o atendimento é no local. Avaliamos o espaço com você, por fotos, antes da visita. Com isso já chegamos sabendo onde posicionar a moto e que luz levar.",
+    ],
+    usos: [
+      "Anúncios de revenda",
+      "Portfólio de customização",
+      "Catálogo de peças e acessórios",
+      "Redes sociais da loja",
+    ],
+    cuidados: [
+      {
+        t: "Reflexo no tanque",
+        d: "Posicionamos a luz para desenhar as curvas, sem mostrar a loja inteira refletida.",
+      },
+      {
+        t: "Sequência de ângulos",
+        d: "Laterais, frente, traseira, painel e motor na mesma ordem para todas as motos.",
+      },
+      {
+        t: "Detalhes que contam",
+        d: "Estado dos pneus, acabamento e peças especiais ajudam a vender sem visita.",
+      },
+      {
+        t: "Fundo organizado",
+        d: "Orientamos a preparação do espaço para a moto ser o assunto da foto.",
+      },
+    ],
+    modalidade: "no-seu-local",
+    porque:
+      "É a forma mais prática: a moto não precisa de transporte e a loja continua funcionando.",
+    faq: [
+      {
+        q: "Que espaço é necessário?",
+        a: "O suficiente para circular em volta da moto com a câmera e a luz. Envie fotos do local e avaliamos antes de marcar.",
+      },
+      {
+        q: "A moto precisa estar limpa?",
+        a: "Sim. Lavagem e polimento antes da sessão fazem grande diferença, porque a luz evidencia sujeira e riscos.",
+      },
+      {
+        q: "Fotografam peças e acessórios também?",
+        a: "Sim. Capacetes, escapamentos e acessórios podem ser feitos na mesma visita ou enviados para nós.",
+      },
+      {
+        q: "Dá para fazer em estúdio?",
+        a: "Dá, desde que o estúdio alugado tenha acesso para a moto. Pesquisamos a opção e incluímos a locação no orçamento.",
+      },
+    ],
+    relacionados: ["fotografo-de-produtos", "fotografo-still", "fotografo-de-produtos-para-site"],
   },
 ];
 
-export function getService(slug: string): Service | undefined {
-  return services.find((s) => s.slug === slug);
-}
+export const getService = (slug: string) => services.find((s) => s.slug === slug);

@@ -1,7 +1,10 @@
-# Project conventions
+# Convenções do projeto
 
-- Import attached components through the library barrel and compile its canonical stylesheet after Tailwind in the application CSS entry; this makes semantic utilities available without redefining vendor tokens.
-- Keep photography content, semantic heading levels, existing routes and optimized media intact when changing presentation; SEO and product information must survive visual updates.
-- Compose Photoestudio Figure through the app's StudioFigure adapter to preserve image loading and dimension hints without modifying managed library files.
-- Match the shared navigation and page measure to the attached Container primitive so every page stays aligned without inventing sizing values.
-- Keep editorial composition in scoped application CSS and compose shared cover and semantic heading adapters with existing optimized product imagery, so presentation stays consistent without modifying managed library code.
+- Os dados do negócio (nome, domínio, telefone, CNPJ) ficam só em `src/data/site.ts`. Títulos, canonical, sitemap, robots e llms.txt usam esse arquivo.
+- Textos de serviços, regiões, formas de atendimento e guias ficam em `src/data/*`. As rotas só montam a página.
+- Toda rota usa `seo()` no `head()`: título, descrição e canonical absoluto próprios. Página nova entra em `src/data/paginas.ts`.
+- Fotos dos trabalhos reais ficam em `src/data/fotos.ts`, usam `<Foto>` e aparecem só no portfólio (página `/portfolio` e bloco identificado na inicial). As demais seções usam imagens ilustrativas de `src/data/ilustracoes.ts`, com `<Imagem>`, autor e fonte; nunca apresente uma delas como trabalho nosso. Os dois componentes cuidam do seguinte: que gera `srcset`, dimensões e carregamento no HTML do servidor.
+- Abertura da inicial: `abertura.tsx` move um filme curto com a rolagem. Os arquivos ficam em `src/assets/filme`, e a página precisa continuar completa sem ele.
+- Páginas de região precisam de conteúdo próprio. Não duplicar texto trocando o nome do bairro.
+- Não publicar endereço, prazos, preços, avaliações ou números que o responsável não tenha confirmado.
+- Estilos e cores em `src/styles.css`. Não modificar `src/design-system` nem `lovable.toml`.

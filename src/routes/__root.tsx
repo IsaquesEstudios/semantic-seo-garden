@@ -1,69 +1,46 @@
-import { Button, Heading, Label } from "@/design-system/photoestudio-2b65f8";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { STUDIO } from "@/data/studio";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-gutter">
-      <div className="text-center">
-        <Label tone="muted">Erro 404</Label>
-        <Heading as="h1" size="h1" className="mt-gutter">Página não encontrada</Heading>
-        <p className="mt-gutter text-small text-muted-foreground">
-          A página que você procura não existe ou foi movida.
-        </p>
-        <div className="mt-gutter">
-          <Button asChild variant="outline" size="sm"><Link
-            to="/"
-          >
-            Voltar para a página inicial
-          </Link></Button>
-        </div>
-      </div>
-    </div>
-  );
-}
+import serifa from "../assets/fontes/wittgenstein-latin-wght-normal.woff2?url";
+import sans from "../assets/fontes/instrument-sans-latin-wght-normal.woff2?url";
+import { Cabecalho, Rodape } from "@/components/site/moldura";
+import { NaoEncontrado } from "@/components/site/blocos";
+import { SITE, businessLd } from "@/data/site";
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-gutter">
-      <div className="text-center">
-        <Heading as="h1" size="h1">Esta página não carregou</Heading>
-        <p className="mt-gutter text-small text-muted-foreground">
-          Algo deu errado. Tente novamente ou volte para a página inicial.
-        </p>
-        <div className="mt-gutter flex flex-wrap justify-center gap-gutter">
-          <Button variant="outline"
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-          >
-            Tentar novamente
-          </Button>
-          <Button asChild variant="outline" size="sm"><a
-            href="/"
-          >
-            Página inicial
-          </a></Button>
-        </div>
+    <main id="conteudo" className="medida secao">
+      <h1>Esta página não carregou</h1>
+      <p style={{ margin: "1.25rem 0 2rem" }}>
+        Tente de novo. Se continuar, fale conosco pelo WhatsApp {SITE.phone}.
+      </p>
+      <div className="botoes">
+        <button
+          type="button"
+          className="botao"
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+        >
+          Tentar de novo
+        </button>
+        <a href="/" className="botao linha">
+          Ir para o início
+        </a>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -72,56 +49,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${STUDIO.name} | Fotografia profissional de produtos em ${STUDIO.address.city}` },
-      {
-        name: "description",
-        content:
-          "Estúdio de fotografia profissional de produtos especializado em motos, gastronomia, joias, still e e-commerce em São Paulo.",
-      },
-      { name: "author", content: STUDIO.name },
-      { property: "og:site_name", content: STUDIO.name },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#1d0a10" },
+      { title: SITE.name },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:locale", content: "pt_BR" },
       { name: "google-site-verification", content: "rjzvayqFIvqhHCOuPV4QCBLX2kZfj_e-pFcu7jyyDEA" },
     ],
     links: [
+      { rel: "preload", href: serifa, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: sans, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap",
-      },
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: STUDIO.name,
-          description: `Estúdio de fotografia profissional de produtos em ${STUDIO.address.city}.`,
-          email: STUDIO.email,
-          telephone: STUDIO.phone,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: STUDIO.address.street,
-            addressLocality: STUDIO.address.city,
-            addressRegion: STUDIO.address.state,
-            postalCode: STUDIO.address.zip,
-            addressCountry: STUDIO.address.country,
-          },
-        }),
-      },
-    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(businessLd) }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: () => <NaoEncontrado />,
   errorComponent: ErrorComponent,
 });
 
-function RootShell({ children }: { children: React.ReactNode }) {
+function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
@@ -137,12 +87,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
+      <Cabecalho />
       <Outlet />
-      <SiteFooter />
+      <Rodape />
     </QueryClientProvider>
   );
 }
