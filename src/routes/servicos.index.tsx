@@ -52,7 +52,7 @@ function Pagina() {
               fotografia para e-commerce
             </Ir>
             . Se a imagem vai para anúncio ou lançamento, veja a{" "}
-            <Ir href="/servicos/fotografo-de-produtos" className="seta">
+            <Ir href="/servicos/fotografia-publicitaria-de-produtos" className="seta">
               fotografia publicitária
             </Ir>
             .

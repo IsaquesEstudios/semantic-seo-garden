@@ -215,7 +215,7 @@ export const services: Service[] = [
         a: "Sim. Podemos compor com ingredientes, superfícies e cores da marca. Envie referências junto com o pedido.",
       },
     ],
-    relacionados: ["fotografo-de-produtos-para-site", "fotografo-de-produtos", "fotografo-still"],
+    relacionados: ["fotografo-de-produtos-para-site", "fotografia-publicitaria-de-produtos", "fotografo-still"],
   },
   {
     slug: "fotografia-de-texteis-e-aviamentos",
@@ -273,7 +273,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "fotografo-de-produtos",
+    slug: "fotografia-publicitaria-de-produtos",
     nome: "Fotografia publicitária",
     h1: "Fotografia publicitária de produtos",
     metaTitle: "Fotografia Publicitária de Produtos em São Paulo",
@@ -390,7 +390,7 @@ export const services: Service[] = [
       },
     ],
     relacionados: [
-      "fotografo-de-produtos",
+      "fotografia-publicitaria-de-produtos",
       "fotografo-de-joias",
       "fotografo-de-produtos-para-site",
     ],
@@ -456,7 +456,7 @@ export const services: Service[] = [
     ],
     relacionados: [
       "fotografia-de-embalagens-e-suplementos",
-      "fotografo-de-produtos",
+      "fotografia-publicitaria-de-produtos",
       "fotografo-still",
     ],
   },
@@ -574,7 +574,7 @@ export const services: Service[] = [
         a: "Dá, desde que o estúdio alugado tenha acesso para a moto. Pesquisamos a opção e incluímos a locação no orçamento.",
       },
     ],
-    relacionados: ["fotografo-de-produtos", "fotografo-still", "fotografo-de-produtos-para-site"],
+    relacionados: ["fotografia-publicitaria-de-produtos", "fotografo-still", "fotografo-de-produtos-para-site"],
   },
 ];
 

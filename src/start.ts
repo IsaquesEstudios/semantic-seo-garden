@@ -5,13 +5,19 @@ import { renderErrorPage } from "./lib/error-page";
 
 const WWW_HOST = `www.${new URL(SITE.url).host}`;
 
-/** Um só endereço para o Google: www leva ao domínio principal. */
-const wwwMiddleware = createMiddleware().server(({ next, request }) => {
+/** Endereços que mudaram: o antigo leva ao novo. */
+const MOVIDOS: Record<string, string> = {
+  "/servicos/fotografo-de-produtos": "/servicos/fotografia-publicitaria-de-produtos",
+};
+
+/** Um só endereço para o Google: www e endereços antigos levam ao endereço atual. */
+const enderecoMiddleware = createMiddleware().server(({ next, request }) => {
   const { host, pathname, search } = new URL(request.url);
-  if (host !== WWW_HOST) return next();
+  const novo = MOVIDOS[pathname.replace(/\/$/, "")];
+  if (host !== WWW_HOST && !novo) return next();
   return new Response(null, {
     status: 301,
-    headers: { Location: `${SITE.url}${pathname}${search}` },
+    headers: { Location: `${SITE.url}${novo ?? pathname}${search}` },
   });
 });
 
@@ -31,5 +37,5 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [wwwMiddleware, errorMiddleware],
+  requestMiddleware: [enderecoMiddleware, errorMiddleware],
 }));

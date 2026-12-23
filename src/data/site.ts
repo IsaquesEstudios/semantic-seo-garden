@@ -37,6 +37,7 @@ export const businessLd: Ld = {
     "Fotografia de produtos em São Paulo para e-commerce, marketplaces, catálogos e campanhas, com envio do produto, atendimento no local do cliente ou sessão em estúdio alugado.",
   url: abs("/"),
   image: abs("/og.jpg"),
+  logo: abs("/apple-touch-icon.png"),
   telephone: SITE.phoneE164,
   email: SITE.email,
   areaServed: { "@type": "City", name: "São Paulo" },

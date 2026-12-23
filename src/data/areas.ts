@@ -497,7 +497,7 @@ const dados: Dados[] = [
         titulo: "Combinações frequentes para marcas autorais",
         itens: [
           {
-            slug: "fotografo-de-produtos",
+            slug: "fotografia-publicitaria-de-produtos",
             motivo: "A campanha de lançamento, com cenário criado para a sua paleta.",
           },
           {
