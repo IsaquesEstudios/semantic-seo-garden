@@ -706,6 +706,69 @@
     height: 2px;
     background: var(--vermelho);
   }
+  .prosa ol {
+    display: grid;
+    gap: 0.6rem;
+    list-style: none;
+    counter-reset: passo;
+  }
+  .prosa ol li {
+    counter-increment: passo;
+    padding-left: 2.2rem;
+  }
+  .prosa ol li::before {
+    content: counter(passo) ".";
+    top: 0;
+    width: auto;
+    height: auto;
+    background: none;
+    color: var(--vermelho);
+    font-weight: 600;
+  }
+  .prosa :is(p, li, td) > a:not([class]) {
+    color: var(--vermelho);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .guia-capa {
+    padding-bottom: 0;
+    margin-bottom: 2rem;
+  }
+  .guia-capa + .secao {
+    padding-top: 0;
+  }
+  .guia-capa img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--raio);
+  }
+  .tabela-guia {
+    overflow-x: auto;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    background: var(--branco);
+  }
+  .tabela-guia table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  .tabela-guia :is(th, td) {
+    padding: 0.8rem 1rem;
+    min-width: 9rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .tabela-guia th {
+    background: var(--creme-2);
+    font-weight: 600;
+  }
+  .tabela-guia td {
+    border-top: 1px solid var(--linha);
+  }
+  .tabela-guia :is(th, td) + :is(th, td) {
+    border-left: 1px solid var(--linha);
+  }
   .resposta {
     padding: 1.4rem 1.6rem;
     background: var(--creme-2);

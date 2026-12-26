@@ -90,6 +90,8 @@ export function seo(p: {
   description: string;
   path: string;
   type?: "website" | "article";
+  /** Capa própria da página, em 1344 x 756. */
+  imagem?: string;
   ld?: Ld[];
 }) {
   return {
@@ -100,11 +102,11 @@ export function seo(p: {
       { property: "og:description", content: p.description },
       { property: "og:url", content: abs(p.path) },
       { property: "og:type", content: p.type ?? "website" },
-      { property: "og:image", content: abs("/og.jpg") },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
+      { property: "og:image", content: abs(p.imagem ?? "/og.jpg") },
+      { property: "og:image:width", content: p.imagem ? "1344" : "1200" },
+      { property: "og:image:height", content: p.imagem ? "756" : "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: abs("/og.jpg") },
+      { name: "twitter:image", content: abs(p.imagem ?? "/og.jpg") },
     ],
     links: [{ rel: "canonical", href: abs(p.path) }],
     scripts: (p.ld ?? []).map((ld) => ({

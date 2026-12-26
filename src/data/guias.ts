@@ -3,12 +3,17 @@ import type { IlustraId } from "./ilustracoes";
 export interface Guia {
   slug: string;
   titulo: string;
-  imagem: IlustraId;
+  /** Imagem ilustrativa da abertura. Nos guias com capa própria, fica de fora. */
+  imagem?: IlustraId;
+  /** Capa própria: arquivo em public/guias, 1344 x 756. */
+  capa?: { src: string; alt: string };
   metaTitle: string;
   metaDescription: string;
   resposta: string;
   data: string;
-  secoes: { t: string; p?: string[]; lista?: string[] }[];
+  atualizado?: string;
+  /** Nos textos, [texto](endereço) vira link. A primeira linha da tabela é o cabeçalho. */
+  secoes: { t: string; p?: string[]; lista?: string[]; passos?: string[]; tabela?: string[][] }[];
   fonte?: { nome: string; url: string };
   link: { texto: string; href: string };
 }
