@@ -143,6 +143,9 @@ export const guias: Guia[] = [
     secoes: [
       {
         t: "Quando usar fundo branco",
+        p: [
+          "Cada marketplace tem suas regras para a capa do anúncio. No Mercado Livre, consulte as [orientações de fotos da Central de Vendedores](https://vendedores.mercadolivre.com.br/nota/fotos-de-qualidade-o-segredo-para-se-destacar-e-vender-mais).",
+        ],
         lista: [
           "Capa de anúncio em marketplace",
           "Página de categoria da loja virtual",
@@ -161,8 +164,14 @@ export const guias: Guia[] = [
       },
       {
         t: "O que muda no custo",
-        p: [
-          "O fundo branco segue um padrão que se repete, então rende mais fotos por sessão. A foto ambientada exige cenário, objetos e testes de composição. Cada imagem leva mais tempo.",
+        tabela: [
+          ["O que muda", "Fundo branco", "Foto ambientada"],
+          [
+            "Preparação",
+            "Segue um padrão que se repete",
+            "Exige cenário, objetos e testes de composição",
+          ],
+          ["Ritmo da sessão", "Rende mais fotos por sessão", "Cada imagem leva mais tempo"],
         ],
       },
       {
