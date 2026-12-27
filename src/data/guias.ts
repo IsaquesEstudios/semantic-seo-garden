@@ -99,6 +99,9 @@ export const guias: Guia[] = [
       },
       {
         t: "2. Proteja cada peça",
+        p: [
+          "Se o envio for pelos Correios, consulte também o [guia técnico de embalagens dos Correios](https://www.correios.com.br/enviar/encomendas/arquivo/nacional/guia-tecnico-embalagens-rpc_v1-1.pdf), em PDF.",
+        ],
         lista: [
           "Bolsas: enchimento de papel por dentro e alça sem dobra",
           "Frascos: tampa vedada e embalagem em pé",
