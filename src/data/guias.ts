@@ -20,6 +20,126 @@ export interface Guia {
 
 export const guias: Guia[] = [
   {
+    slug: "briefing-para-fotografia-de-produtos",
+    titulo: "Briefing para fotografia de produtos: modelo pronto para preencher",
+    capa: {
+      src: "/guias/briefing-para-fotografia-de-produtos.jpg",
+      alt: "Imagem ilustrativa: prancheta com quadros desenhados a lápis sobre uma mesa clara, ao lado de um frasco âmbar, uma bolsa bege e amostras de cor.",
+    },
+    metaTitle: "Briefing para Fotografia de Produtos: Modelo Pronto",
+    metaDescription:
+      "Copie o modelo de briefing para fotografia de produtos, veja um exemplo preenchido e aprenda a montar a lista de fotos antes de pedir o orçamento.",
+    resposta:
+      "O briefing para fotografia de produtos é um resumo do que será fotografado e de como as fotos serão usadas. Ele precisa informar os produtos, a quantidade de fotos de cada um, o fundo, os canais de venda, a data e quem aprova. Copie o modelo abaixo e troque o que está entre colchetes.",
+    data: "2026-12-29",
+    secoes: [
+      {
+        t: "Modelo de briefing para copiar",
+        p: [
+          "Cole em uma mensagem ou documento. Se não souber responder a um item, escreva “não sei”. Isso também ajuda, porque mostra o que falta decidir.",
+        ],
+        lista: [
+          "Empresa e contato: [nome, telefone e e-mail]",
+          "O que vendemos: [produto e para quem]",
+          "Produtos da sessão: [quantidade de itens, cores e tamanhos]",
+          "Material: [tecido, vidro, metal, plástico brilhante, comida]",
+          "Fotos por produto: [quantidade e ângulos]",
+          "Fundo: [branco, ambientado ou os dois]",
+          "Onde as fotos vão aparecer: [loja virtual, marketplace, catálogo, redes sociais, anúncio]",
+          "Medidas e formato: [o que cada canal pede]",
+          "Referências: [links ou imagens, com o que você gosta em cada uma]",
+          "O que evitar: [cores, objetos ou estilos que não combinam com a marca]",
+          "Detalhes que precisam aparecer: [fecho, textura, rótulo, interior]",
+          "Local da sessão: [envio dos produtos, no nosso endereço ou em estúdio alugado]",
+          "Data em que precisamos das fotos: [dia e motivo, como um lançamento]",
+          "Quem aprova: [uma pessoa, com nome e contato]",
+          "Uso das imagens: [canais, período e região]",
+        ],
+      },
+      {
+        t: "Exemplo preenchido",
+        p: [
+          "Este exemplo é inventado, só para mostrar o nível de detalhe. É uma marca de cosméticos com 12 frascos para fotografar.",
+        ],
+        tabela: [
+          ["Item", "Resposta vaga", "Resposta que ajuda"],
+          ["Produtos", "Nossa linha de cosméticos", "12 frascos de vidro âmbar, todos com 60 ml"],
+          [
+            "Fotos",
+            "Algumas de cada",
+            "3 por frasco: frente, verso com rótulo legível e detalhe do conta-gotas",
+          ],
+          [
+            "Fundo",
+            "Algo bonito",
+            "Branco nas 36 fotos e mais 2 fotos da linha em um banheiro claro",
+          ],
+          ["Uso", "Internet", "Loja virtual, Mercado Livre e Instagram"],
+          ["Evitar", "Nada muito carregado", "Flores, dourado e fundo escuro"],
+          ["Aprovação", "A equipe", "Uma pessoa do marketing, por mensagem"],
+        ],
+      },
+      {
+        t: "Como montar a lista de fotos",
+        p: [
+          "A lista de fotos é a parte do briefing que mais evita retrabalho. Cada linha é uma imagem que você vai receber. Faça em uma planilha, com o código do produto na primeira coluna.",
+        ],
+        tabela: [
+          ["Código", "Foto", "O que precisa aparecer", "Onde será usada"],
+          ["FR-01", "Frente", "Frasco inteiro, rótulo reto", "Capa do anúncio"],
+          ["FR-01", "Verso", "Modo de uso legível", "Página do produto"],
+          ["FR-01", "Detalhe", "Ponta do conta-gotas", "Página do produto"],
+          ["Linha", "Ambientada", "Os 12 frascos juntos", "Instagram e banner"],
+        ],
+      },
+      {
+        t: "Faça a conta antes de pedir o orçamento",
+        p: [
+          "Multiplique os produtos pelas fotos de cada um e some as imagens extras. No exemplo, são 12 frascos vezes 3 fotos, mais 2 ambientadas: 38 imagens.",
+          "Conte cada cor como um item, se todas precisarem de foto própria. Uma camiseta em 5 cores, com 2 fotos por cor, já são 10 imagens. Quantidade, material e fundo estão entre os [fatores que mudam o preço das fotos](/precos).",
+        ],
+      },
+      {
+        t: "Confira as medidas de cada canal",
+        p: [
+          "Diga o nome do canal, e não só “para a internet”. Cada um tem suas regras. O Mercado Livre, por exemplo, recomenda imagens de 1200 x 1200 pixels na [documentação sobre imagens](https://developers.mercadolivre.com.br/pt-br/trabalhar-com-imagens).",
+          "Se a mesma foto vai para um banner largo e para um anúncio quadrado, avise antes. O fotógrafo precisa deixar espaço em volta do produto para os dois cortes.",
+        ],
+      },
+      {
+        t: "Combine o uso das imagens por escrito",
+        p: [
+          "Comprar as fotos e ter todos os direitos sobre elas não é a mesma coisa. A [Lei de Direitos Autorais](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm) diz, no artigo 50, que a cessão desses direitos é feita sempre por escrito. O documento deve indicar o objeto e as condições de tempo, lugar e preço.",
+          "No briefing, basta contar onde e por quanto tempo você pretende usar as imagens. O que ficar combinado entra depois na proposta ou no contrato.",
+        ],
+      },
+      {
+        t: "Da lista ao pedido de orçamento",
+        passos: [
+          "Separe os produtos e tire uma foto de celular de cada um.",
+          "Preencha o modelo e a lista de fotos.",
+          "Marque o que é obrigatório e o que pode ficar para outra sessão.",
+          "Peça para quem vai aprovar ler tudo antes do envio.",
+          "Mande o briefing, a lista e as fotos de celular na mesma mensagem.",
+          "Com o trabalho combinado, veja [como embalar e enviar os produtos](/guias/como-enviar-produtos-para-fotografar), se a sessão for à distância.",
+        ],
+      },
+      {
+        t: "O que costuma dar errado",
+        lista: [
+          "Mandar referências sem explicar o que agradou: a luz, o fundo ou o ângulo",
+          "Ter várias pessoas aprovando, cada uma com um pedido diferente",
+          "Lembrar de um ângulo só depois que o produto já foi devolvido",
+          "Deixar o fundo em aberto. Na dúvida, compare [fundo branco e foto ambientada](/guias/fundo-branco-ou-foto-ambientada)",
+        ],
+      },
+    ],
+    link: {
+      texto: "Conheça a fotografia para e-commerce",
+      href: "/servicos/fotografo-de-produtos-para-site",
+    },
+  },
+  {
     slug: "tamanho-de-foto-para-mercado-livre",
     imagem: "canecas",
     titulo: "Tamanho de foto para o Mercado Livre: medidas e cuidados",
