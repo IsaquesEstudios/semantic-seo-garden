@@ -730,6 +730,33 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+  .prosa > :is(figure, table) {
+    min-width: 0;
+    margin: 0.6rem 0;
+  }
+  .prosa figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--raio);
+  }
+  .prosa > table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+  .prosa > table :is(th, td) {
+    padding: 0.8rem 1rem;
+    min-width: 9rem;
+    border: 1px solid var(--linha);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prosa > table th {
+    background: var(--creme-2);
+    font-weight: 600;
+  }
   .guia-capa {
     padding-bottom: 0;
     margin-bottom: 2rem;

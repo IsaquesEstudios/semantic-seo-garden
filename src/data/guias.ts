@@ -16,9 +16,40 @@ export interface Guia {
   secoes: { t: string; p?: string[]; lista?: string[]; passos?: string[]; tabela?: string[][] }[];
   fonte?: { nome: string; url: string };
   link: { texto: string; href: string };
+  /** Guias que chegam prontos do painel de postagens, já em HTML conferido. Substituem resposta e secoes. */
+  pronto?: { abertura: string; secoes: { id: string; titulo: string; html: string }[] };
 }
 
+/** Um arquivo em src/data/postagens. O painel grava, e o guia entra sozinho na lista e no mapa do site. */
+interface Postagem {
+  slug: string;
+  titulo: string;
+  descricao: string;
+  data: string;
+  capa: { src: string; alt: string };
+  abertura: string;
+  secoes: { id: string; titulo: string; html: string }[];
+}
+
+const postagens: Guia[] = Object.values(
+  import.meta.glob<Postagem>("./postagens/*.json", { eager: true, import: "default" }),
+)
+  .sort((a, b) => b.data.localeCompare(a.data) || a.slug.localeCompare(b.slug))
+  .map((p) => ({
+    slug: p.slug,
+    titulo: p.titulo,
+    capa: p.capa,
+    metaTitle: p.titulo,
+    metaDescription: p.descricao,
+    resposta: p.descricao,
+    data: p.data,
+    secoes: [],
+    link: { texto: "Compare os tipos de fotografia", href: "/servicos" },
+    pronto: { abertura: p.abertura, secoes: p.secoes },
+  }));
+
 export const guias: Guia[] = [
+  ...postagens,
   {
     slug: "briefing-para-fotografia-de-produtos",
     titulo: "Briefing para fotografia de produtos: modelo pronto para preencher",

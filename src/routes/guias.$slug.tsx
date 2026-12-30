@@ -116,9 +116,21 @@ function Pagina() {
         )}
         <div className="secao medida">
           <div className="prosa">
-            <p className="resposta">
-              <Rico t={g.resposta} />
-            </p>
+            {g.pronto ? (
+              <>
+                <div className="prosa" dangerouslySetInnerHTML={{ __html: g.pronto.abertura }} />
+                {g.pronto.secoes.map((s) => (
+                  <section key={s.id} id={s.id} className="prosa">
+                    <h2>{s.titulo}</h2>
+                    <div className="prosa" dangerouslySetInnerHTML={{ __html: s.html }} />
+                  </section>
+                ))}
+              </>
+            ) : (
+              <p className="resposta">
+                <Rico t={g.resposta} />
+              </p>
+            )}
             {g.secoes.map((s) => (
               <section key={s.t} className="prosa">
                 <h2>{s.t}</h2>
