@@ -1,0 +1,48 @@
+{
+  "slug": "quanto-custa-fotografia-gastronomica",
+  "titulo": "Quanto custa fotografia gastronômica para cardápio e delivery",
+  "descricao": "Veja o que muda o preço da fotografia gastronômica, como calcular as fotos do seu cardápio e o que comparar antes de fechar o orçamento.",
+  "data": "2026-12-30",
+  "capa": {
+    "src": "/guias/quanto-custa-fotografia-gastronomica.jpg",
+    "alt": "Imagem ilustrativa: peixe, massa e sobremesa sobre a mesa, com uma câmera em um tripé pequeno"
+  },
+  "abertura": "<p>Fotografia gastronômica não tem preço único: o valor depende de quantos pratos serão fotografados, de quantas fotos cada um terá, do cenário, do local e do tratamento das imagens. A cobrança pode ser por foto ou por período. Para chegar ao seu número, conte as fotos, defina onde elas serão usadas e peça propostas com os mesmos itens.</p>\n<p>Veja como fazer essa conta e como descobrir se uma proposta barata está completa.</p>",
+  "secoes": [
+    {
+      "id": "por-foto-ou-por-periodo-qual-compensa",
+      "titulo": "Por foto ou por período: qual compensa?",
+      "html": "<table>\n<thead>\n<tr>\n<th>Forma de cobrança</th>\n<th>Quando costuma fazer sentido</th>\n<th>O que confirmar</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Por foto</td>\n<td>Poucos pratos ou uma lista bem fechada</td>\n<td>Se tratamento e deslocamento estão no valor</td>\n</tr>\n<tr>\n<td>Por período</td>\n<td>Cardápio com muitos itens, feito em uma visita</td>\n<td>Quantas horas, quantas fotos finais e quanto custa a hora extra</td>\n</tr>\n<tr>\n<td>Por pacote</td>\n<td>Quantidade definida de pratos</td>\n<td>Quantas fotos por prato e o preço de cada item a mais</td>\n</tr>\n</tbody></table>\n<p>Cardápios podem fazer mais sentido por período, porque parte do trabalho é montar a luz e esperar cada prato sair da cozinha. Para poucos itens, peça os dois cálculos e compare o total.</p>"
+    },
+    {
+      "id": "o-que-muda-o-preco",
+      "titulo": "O que muda o preço",
+      "html": "<p><strong>Quantidade de fotos.</strong> Montar a luz leva tempo, seja para 5 ou para 30 imagens. Em um lote maior, essa preparação se divide por mais fotos.</p>\n<p><strong>Tipo de prato.</strong> Comida tem hora: o queijo firma, a folha murcha, o gelo derrete. Pratos que perdem a aparência depressa pedem mais ritmo da cozinha e, às vezes, uma segunda porção. Copos e garrafas refletem bastante e precisam de um tempo próprio.</p>\n<figure><img src=\"/guias/quanto-custa-fotografia-gastronomica-2.jpg\" alt=\"Imagem ilustrativa: hambúrguer em um prato, com uma placa branca ao lado para rebater a luz\" width=\"1280\" height=\"720\" loading=\"lazy\" decoding=\"async\"></figure>\n<p><strong>Fundo e cenário.</strong> Um fundo igual para todos os pratos segue um padrão que se repete. Uma mesa montada, com louça, talheres e ingredientes, exige objetos e testes. O guia sobre <a href=\"/guias/fundo-branco-ou-foto-ambientada\">fundo branco ou foto ambientada</a> mostra quando usar cada um.</p>\n<p><strong>Local.</strong> Na <a href=\"/como-funciona/no-seu-local\">sessão feita no seu endereço</a>, o deslocamento varia com o bairro e com o volume de equipamento. Em estúdio, pode haver locação.</p>\n<p><strong>Preparação do prato.</strong> Quem cozinha e monta? Pode ser a equipe da casa ou um produtor de comida contratado à parte. Se a proposta não disser, pergunte.</p>\n<p><strong>Tratamento.</strong> Ajustar luz e cor é diferente de recortar o prato ou fazer uma montagem.</p>"
+    },
+    {
+      "id": "faca-a-conta-do-seu-cardapio",
+      "titulo": "Faça a conta do seu cardápio",
+      "html": "<p>Você não precisa fotografar tudo de uma vez. Separe os itens em três grupos:</p>\n<ol>\n<li><strong>Obrigatórios:</strong> os mais vendidos e os que o cliente não reconhece só pelo nome.</li>\n<li><strong>Importantes:</strong> combos, novidades e pratos que você quer vender mais.</li>\n<li><strong>Podem esperar:</strong> itens de pouca saída, sazonais ou que vão sair do cardápio.</li>\n</ol>\n<p>Depois, multiplique os pratos pelas fotos de cada um. Este exemplo é inventado, só para mostrar o cálculo:</p>\n<table>\n<thead>\n<tr>\n<th>Grupo</th>\n<th>Itens</th>\n<th>Fotos por item</th>\n<th>Total</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Pratos principais</td>\n<td>12</td>\n<td>1</td>\n<td>12</td>\n</tr>\n<tr>\n<td>Sobremesas</td>\n<td>4</td>\n<td>1</td>\n<td>4</td>\n</tr>\n<tr>\n<td>Bebidas</td>\n<td>4</td>\n<td>1</td>\n<td>4</td>\n</tr>\n<tr>\n<td>Destaques para redes sociais</td>\n<td>3</td>\n<td>2</td>\n<td>6</td>\n</tr>\n<tr>\n<td><strong>Total</strong></td>\n<td></td>\n<td></td>\n<td><strong>26 fotos</strong></td>\n</tr>\n</tbody></table>\n<p>Com esse número, você pode pedir dois preços: um para as 26 fotos e outro só para os 12 pratos principais. A diferença mostra se vale fazer tudo na mesma visita.</p>\n<p>Some também o custo que não aparece na proposta: os ingredientes, as porções repetidas e as horas da equipe na cozinha.</p>\n<figure><img src=\"/guias/quanto-custa-fotografia-gastronomica-3.jpg\" alt=\"Imagem ilustrativa: molhos, temperos, ervas, pratos vazios e talheres vistos de cima\" width=\"1280\" height=\"720\" loading=\"lazy\" decoding=\"async\"></figure>"
+    },
+    {
+      "id": "cardapio-e-delivery-podem-usar-a-mesma-foto",
+      "titulo": "Cardápio e delivery podem usar a mesma foto?",
+      "html": "<p>Podem, desde que isso seja combinado antes. O cardápio impresso pede arquivo em alta resolução. No aplicativo de entrega, a foto aparece pequena e pode ser cortada. Por isso, o prato precisa ser reconhecido de longe e ter folga em volta.</p>\n<p>Diga ao fotógrafo quais aplicativos você usa e confira as regras de imagem de cada um no painel da loja antes da sessão. Assim, um só clique pode atender o cardápio, o aplicativo e o perfil no Google.</p>\n<p>Outro cuidado vale dinheiro: a foto deve mostrar a porção que o cliente recebe. Imagem mais farta que o prato real traz reclamação e avaliação ruim.</p>"
+    },
+    {
+      "id": "como-comparar-duas-propostas",
+      "titulo": "Como comparar duas propostas",
+      "html": "<p>O menor preço por foto só é o mais barato quando inclui as mesmas coisas. Confira se cada proposta informa:</p>\n<ul>\n<li>número de pratos e de fotos finais</li>\n<li>tratamento e quantidade de ajustes</li>\n<li>deslocamento, locação e produção, com valores separados</li>\n<li>formatos entregues para impressão e para tela</li>\n<li>prazo de entrega</li>\n<li>onde e por quanto tempo você pode usar as imagens</li>\n<li>valor de um prato extra ou de uma hora a mais</li>\n</ul>\n<p>Depois, some tudo e divida pelo número de fotos finais. Esse é o preço por foto que dá para comparar.</p>\n<p>Peça ainda fotos reais feitas pelo profissional, de preferência com pratos e luz parecidos com o que você precisa. Se um item ficou fora da proposta, pergunte por escrito antes de fechar.</p>"
+    },
+    {
+      "id": "como-gastar-menos-sem-piorar-as-fotos",
+      "titulo": "Como gastar menos sem piorar as fotos",
+      "html": "<ul>\n<li>Junte os pratos em uma única sessão.</li>\n<li>Mantenha o mesmo ângulo e a mesma luz em cada categoria.</li>\n<li>Comece pelos pratos que aguentam mais tempo na mesa.</li>\n<li>Deixe louças limpas e ingredientes separados antes da chegada da equipe.</li>\n<li>Marque a sessão antes da abertura ou entre os turnos.</li>\n<li>Escolha uma só pessoa para aprovar as imagens.</li>\n</ul>\n<p>Se o orçamento apertar, corte itens do terceiro grupo. É melhor ter os mais vendidos bem fotografados do que o cardápio inteiro com pressa.</p>"
+    },
+    {
+      "id": "o-que-mandar-para-receber-um-orcamento",
+      "titulo": "O que mandar para receber um orçamento",
+      "html": "<p>Copie a lista e preencha com os dados do seu restaurante:</p>\n<ul>\n<li>tipo de comida e lista de pratos</li>\n<li>quantas fotos de cada um</li>\n<li>fundo simples, mesa montada ou os dois</li>\n<li>onde as fotos vão aparecer, com o nome dos aplicativos</li>\n<li>bairro e fotos do espaço disponível</li>\n<li>melhores dias e horários para a cozinha</li>\n<li>data em que precisa das imagens</li>\n</ul>\n<p>Fotos de celular dos pratos também ajudam a explicar o que você quer.</p>\n<p>A Fotografia de Produtos SP faz <a href=\"https://www.fotografoprodutos.com.br/servicos/fotografo-de-comida\" target=\"_blank\" rel=\"noopener\">fotos de comida e cardápio</a> no próprio restaurante, em todas as regiões da cidade de São Paulo. A sua equipe prepara os pratos, e o fotógrafo orienta a montagem e cuida da luz e da composição. O orçamento mostra se a cobrança é por foto ou por período e traz o deslocamento antes de você fechar.</p>\n<p>Para saber o preço do seu cardápio, <a href=\"https://www.fotografoprodutos.com.br/contato\" target=\"_blank\" rel=\"noopener\">envie a lista pela página de contato</a> ou pelo WhatsApp (11) 98340-4368. O atendimento é de segunda a sexta, das 9h às 18h.</p>"
+    }
+  ]
+}
